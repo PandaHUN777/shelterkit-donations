@@ -739,30 +739,11 @@ class Product_Sync_Checker {
 					$image_file = $image_map[ $sku ] ?? null;
 				}
 
-				if ( $image_file ) {
-					$source = STARTER_SHELTER_PATH . 'assets/images/' . $image_file;
-					if ( file_exists( $source ) ) {
-						require_once ABSPATH . 'wp-admin/includes/image.php';
-
-						$upload_dir = wp_upload_dir();
-						$dest_file  = $upload_dir['path'] . '/' . $image_file;
-
-						if ( copy( $source, $dest_file ) ) {
-							$attachment_id = wp_insert_attachment( [
-								'post_title'     => $product->get_name(),
-								'post_mime_type' => 'image/svg+xml',
-								'post_status'    => 'inherit',
-							], $dest_file, $product_id );
-
-							if ( $attachment_id && ! is_wp_error( $attachment_id ) ) {
-								$metadata = wp_generate_attachment_metadata( $attachment_id, $dest_file );
-								wp_update_attachment_metadata( $attachment_id, $metadata );
-								set_post_thumbnail( $product_id, $attachment_id );
-								$result['details'][] = sprintf( '%s: set default product image.', $sku );
-								$changed = true;
-							}
-						}
-					}
+				$attachment_id = $image_file ? \Starter_Shelter\Core\Activator::attach_default_image( $product_id, $image_file, $product->get_name() ) : 0;
+				if ( $attachment_id ) {
+					$product->set_image_id( $attachment_id );
+					$result['details'][] = sprintf( '%s: set default product image.', $sku );
+					$changed = true;
 				}
 			}
 
