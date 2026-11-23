@@ -159,7 +159,7 @@ final class Memorial_Quick_Add {
 			STARTER_SHELTER_VERSION,
 			true
 		);
-		wp_localize_script( 'skdon-quick-add', 'sdQuickAdd', [
+		wp_localize_script( 'skdon-quick-add', 'skdonQuickAdd', [
 			'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
 			'searchAction' => self::SEARCH_ACTION,
 			'searchNonce'  => wp_create_nonce( self::SEARCH_NONCE ),

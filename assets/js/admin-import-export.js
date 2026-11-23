@@ -289,9 +289,9 @@
                 formData.append( 'action', 'skdon_preview_import' );
                 formData.append( 'import_type', importAction );
                 formData.append( 'file', selectedFile );
-                formData.append( 'nonce', sdImportExport.previewNonce );
+                formData.append( 'nonce', skdonImportExport.previewNonce );
 
-                fetch( sdImportExport.ajaxUrl, {
+                fetch( skdonImportExport.ajaxUrl, {
                     method: 'POST',
                     body: formData,
                     credentials: 'same-origin'
@@ -314,9 +314,9 @@
             var formData = new FormData();
             formData.append( 'action', 'skdon_process_import_batch' );
             formData.append( 'import_key', key );
-            formData.append( 'nonce', sdImportExport.importNonce );
+            formData.append( 'nonce', skdonImportExport.importNonce );
 
-            return fetch( sdImportExport.ajaxUrl, {
+            return fetch( skdonImportExport.ajaxUrl, {
                 method: 'POST',
                 body: formData,
                 credentials: 'same-origin'
@@ -360,13 +360,13 @@
             formData.append( 'action', 'skdon_start_import' );
             formData.append( 'import_type', importAction );
             formData.append( 'file', file );
-            formData.append( 'nonce', sdImportExport.importNonce );
+            formData.append( 'nonce', skdonImportExport.importNonce );
 
             Object.keys( importOptions ).forEach( function( key ) {
                 formData.append( key, importOptions[ key ] ? '1' : '0' );
             });
 
-            fetch( sdImportExport.ajaxUrl, {
+            fetch( skdonImportExport.ajaxUrl, {
                 method: 'POST',
                 body: formData,
                 credentials: 'same-origin'
@@ -446,7 +446,7 @@
                         results.errors > 0 ? el( 'span', { style: { color: '#d63638' } }, results.errors + ' errors' ) : null,
                         results.errors > 0 && importKey ? el( 'div', { style: { marginTop: '8px' } },
                             el( 'a', {
-                                href: sdImportExport.ajaxUrl + '?action=skdon_download_error_csv&import_key=' + importKey + '&_wpnonce=' + sdImportExport.errorCsvNonce,
+                                href: skdonImportExport.ajaxUrl + '?action=skdon_download_error_csv&import_key=' + importKey + '&_wpnonce=' + skdonImportExport.errorCsvNonce,
                                 className: 'button button-small',
                                 style: { textDecoration: 'none' }
                             }, __( 'Download Error Report (CSV)', 'shelterkit-donations' ) )
@@ -595,9 +595,9 @@
                 formData.append( 'action', 'skdon_preview_import_memorials_legacy' );
                 formData.append( 'file', selectedFile );
                 formData.append( 'year', year );
-                formData.append( 'nonce', sdImportExport.importNonce );
+                formData.append( 'nonce', skdonImportExport.importNonce );
 
-                fetch( sdImportExport.ajaxUrl, {
+                fetch( skdonImportExport.ajaxUrl, {
                     method: 'POST',
                     body: formData,
                     credentials: 'same-origin'
@@ -638,9 +638,9 @@
             formData.append( 'year', year );
             formData.append( 'skip_duplicates', skipDuplicates ? '1' : '0' );
             formData.append( 'default_amount', defaultAmount );
-            formData.append( 'nonce', sdImportExport.importNonce );
+            formData.append( 'nonce', skdonImportExport.importNonce );
 
-            fetch( sdImportExport.ajaxUrl, {
+            fetch( skdonImportExport.ajaxUrl, {
                 method: 'POST',
                 body: formData,
                 credentials: 'same-origin'
@@ -854,12 +854,12 @@
      * Main App Component
      */
     function ImportExportApp() {
-        var counts = sdImportExport.counts || {};
+        var counts = skdonImportExport.counts || {};
 
         function handleExport( type, option ) {
             var form = document.createElement( 'form' );
             form.method = 'POST';
-            form.action = sdImportExport.adminPostUrl;
+            form.action = skdonImportExport.adminPostUrl;
             
             function addField( name, value ) {
                 var input = document.createElement( 'input' );
@@ -869,7 +869,7 @@
                 form.appendChild( input );
             }
 
-            addField( '_wpnonce', sdImportExport.exportNonce );
+            addField( '_wpnonce', skdonImportExport.exportNonce );
             addField( 'action', 'skdon_export');
             addField( 'export_type', type);
             if ( option && option !== 'all' ) {
@@ -970,7 +970,7 @@
                                 description: __( 'Import donor records.', 'shelterkit-donations' ),
                                 requiredColumns: [ 'email', 'first_name', 'last_name' ],
                                 optionalColumns: [ 'phone', 'address_line_1', 'city', 'state' ],
-                                templateUrl: sdImportExport.templateUrls.donors,
+                                templateUrl: skdonImportExport.templateUrls.donors,
                                 importAction: 'donors',
                                 options: [
                                     { key: 'update_existing', label: __( 'Update existing donors', 'shelterkit-donations' ), default: true },
@@ -983,7 +983,7 @@
                                 description: __( 'Import donation records.', 'shelterkit-donations' ),
                                 requiredColumns: [ 'email', 'amount', 'date' ],
                                 optionalColumns: [ 'first_name', 'last_name', 'allocation' ],
-                                templateUrl: sdImportExport.templateUrls.donations,
+                                templateUrl: skdonImportExport.templateUrls.donations,
                                 importAction: 'donations',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
@@ -996,7 +996,7 @@
                                 description: __( 'Import memorial donations (in memory/honor).', 'shelterkit-donations' ),
                                 requiredColumns: [ 'email', 'honoree_name', 'amount', 'date' ],
                                 optionalColumns: [ 'memorial_type', 'tribute_message', 'pet_species', 'notify_family_email' ],
-                                templateUrl: sdImportExport.templateUrls.memorials,
+                                templateUrl: skdonImportExport.templateUrls.memorials,
                                 importAction: 'memorials',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
@@ -1009,7 +1009,7 @@
                                 description: __( 'Import membership records (individual, family, business).', 'shelterkit-donations' ),
                                 requiredColumns: [ 'email', 'membership_type', 'tier', 'amount', 'start_date', 'end_date' ],
                                 optionalColumns: [ 'business_name', 'business_website', 'business_description' ],
-                                templateUrl: sdImportExport.templateUrls.memberships,
+                                templateUrl: skdonImportExport.templateUrls.memberships,
                                 importAction: 'memberships',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
@@ -1031,10 +1031,10 @@
         // Debug output
         console.log( 'ShelterKit Donations Import/Export: Initializing...' );
         console.log( 'Container found:', !!container );
-        console.log( 'sdImportExport defined:', typeof sdImportExport !== 'undefined' );
+        console.log( 'skdonImportExport defined:', typeof skdonImportExport !== 'undefined' );
         
-        if ( typeof sdImportExport !== 'undefined' ) {
-            console.log( 'Config:', sdImportExport );
+        if ( typeof skdonImportExport !== 'undefined' ) {
+            console.log( 'Config:', skdonImportExport );
         }
         
         if ( ! container ) {
@@ -1042,8 +1042,8 @@
             return;
         }
         
-        if ( typeof sdImportExport === 'undefined' ) {
-            console.error( 'ShelterKit Donations: sdImportExport config not defined. Script may not be properly enqueued.' );
+        if ( typeof skdonImportExport === 'undefined' ) {
+            console.error( 'ShelterKit Donations: skdonImportExport config not defined. Script may not be properly enqueued.' );
             container.innerHTML = '<div class="notice notice-error"><p>Import/Export configuration not loaded. Please refresh the page.</p></div>';
             return;
         }

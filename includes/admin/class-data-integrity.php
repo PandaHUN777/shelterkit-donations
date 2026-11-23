@@ -229,14 +229,14 @@ class Data_Integrity {
 	 */
 	public static function enqueue_assets(): void {
 		wp_enqueue_script(
-			'sd-data-integrity',
+			'skdon-data-integrity',
 			plugins_url( 'assets/js/admin-data-integrity.js', STARTER_SHELTER_FILE ),
 			[ 'jquery' ],
 			STARTER_SHELTER_VERSION,
 			true
 		);
 
-		wp_localize_script( 'sd-data-integrity', 'sdDataIntegrity', [
+		wp_localize_script( 'skdon-data-integrity', 'skdonDataIntegrity', [
 			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 			'nonce'      => wp_create_nonce( self::NONCE ),
 			'batchSize'  => self::BATCH_SIZE,

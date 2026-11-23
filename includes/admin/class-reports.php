@@ -85,14 +85,14 @@ class Reports {
         }
 
         wp_enqueue_style(
-            'sd-reports',
+            'skdon-reports',
             STARTER_SHELTER_URL . 'assets/css/admin-reports.css',
             [],
             STARTER_SHELTER_VERSION
         );
 
         wp_enqueue_script(
-            'sd-reports',
+            'skdon-reports',
             STARTER_SHELTER_URL . 'assets/js/admin-reports.js',
             [ 'jquery', 'wp-api-fetch' ],
             STARTER_SHELTER_VERSION,
@@ -102,7 +102,7 @@ class Reports {
         // Nonce action must match the one check_ajax_referer expects in
         // handle_export() — otherwise the Export CSV button silently fails
         // via wp_die() when the user clicks it.
-        wp_localize_script( 'sd-reports', 'sdReports', [
+        wp_localize_script( 'skdon-reports', 'skdonReports', [
             'ajaxUrl' => admin_url( 'admin-ajax.php' ),
             'nonce'   => wp_create_nonce( 'sd_export_report' ),
         ] );

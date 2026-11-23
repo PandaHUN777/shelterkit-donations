@@ -8,7 +8,7 @@
 ( function ( $ ) {
 	'use strict';
 
-	const cfg = window.sdQuickAdd || { i18n: {} };
+	const cfg = window.skdonQuickAdd || { i18n: {} };
 	const $rows = $( '#sd-qa-rows' );
 	const template = document.getElementById( 'sd-qa-row-template' );
 	if ( ! $rows.length || ! template ) {

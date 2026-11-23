@@ -8,11 +8,11 @@
  * @since 2.0.0
  */
 
-/* global jQuery, sdDataIntegrity */
+/* global jQuery, skdonDataIntegrity */
 ( function( $ ) {
 	'use strict';
 
-	var config = sdDataIntegrity;
+	var config = skdonDataIntegrity;
 	var $progress = $( '#sd-progress-area' );
 	var $bar = $( '#sd-progress-bar' );
 	var $text = $( '#sd-progress-text' );

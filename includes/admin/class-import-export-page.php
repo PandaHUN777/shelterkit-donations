@@ -103,7 +103,7 @@ class Import_Export_Page {
 
 		// Our React app.
 		wp_enqueue_script(
-			'sd-import-export',
+			'skdon-import-export',
 			STARTER_SHELTER_URL . 'assets/js/admin-import-export.js',
 			[ 'wp-element', 'wp-components', 'wp-i18n', 'wp-api-fetch' ],
 			STARTER_SHELTER_VERSION,
@@ -114,7 +114,7 @@ class Import_Export_Page {
 		$counts = Import_Ajax_Handler::get_record_counts();
 
 		// Localize config data for the React UI.
-		wp_localize_script( 'sd-import-export', 'sdImportExport', [
+		wp_localize_script( 'skdon-import-export', 'skdonImportExport', [
 			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 			'adminPostUrl'   => admin_url( 'admin-post.php' ),
 			'exportNonce'    => wp_create_nonce( self::EXPORT_NONCE ),
