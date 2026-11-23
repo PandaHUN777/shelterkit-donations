@@ -3,7 +3,7 @@
  * Integration tests for the memorial candle toggle endpoint.
  *
  * Anonymous lit-state is governed by a server-side IP-hash transient, not
- * the forgeable `sd_candles` cookie — otherwise clearing the cookie between
+ * the forgeable candle cookie — otherwise clearing the cookie between
  * toggles would let a visitor inflate `_skdon_candle_count` without bound
  * (the rate limiter only throttles to 1 request per 2s). Guards that the
  * has_anonymous_candle() check is actually enforced.
@@ -27,11 +27,11 @@ final class CandleToggleTest extends WP_UnitTestCase {
         parent::set_up();
         require_once dirname( __DIR__, 2 ) . '/includes/rest/class-candles-controller.php';
         $_SERVER['REMOTE_ADDR'] = '203.0.113.7';
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'] );
     }
 
     public function tear_down(): void {
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'] );
         parent::tear_down();
     }
 
@@ -58,7 +58,7 @@ final class CandleToggleTest extends WP_UnitTestCase {
         // Attacker clears the cookie and paces past the rate limiter, then
         // toggles again. IP tracking is authoritative, so this UNLIGHTS the
         // existing candle (count 0) rather than incrementing to 2.
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'] );
         $this->bypass_rate_limit();
 
         $second = $this->toggle( $memorial );

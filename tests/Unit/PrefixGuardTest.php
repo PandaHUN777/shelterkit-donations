@@ -47,7 +47,8 @@ final class PrefixGuardTest extends TestCase {
 		'sd_data', 'sd_emails', 'sd_export_selected', 'sd_extend_30_days', 'sd_features', 'sd_general',
 		'sd_notify_families', 'sd_pages', 'sd_processing_status', 'sd_resend_receipts', 'sd_send_reminders',
 		'sd_dashboard_widget',
-		// A cookie, kept in visitors' browsers where no migration reaches.
+		// The candle cookie's old name: still read, because visitors' browsers
+		// are where no migration reaches. Written as skdon_candles (3.3.0).
 		'sd_candles',
 	];
 

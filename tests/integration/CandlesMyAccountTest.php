@@ -27,11 +27,11 @@ final class CandlesMyAccountTest extends WP_UnitTestCase {
         parent::set_up();
         require_once dirname( __DIR__, 2 ) . '/includes/abilities/memorials.php';
         require_once dirname( __DIR__, 2 ) . '/includes/rest/class-candles-controller.php';
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'], $_COOKIE['sd_candles'] );
     }
 
     public function tear_down(): void {
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'], $_COOKIE['sd_candles'] );
         parent::tear_down();
     }
 
@@ -39,13 +39,27 @@ final class CandlesMyAccountTest extends WP_UnitTestCase {
         $user = self::factory()->user->create_and_get();
         update_user_meta( $user->ID, '_skdon_candles', [ 101 ] ); // Already owned.
 
-        $_COOKIE['sd_candles'] = wp_json_encode( [ 101, 202, 303 ] ); // Lit while logged out.
+        $_COOKIE['skdon_candles'] = wp_json_encode( [ 101, 202, 303 ] ); // Lit while logged out.
         merge_anonymous_candles_on_login( $user->user_login, $user );
 
         $merged = get_user_meta( $user->ID, '_skdon_candles', true );
         sort( $merged );
 
         $this->assertSame( [ 101, 202, 303 ], $merged, 'Cookie candles merge in, deduped against existing.' );
+    }
+
+    public function test_a_candle_cookie_from_before_3_3_0_still_counts(): void {
+        // The cookie was sd_candles until 3.3.0; a visitor's browser still has it.
+        $user = self::factory()->user->create_and_get();
+        $_COOKIE['sd_candles'] = wp_json_encode( [ 404 ] );
+
+        $this->assertSame( [ 404 ], \Starter_Shelter\REST\read_candle_cookie() );
+        merge_anonymous_candles_on_login( $user->user_login, $user );
+        $this->assertSame( [ 404 ], get_user_meta( $user->ID, '_skdon_candles', true ) );
+
+        // The new name wins when a browser has both.
+        $_COOKIE['skdon_candles'] = wp_json_encode( [ 505 ] );
+        $this->assertSame( [ 505 ], \Starter_Shelter\REST\read_candle_cookie() );
     }
 
     public function test_login_merge_is_noop_without_cookie(): void {
