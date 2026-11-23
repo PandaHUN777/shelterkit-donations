@@ -99,6 +99,10 @@ function starter_shelter_init(): void {
     // Initialize CPT and taxonomy registration.
     Starter_Shelter\Core\CPT_Registry::init();
 
+    // Who may see and change records: a memorial's private fields stay out
+    // of core REST for anyone who can't edit it.
+    Starter_Shelter\Core\Record_Privacy::init();
+
     // Register skdon_campaign term meta (_skdon_goal, _skdon_end_date) for REST
     // and add matching fields to the WP term-edit form. Runs from
     // starter_shelter_init so register_term_meta hooks to `init` in

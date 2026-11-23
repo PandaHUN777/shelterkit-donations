@@ -126,7 +126,10 @@ if ( $ability ) {
     $result = $query->paginate( $current_page, $per_page );
 }
 
-$items       = $result['items'] ?? [];
+// Public fields only, whoever is viewing: the items go into the page's
+// data-wp-context, which any visitor, crawler or page cache can read, and an
+// administrator's ability call returns the whole record.
+$items       = array_map( [ \Starter_Shelter\Core\Record_Privacy::class, 'public_memorial' ], $result['items'] ?? [] );
 $total       = (int) ( $result['total'] ?? 0 );
 $total_pages = (int) ( $result['total_pages'] ?? 0 );
 

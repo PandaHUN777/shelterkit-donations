@@ -65,11 +65,20 @@ class CPT_Registry {
             'hierarchical'        => $config['hierarchical'] ?? false,
             'exclude_from_search' => $config['exclude_from_search'] ?? ! ( $config['public'] ?? false ),
             'capability_type'     => $config['capability_type'] ?? 'post',
+            // Every primitive capability is the plugin's own: with the "post"
+            // ones, an Editor could change or delete any record over REST.
+            'capabilities'        => array_merge( Record_Privacy::post_type_capabilities(), $config['capabilities'] ?? [] ),
             'map_meta_cap'        => $config['map_meta_cap'] ?? true,
             'supports'            => $config['supports'] ?? [ 'title' ],
             'menu_icon'           => $config['menu_icon'] ?? 'dashicons-admin-post',
             'menu_position'       => $config['menu_position'] ?? null,
         ];
+
+        // Core REST lists a published post of any type to anyone, whatever
+        // `public` says. A type that isn't public is for administrators only.
+        if ( ! $args['public'] ) {
+            $args['rest_controller_class'] = \Starter_Shelter\REST\Private_Records_Controller::class;
+        }
 
         // Handle rewrite.
         if ( isset( $config['rewrite'] ) ) {
@@ -210,8 +219,9 @@ class CPT_Registry {
             'single'            => true,
             'show_in_rest'      => $field_config['show_in_rest'] ?? false,
             'sanitize_callback' => self::get_sanitize_callback( $field_config['type'] ?? 'string' ),
-            'auth_callback'     => function () {
-                return current_user_can( 'edit_posts' );
+            // Whoever can edit this record, not anyone with core's edit_posts.
+            'auth_callback'     => static function ( $allowed, $meta_key, $object_id ): bool {
+                return current_user_can( 'edit_post', (int) $object_id );
             },
         ];
 
