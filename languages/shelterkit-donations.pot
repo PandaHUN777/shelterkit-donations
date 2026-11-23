@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T22:22:39+00:00\n"
+"POT-Creation-Date: 2026-11-23T02:58:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shelterkit-donations\n"
@@ -22,8 +22,8 @@ msgstr ""
 #: includes/emails/class-email-factory.php:77
 #: includes/woocommerce/class-order-handler.php:498
 #: includes/woocommerce/class-order-handler.php:509
-#: shelterkit-donations.php:128
-#: shelterkit-donations.php:365
+#: shelterkit-donations.php:127
+#: shelterkit-donations.php:367
 msgid "ShelterKit Donations"
 msgstr ""
 
@@ -3100,39 +3100,39 @@ msgstr ""
 msgid "%1$d errors, %2$d warnings, %3$d info"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:819
+#: includes/admin/class-product-sync-checker.php:800
 msgid "ShelterKit Donations — Product Sync:"
 msgstr ""
 
 #. translators: %d: number of issues.
-#: includes/admin/class-product-sync-checker.php:823
+#: includes/admin/class-product-sync-checker.php:804
 #, php-format
 msgid "View %d issue(s)"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:836
+#: includes/admin/class-product-sync-checker.php:817
 msgid "Re-check Now"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:838
+#: includes/admin/class-product-sync-checker.php:819
 msgid "This will create missing variations, make variations virtual, fix tax status, restore any product SKU that stopped orders being recorded, and assign default images. Continue?"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:839
+#: includes/admin/class-product-sync-checker.php:820
 msgid "Repair Issues"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:905
+#: includes/admin/class-product-sync-checker.php:886
 msgid "ShelterKit Donations — Repair Complete:"
 msgstr ""
 
 #. translators: 1: number of products repaired; 2: number of products skipped.
-#: includes/admin/class-product-sync-checker.php:909
+#: includes/admin/class-product-sync-checker.php:890
 #, php-format
 msgid "%1$d product(s) repaired, %2$d skipped."
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:917
+#: includes/admin/class-product-sync-checker.php:898
 msgid "View details"
 msgstr ""
 
@@ -3976,7 +3976,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1192
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:484
+#: shelterkit-donations.php:496
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4025,8 +4025,8 @@ msgid "Could not create the backup archive."
 msgstr ""
 
 #: includes/admin/import-export/class-csv-importer.php:87
-#: includes/admin/import-export/class-csv-importer.php:306
-#: includes/admin/import-export/class-csv-importer.php:382
+#: includes/admin/import-export/class-csv-importer.php:363
+#: includes/admin/import-export/class-csv-importer.php:441
 #: includes/admin/import-export/class-import-ajax-handler.php:93
 #: includes/admin/import-export/class-import-ajax-handler.php:138
 #: includes/admin/import-export/class-import-ajax-handler.php:258
@@ -4039,32 +4039,32 @@ msgstr ""
 msgid "Required ability \"%s\" is not registered. Ensure WordPress 6.9+ and abilities are loaded."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:315
+#: includes/admin/import-export/class-csv-importer.php:374
 msgid "Could not save uploaded file."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:371
+#: includes/admin/import-export/class-csv-importer.php:430
 msgid "Import session expired. Please start again."
 msgstr ""
 
 #. translators: %s: ability name.
-#: includes/admin/import-export/class-csv-importer.php:619
+#: includes/admin/import-export/class-csv-importer.php:678
 #: includes/admin/legacy-sync/class-order-processor.php:151
 #, php-format
 msgid "Ability \"%s\" could not be loaded."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:881
+#: includes/admin/import-export/class-csv-importer.php:940
 #: includes/admin/import-export/class-legacy-memorial-parser.php:88
 msgid "Could not open file."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:887
+#: includes/admin/import-export/class-csv-importer.php:946
 msgid "Empty file or invalid CSV."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing column names.
-#: includes/admin/import-export/class-csv-importer.php:914
+#: includes/admin/import-export/class-csv-importer.php:973
 #, php-format
 msgid "Missing required columns: %s"
 msgstr ""
@@ -4371,15 +4371,15 @@ msgstr[1] ""
 msgid "See memorials waiting to notify the family"
 msgstr ""
 
-#: includes/core/class-prefix-migration.php:405
+#: includes/core/class-prefix-migration.php:403
 msgid "ShelterKit Donations is paused: its data was moved back to the 2.x names for a rollback. Install a 2.x release. To move the data forward again instead, deactivate and reactivate this plugin, or run `wp shelterkit-donations migrate-prefix`."
 msgstr ""
 
-#: includes/core/class-prefix-migration.php:414
+#: includes/core/class-prefix-migration.php:412
 msgid "ShelterKit Donations has not finished moving its data to the new storage names, so it is switched off until it does. It retries on every request. Check the database, then reload this page."
 msgstr ""
 
-#: includes/core/class-prefix-migration.php:432
+#: includes/core/class-prefix-migration.php:430
 msgid "ShelterKit Donations moved its stored data to the new skdon_ names."
 msgstr ""
 
@@ -4857,51 +4857,51 @@ msgstr ""
 msgid "ShelterKit Donations: refund #%d names no order lines, and this order has more than one, so it isn't clear which gift it returns. Choose one under ShelterKit Donations → Data Tools → Order Records."
 msgstr ""
 
-#: shelterkit-donations.php:89
+#: shelterkit-donations.php:88
 msgid "ShelterKit Donations requires WordPress 6.9 or higher."
 msgstr ""
 
-#: shelterkit-donations.php:129
+#: shelterkit-donations.php:128
 msgid "Abilities for managing animal shelter donations."
 msgstr ""
 
-#: shelterkit-donations.php:133
+#: shelterkit-donations.php:132
 msgid "Shelter Memberships"
 msgstr ""
 
-#: shelterkit-donations.php:134
+#: shelterkit-donations.php:133
 msgid "Abilities for managing shelter memberships."
 msgstr ""
 
-#: shelterkit-donations.php:138
+#: shelterkit-donations.php:137
 msgid "Shelter Memorials"
 msgstr ""
 
-#: shelterkit-donations.php:139
+#: shelterkit-donations.php:138
 msgid "Abilities for managing memorial donations."
 msgstr ""
 
-#: shelterkit-donations.php:143
+#: shelterkit-donations.php:142
 msgid "Shelter Donors"
 msgstr ""
 
-#: shelterkit-donations.php:144
+#: shelterkit-donations.php:143
 msgid "Abilities for managing donor profiles."
 msgstr ""
 
-#: shelterkit-donations.php:148
+#: shelterkit-donations.php:147
 msgid "Shelter Reports"
 msgstr ""
 
-#: shelterkit-donations.php:149
+#: shelterkit-donations.php:148
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:485
+#: shelterkit-donations.php:497
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:486
+#: shelterkit-donations.php:498
 msgid "Set up products"
 msgstr ""
 

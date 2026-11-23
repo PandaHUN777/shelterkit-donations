@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **A batched CSV import keeps its upload in the plugin's own, closed
+  folder,** `uploads/shelterkit-donations/imports`, instead of the uploads
+  root, where nothing stopped a direct request for it. An import that never
+  finished used to leave the file, with donors' names, emails and
+  addresses, for good; files older than a day are now deleted, including
+  those earlier versions left in the uploads root.
+- **The "Some donation products need to be created" notice** shows only on
+  the Dashboard, the Plugins screen and the plugin's own screens. It used
+  to show on every admin screen, and dismissing it lasted one page load.
+- **The admin scripts' handles and data objects use the `skdon` prefix**
+  (`skdon-reports`, `skdonReports` and so on). Code that enqueued after or
+  read one of the `sd` names needs the new one.
+- **The candle cookie is `skdon_candles`.** A visitor's `sd_candles` cookie
+  is still read, and replaced the next time they light or put out a candle.
+
+### Removed
+- **The old `sd_` AJAX and admin-post action names.** 3.1.0 and 3.2.x
+  still answered them for cached pages. Purge any page cache when updating
+  from 2.x, 3.0 or 3.1, or a cached form fails until it is purged.
+
+### Fixed
+- **A new install could take over another plugin's data.** The move from
+  `sd_` to `skdon_` names ran on every new install, so a site where another
+  plugin used a name on its lists, such as an `sd_donation` post type,
+  would have had that plugin's posts, terms and meta renamed. It now runs
+  only where this plugin was installed before 3.1.0.
+- **Copying the default product images overwrote uploads of the same
+  name,** including an earlier copy another product still used.
+
 ## [3.2.0] - 2026-11-19
 
 ### Added
