@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.2.0
+Stable tag: 3.2.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,10 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 3.2.1 =
+* Security: visitors could read the details of donors, the families named in memorials, and gifts — on the Memorial Wall page and through the public and REST APIs. The public now sees a memorial's tribute and nothing else. Update now, then purge any page cache.
+* Security: an Editor could change or delete any record over the REST API, and block bindings gave any record's fields to anyone who can write a post.
+
 = 3.2.0 =
 * New: Quick Add enters one memorial or several from the Memorials list, finding or creating each donor, with an optional confirmation email.
 * The donation form has an optional Dedication line, and the memorial form asks for a pet's species. Both now reach your records on WooCommerce's block checkout, which never showed the old checkout fields.
@@ -130,6 +134,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 3.2.1 =
+Security release. Visitors could read donors' and families' contact details and gifts on the Memorial Wall and through the APIs. Update now, then purge any page cache. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/main/migration-scripts/MIGRATION-skdon-prefix.md
 
 = 3.2.0 =
 Fixes family emails, dates on sites not set to UTC, and double-counted memorials. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/main/migration-scripts/MIGRATION-skdon-prefix.md. Then run Data Tools → Recalculate and check Settings → General.

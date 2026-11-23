@@ -137,8 +137,10 @@ The first admin page after the move shows a notice with what moved. Then:
 
 ## 6. Afterwards
 
-- **Purge any page cache.** Cached pages still post the old action names.
-  They keep working for this release, but they will stop in the next one.
+- **Purge any page cache.** A Memorial Wall page cached before 3.2.1 holds
+  the email and postal addresses of families named in memorials (see 3.2.1
+  in the CHANGELOG). Cached pages also still post the old action names,
+  which keep working for this release but will stop in the next one.
 - **SEO plugins** keep per-post-type settings under the post type's name.
   Re-save the Memorials and Campaigns settings (titles, indexing) in Yoast,
   SEOPress, Rank Math or similar.
