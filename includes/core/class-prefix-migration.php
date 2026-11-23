@@ -220,6 +220,15 @@ final class Prefix_Migration {
 			return true;
 		}
 
+		// A new install has nothing under the old names, but another plugin
+		// might: `sd_` is a short, common prefix, and the move would take over
+		// its posts, terms and meta under any name on these lists. Only a site
+		// that ran this plugin before 3.1.0 is moved.
+		if ( ! self::has_legacy_install() ) {
+			update_option( self::VERSION_OPTION, self::VERSION, true );
+			return true;
+		}
+
 		global $wpdb;
 		$lock = self::lock_name();
 
@@ -249,6 +258,34 @@ final class Prefix_Migration {
 		} finally {
 			$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock ) );
 		}
+	}
+
+	/**
+	 * Options only this plugin wrote before 3.1.0. Every 2.x and 3.0
+	 * activation wrote `sd_products_created` and the product IDs; the
+	 * settings have kept their name since 1.x.
+	 */
+	public const LEGACY_MARKERS = [
+		'sd_products_created',
+		'sd_donation_product_id',
+		'sd_membership_product_id',
+		'sd_memorial_product_id',
+		'sd_activity_log_db_version',
+		'sd_allocations_version',
+		'starter_shelter_options',
+	];
+
+	/**
+	 * Whether this site ran the plugin before 3.1.0, so its data is still
+	 * under the `sd_` names.
+	 */
+	public static function has_legacy_install(): bool {
+		foreach ( self::LEGACY_MARKERS as $option ) {
+			if ( null !== get_option( $option, null ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

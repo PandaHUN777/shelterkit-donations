@@ -177,6 +177,45 @@ final class PrefixMigrationTest extends WP_UnitTestCase {
 		$this->assertGreaterThan( 0, $report['counts']['post types'] );
 	}
 
+	public function test_a_new_install_moves_nothing_and_records_the_version(): void {
+		// No option only this plugin wrote: what's under the sd_ names here
+		// belongs to another plugin, even under names on the move's lists.
+		foreach ( Prefix_Migration::LEGACY_MARKERS as $option ) {
+			delete_option( $option );
+		}
+		delete_option( Prefix_Migration::VERSION_OPTION );
+		delete_option( Prefix_Migration::REPORT_OPTION );
+		$this->assertFalse( Prefix_Migration::has_legacy_install() );
+
+		$this->assertTrue( Prefix_Migration::maybe_run() );
+		wp_cache_flush();
+
+		$this->assertSame( Prefix_Migration::VERSION, get_option( Prefix_Migration::VERSION_OPTION ), 'Recorded, so the move never runs later.' );
+		$this->assertFalse( get_option( Prefix_Migration::REPORT_OPTION ), 'Nothing moved, nothing to report.' );
+		$this->assertSame( 'sd_donation', get_post_type( $this->ids['donation'] ) );
+		$this->assertSame( '50', get_post_meta( $this->ids['donation'], '_sd_amount', true ) );
+		global $wpdb;
+		$this->assertSame( 'sd_campaign', $wpdb->get_var( $wpdb->prepare( "SELECT taxonomy FROM {$wpdb->term_taxonomy} WHERE term_id = %d", $this->ids['term'] ) ) );
+	}
+
+	/**
+	 * @dataProvider legacy_markers
+	 */
+	public function test_any_option_this_plugin_wrote_marks_an_old_install( string $option ): void {
+		foreach ( Prefix_Migration::LEGACY_MARKERS as $marker ) {
+			delete_option( $marker );
+		}
+		update_option( $option, '1' );
+		$this->assertTrue( Prefix_Migration::has_legacy_install() );
+	}
+
+	/**
+	 * @return array<string, array{0: string}>
+	 */
+	public static function legacy_markers(): array {
+		return array_combine( Prefix_Migration::LEGACY_MARKERS, array_map( static fn ( string $o ): array => [ $o ], Prefix_Migration::LEGACY_MARKERS ) );
+	}
+
 	public function test_hold_keeps_the_plugin_inert(): void {
 		update_option( Prefix_Migration::HOLD_OPTION, time() );
 		$this->assertFalse( Prefix_Migration::maybe_run() );
