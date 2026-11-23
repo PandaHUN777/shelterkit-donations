@@ -173,24 +173,6 @@ final class Prefix_Migration {
 		'sd_product_type', 'sd_tribute_message',
 	];
 
-	/**
-	 * AJAX and admin-post actions. Cached pages and open tabs keep sending the
-	 * old names for a while, so they stay registered as aliases for one
-	 * release. Nonce action strings never changed, so their nonces still pass.
-	 */
-	public const ACTIONS = [
-		'sd_add_to_cart', 'sd_approve_logo', 'sd_bulk_logo_action', 'sd_dashboard_refresh', 'sd_debug_order',
-		'sd_download_error_csv', 'sd_download_template', 'sd_export', 'sd_export_all', 'sd_export_report',
-		'sd_extend_membership', 'sd_get_export_counts', 'sd_get_sync_stats', 'sd_integrity_backfill',
-		'sd_integrity_purge', 'sd_integrity_recalc_donors', 'sd_integrity_scan', 'sd_notify_family',
-		'sd_preview_import', 'sd_preview_import_memorials_legacy', 'sd_preview_legacy_order',
-		'sd_process_import_batch', 'sd_process_import_donations', 'sd_process_import_donors',
-		'sd_process_import_memberships', 'sd_process_import_memorials', 'sd_process_import_memorials_legacy',
-		'sd_reject_logo', 'sd_reprocess_order', 'sd_resend_receipt', 'sd_reset_sync_status',
-		'sd_scan_legacy_orders', 'sd_send_reminder', 'sd_send_statement', 'sd_start_import',
-		'sd_sync_all_legacy_orders', 'sd_sync_legacy_orders', 'sd_view_receipt',
-	];
-
 	/** Written by 1.x as a copy of `_sd_donation_date`; read by nothing since. */
 	public const LEGACY_DATE_KEY = '_sd_date';
 
@@ -402,27 +384,6 @@ final class Prefix_Migration {
 			}
 		}
 		return $cart_item;
-	}
-
-	/**
-	 * Route the old AJAX and admin-post action names to the new handlers.
-	 * Runs on admin_init, after every handler has registered, and only
-	 * aliases hooks that have a handler under the new name.
-	 */
-	public static function register_action_aliases(): void {
-		foreach ( self::ACTIONS as $old ) {
-			$new = self::new_name( $old );
-			foreach ( [ 'wp_ajax_', 'wp_ajax_nopriv_', 'admin_post_', 'admin_post_nopriv_' ] as $hook ) {
-				if ( has_action( $hook . $new ) && ! has_action( $hook . $old ) ) {
-					add_action(
-						$hook . $old,
-						static function () use ( $hook, $new ): void {
-							do_action( $hook . $new ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- core's own wp_ajax_/admin_post_ hook, under the plugin's new action name.
-						}
-					);
-				}
-			}
-		}
 	}
 
 	/**

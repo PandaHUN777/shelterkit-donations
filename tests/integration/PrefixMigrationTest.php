@@ -222,17 +222,13 @@ final class PrefixMigrationTest extends WP_UnitTestCase {
 		$this->assertSame( 'sd_donation', get_post_type( $this->ids['donation'] ), 'Nothing moves while held.' );
 	}
 
-	public function test_old_action_names_reach_the_new_handlers(): void {
-		$calls = 0;
-		remove_all_actions( 'wp_ajax_skdon_view_receipt' );
-		remove_all_actions( 'wp_ajax_sd_view_receipt' );
-		add_action( 'wp_ajax_skdon_view_receipt', static function () use ( &$calls ): void { ++$calls; } );
-
-		Prefix_Migration::register_action_aliases();
-		do_action( 'wp_ajax_sd_view_receipt' );
-
-		$this->assertSame( 1, $calls );
-		$this->assertFalse( has_action( 'wp_ajax_nopriv_sd_view_receipt' ), 'Only hooks with a handler get an alias.' );
+	public function test_no_old_action_name_is_registered(): void {
+		// 3.1.0 and 3.2.x aliased the old AJAX and admin-post names for
+		// cached pages. WordPress.org asks for prefixes of four characters
+		// or more on every hook name, and sd_ is two.
+		$this->assertFalse( method_exists( Prefix_Migration::class, 'register_action_aliases' ) );
+		$old = preg_grep( '/^(wp_ajax_|wp_ajax_nopriv_|admin_post_|admin_post_nopriv_)sd_/', array_keys( $GLOBALS['wp_filter'] ) );
+		$this->assertSame( [], array_values( $old ) );
 	}
 
 	// ─── Fixtures ─────────────────────────────────────────────────────────

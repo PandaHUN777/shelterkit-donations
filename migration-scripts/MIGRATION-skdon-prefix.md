@@ -137,8 +137,9 @@ The first admin page after the move shows a notice with what moved. Then:
 
 ## 6. Afterwards
 
-- **Purge any page cache.** Cached pages still post the old action names.
-  They keep working for this release, but they will stop in the next one.
+- **Purge any page cache.** A cached page still posts the old action names.
+  3.1.0 and 3.2.x answered them; from 3.3.0 nothing does, so a cached form
+  or button fails until the cache is purged.
 - **SEO plugins** keep per-post-type settings under the post type's name.
   Re-save the Memorials and Campaigns settings (titles, indexing) in Yoast,
   SEOPress, Rank Math or similar.

@@ -69,11 +69,10 @@ if ( ! Starter_Shelter\Core\Prefix_Migration::maybe_run() ) {
     return;
 }
 
-// For one release after the move: carts saved in a session before it keep
-// their item data, and cached pages that still send the old AJAX and
-// admin-post action names reach the renamed handlers.
+// Carts saved in a session before the move keep their item data. (The old
+// AJAX and admin-post action names were aliased for 3.1.0 and 3.2.x, and
+// are gone from 3.3.0: WordPress.org asks for prefixed hook names.)
 add_filter( 'woocommerce_get_cart_item_from_session', [ Starter_Shelter\Core\Prefix_Migration::class, 'restore_session_cart_item' ], 5, 2 );
-add_action( 'admin_init', [ Starter_Shelter\Core\Prefix_Migration::class, 'register_action_aliases' ], 999 );
 
 /**
  * Initialize the plugin.

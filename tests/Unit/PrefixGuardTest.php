@@ -92,7 +92,7 @@ final class PrefixGuardTest extends TestCase {
 			Prefix_Migration::ATTACHMENT_KEYS, Prefix_Migration::PRODUCT_KEYS, Prefix_Migration::USER_KEYS,
 			Prefix_Migration::OPTIONS, Prefix_Migration::USER_OPTIONS, Prefix_Migration::TRANSIENTS,
 			Prefix_Migration::TRANSIENT_PREFIXES, Prefix_Migration::CRON_HOOKS, Prefix_Migration::TEMPLATE_SLUGS,
-			Prefix_Migration::CART_KEYS, Prefix_Migration::ACTIONS, Prefix_Migration::email_option_names(),
+			Prefix_Migration::CART_KEYS, Prefix_Migration::email_option_names(),
 			[ Prefix_Migration::TABLE ],
 		];
 		foreach ( $lists as $names ) {
