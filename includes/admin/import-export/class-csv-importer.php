@@ -287,6 +287,63 @@ class CSV_Importer {
 	}
 
 	/**
+	 * Where an import's upload waits between batches:
+	 * `uploads/shelterkit-donations/imports`, closed to direct requests.
+	 *
+	 * Each file is named with a random UUID, so it can't be guessed even
+	 * where the server ignores .htaccess, and the index stops a listing.
+	 * Before 3.3.0 the upload sat in the uploads root with neither.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return string The folder, or '' when it can't be created.
+	 */
+	public static function import_dir(): string {
+		$dir = trailingslashit( wp_upload_dir()['basedir'] ) . 'shelterkit-donations/imports';
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return '';
+		}
+		$guards = [
+			'.htaccess' => "# ShelterKit Donations: imports in progress. Never served.\nRequire all denied\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n",
+			'index.php' => "<?php\n// Silence is golden.\n",
+		];
+		foreach ( $guards as $name => $contents ) {
+			if ( ! file_exists( "$dir/$name" ) ) {
+				file_put_contents( "$dir/$name", $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- two fixed guard files in the plugin's own uploads folder; WP_Filesystem may need credentials an AJAX request can't ask for.
+			}
+		}
+		return $dir;
+	}
+
+	/**
+	 * Delete uploads left by imports that never finished: a closed tab or a
+	 * failed batch leaves its file, which holds donors' details. Runs before
+	 * each import and with the daily cleanup.
+	 *
+	 * Also clears files earlier versions left in the uploads root.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @param int $max_age Seconds a file may wait. An import's session lasts an hour.
+	 * @return int Files deleted.
+	 */
+	public static function delete_stale_uploads( int $max_age = DAY_IN_SECONDS ): int {
+		$base    = trailingslashit( wp_upload_dir()['basedir'] );
+		$files   = array_merge(
+			glob( $base . 'shelterkit-donations/imports/skdon_import_*.csv' ) ?: [],
+			glob( $base . 'skdon_import_*.csv' ) ?: []
+		);
+		$deleted = 0;
+		foreach ( $files as $file ) {
+			if ( filemtime( $file ) < time() - $max_age ) {
+				wp_delete_file( $file );
+				$deleted += file_exists( $file ) ? 0 : 1;
+			}
+		}
+		return $deleted;
+	}
+
+	/**
 	 * Start a batched import.
 	 *
 	 * Moves the uploaded file to a persistent temp location, counts rows,
@@ -306,12 +363,14 @@ class CSV_Importer {
 			return new \WP_Error( 'invalid_type', __( 'Invalid import type.', 'shelterkit-donations' ) );
 		}
 
-		// Move uploaded file to a persistent temp location.
-		$upload_dir = wp_upload_dir();
+		// Keep the upload for the batches that follow, in the plugin's own
+		// folder: the CSV holds donors' names, emails and addresses.
+		self::delete_stale_uploads();
+		$dir        = self::import_dir();
 		$import_key = 'skdon_import_' . wp_generate_uuid4();
-		$dest       = $upload_dir['basedir'] . '/' . $import_key . '.csv';
+		$dest       = $dir ? $dir . '/' . $import_key . '.csv' : '';
 
-		if ( ! copy( $filepath, $dest ) ) {
+		if ( ! $dest || ! copy( $filepath, $dest ) ) {
 			return new \WP_Error( 'file_error', __( 'Could not save uploaded file.', 'shelterkit-donations' ) );
 		}
 

@@ -334,6 +334,9 @@ add_action( 'plugins_loaded', 'starter_shelter_admin_init', 25 );
 function starter_shelter_activity_log_init(): void {
     Starter_Shelter\Admin\Activity_Log::init();
 
+    // The daily cleanup also deletes uploads that unfinished imports left.
+    add_action( 'skdon_cleanup_activity_log', [ Starter_Shelter\Admin\Import_Export\CSV_Importer::class, 'delete_stale_uploads' ], 10, 0 );
+
     // Tools → Export / Erase Personal Data (#38).
     Starter_Shelter\Admin\Privacy::init();
 }
