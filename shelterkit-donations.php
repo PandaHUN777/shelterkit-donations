@@ -476,6 +476,16 @@ function starter_shelter_product_setup_notice(): void {
         return;
     }
 
+    // Only where it helps: the Dashboard, the Plugins screen and the
+    // plugin's own. It used to show on every admin screen until products
+    // existed, and its dismiss button only hid it until the next page.
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    if ( ! $screen || ! ( in_array( $screen->id, [ 'dashboard', 'plugins' ], true )
+        || str_contains( (string) $screen->id, 'shelterkit-donations' )
+        || str_starts_with( (string) $screen->post_type, 'skdon_' ) ) ) {
+        return;
+    }
+
     if ( ! Starter_Shelter\Core\Activator::products_need_setup() ) {
         return;
     }
