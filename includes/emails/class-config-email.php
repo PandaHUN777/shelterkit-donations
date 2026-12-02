@@ -96,6 +96,13 @@ class Config_Email extends WC_Email {
         // Call parent constructor.
         parent::__construct();
 
+        // WooCommerce turns a plain-text email's HTML entities back into
+        // characters from a fixed list, and deletes any entity not on it.
+        // esc_html() writes an apostrophe as &#039;, which isn't on it, so
+        // "Max O'Brien" arrived as "Max OBrien". Map it first.
+        array_unshift( $this->plain_search, '/&#0*39;/' );
+        array_unshift( $this->plain_replace, "'" );
+
         // Set default enabled state.
         $this->enabled = 'yes';
     }

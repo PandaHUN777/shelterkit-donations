@@ -82,7 +82,7 @@ class My_Account {
      * @since 2.2.0
      */
     public static function maybe_render_print_statement(): void {
-        if ( empty( $_GET['print'] ) || ! is_user_logged_in() || ! is_account_page() ) {
+        if ( empty( Helpers\query_param( 'print' ) ) || ! is_user_logged_in() || ! is_account_page() ) {
             return;
         }
 
@@ -96,7 +96,7 @@ class My_Account {
             return;
         }
 
-        $year    = isset( $_GET['year'] ) ? absint( wp_unslash( $_GET['year'] ) ) : self::default_statement_year( $donor_id );
+        $year    = absint( Helpers\query_param( 'year' ) ) ?: self::default_statement_year( $donor_id );
         $summary = self::execute_ability(
             'shelter-reports/annual-summary',
             [ 'donor_id' => $donor_id, 'year' => $year ],
@@ -107,18 +107,12 @@ class My_Account {
             return; // Error/unavailable — fall through to the normal page.
         }
 
-        // Fully assembled, individually-escaped document.
-        echo self::build_print_statement_html( $summary, $year ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        self::print_statement( $summary, $year );
         exit;
     }
 
     /**
-     * Build the standalone print-statement HTML document.
-     *
-     * Separated from the handler (no echo/exit) so it's directly testable.
-     * Organization details come from the WooCommerce store settings; the
-     * tax/deductibility note is filterable so a site can add its EIN or
-     * 501(c)(3) language without overriding the whole document.
+     * The standalone print-statement HTML document, as a string.
      *
      * @since 2.2.0
      *
@@ -127,6 +121,26 @@ class My_Account {
      * @return string Full HTML document.
      */
     public static function build_print_statement_html( array $summary, int $year ): string {
+        ob_start();
+        self::print_statement( $summary, $year );
+        return (string) ob_get_clean();
+    }
+
+    /**
+     * Print the standalone print-statement HTML document.
+     *
+     * Separated from the handler (no exit) so it's directly testable.
+     * Organization details come from the shared ShelterKit profile, then the
+     * WooCommerce store settings; the tax/deductibility note is filterable so
+     * a site can add its EIN or 501(c)(3) language without overriding the
+     * whole document. Every value is escaped where it is printed.
+     *
+     * @since 4.0.1
+     *
+     * @param array $summary shelter-reports/annual-summary output.
+     * @param int   $year    Tax year.
+     */
+    public static function print_statement( array $summary, int $year ): void {
         // The shared ShelterKit profile is the shelter's own identity. The
         // WooCommerce store address is the fallback rather than the source:
         // it is the address goods ship from, which matches the shelter only by
@@ -183,7 +197,6 @@ class My_Account {
         }
         usort( $rows, static fn ( $a, $b ) => strcmp( $a['date'], $b['date'] ) );
 
-        ob_start();
         ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -261,7 +274,6 @@ class My_Account {
 </body>
 </html>
         <?php
-        return (string) ob_get_clean();
     }
 
     /**
@@ -782,8 +794,8 @@ class My_Account {
             return;
         }
 
-        $paged = isset( $_GET['history-page'] ) ? absint( $_GET['history-page'] ) : 1;
-        $year = isset( $_GET['year'] ) ? absint( $_GET['year'] ) : null;
+        $paged = max( 1, absint( Helpers\query_param( 'history-page' ) ) );
+        $year  = absint( Helpers\query_param( 'year' ) ) ?: null;
 
         $donations = Query::for( 'skdon_donation' )
             ->where( 'donor_id', $donor_id )
@@ -841,7 +853,7 @@ class My_Account {
             return;
         }
 
-        $paged = isset( $_GET['memorial-page'] ) ? absint( $_GET['memorial-page'] ) : 1;
+        $paged = max( 1, absint( Helpers\query_param( 'memorial-page' ) ) );
 
         $memorials = Query::for( 'skdon_memorial' )
             ->where( 'donor_id', $donor_id )
@@ -901,7 +913,7 @@ class My_Account {
             return;
         }
 
-        $year = isset( $_GET['year'] ) ? absint( $_GET['year'] ) : self::default_statement_year( $donor_id );
+        $year = absint( Helpers\query_param( 'year' ) ) ?: self::default_statement_year( $donor_id );
 
         $ability = wp_get_ability( 'shelter-reports/annual-summary' );
 

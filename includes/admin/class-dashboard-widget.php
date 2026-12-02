@@ -147,7 +147,7 @@ class Dashboard_Widget {
 
         <!-- Stats Grid -->
         <div class="sd-widget-stats" id="sd-widget-stats">
-            <?php echo self::render_stats_grid( $stats ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php self::print_stats_grid( $stats ); ?>
         </div>
 
         <?php if ( ! empty( $action_items ) ) : ?>
@@ -415,13 +415,7 @@ class Dashboard_Widget {
     }
 
     /**
-     * Render the 5-card stats grid as an HTML string.
-     *
-     * Single source of truth for the widget body — both the initial
-     * render_widget() and the ajax_refresh() response build the inner
-     * grid from this. Each card has the same shape (icon + value +
-     * label) so the cards are produced from a small declarative table
-     * rather than five hand-written blocks.
+     * The 5-card stats grid, as an HTML string for the refresh response.
      *
      * @since 1.1.3
      *
@@ -429,6 +423,24 @@ class Dashboard_Widget {
      * @return string Escaped HTML.
      */
     private static function render_stats_grid( array $stats ): string {
+        ob_start();
+        self::print_stats_grid( $stats );
+        return (string) ob_get_clean();
+    }
+
+    /**
+     * Print the 5-card stats grid.
+     *
+     * Single source of truth for the widget body: render_widget() prints it,
+     * and the ajax_refresh() response sends the same markup. Each card has
+     * the same shape (icon + value + label) so the cards are produced from a
+     * small declarative table rather than five hand-written blocks.
+     *
+     * @since 4.0.1
+     *
+     * @param array $stats Output of `shelter-reports/dashboard-stats`.
+     */
+    private static function print_stats_grid( array $stats ): void {
         $donation_stats   = $stats['donations'] ?? [];
         $membership_stats = $stats['memberships'] ?? [];
         $memorial_stats   = $stats['memorials'] ?? [];
@@ -441,7 +453,6 @@ class Dashboard_Widget {
             [ 'class' => '', 'icon' => '❤️', 'value' => number_format( (int) ( $memorial_stats['total'] ?? 0 ) ), 'label' => __( 'Memorials', 'shelterkit-donations' ) ],
         ];
 
-        ob_start();
         foreach ( $cards as $card ) {
             $class = 'sd-widget-stat' . ( '' !== $card['class'] ? ' ' . $card['class'] : '' );
             ?>
@@ -454,7 +465,6 @@ class Dashboard_Widget {
             </div>
             <?php
         }
-        return (string) ob_get_clean();
     }
 
     /**

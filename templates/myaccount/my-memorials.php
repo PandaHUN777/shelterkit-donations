@@ -53,7 +53,7 @@ defined( 'ABSPATH' ) || exit;
 
 		<?php
 		$mem_total_pages = (int) ceil( ( $memorials['total'] ?? 0 ) / 12 );
-		$mem_current_page = isset( $_GET['memorial-page'] ) ? absint( $_GET['memorial-page'] ) : 1;
+		$mem_current_page = max( 1, absint( Helpers\query_param( 'memorial-page' ) ) );
 		if ( $mem_total_pages > 1 ) :
 			?>
     <nav class="sd-pagination">

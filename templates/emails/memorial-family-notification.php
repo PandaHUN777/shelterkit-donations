@@ -31,8 +31,8 @@ $notify_family = isset( $memorial['id'] )
 $family_name  = '' !== $notify_family['name'] ? $notify_family['name'] : __( 'Friend', 'shelterkit-donations' );
 $is_anonymous = ! empty( $memorial['is_anonymous'] );
 $in_honor     = 'honor' === ( $memorial['dedication_type'] ?? 'memory' );
-$honoree      = '<strong>' . esc_html( $memorial['honoree_name'] ?? '' ) . '</strong>';
-$site         = esc_html( get_bloginfo( 'name' ) );
+$honoree      = (string) ( $memorial['honoree_name'] ?? '' );
+$site         = get_bloginfo( 'name' );
 
 do_action( 'woocommerce_email_header', $heading, $email );
 ?>
@@ -54,31 +54,31 @@ do_action( 'woocommerce_email_header', $heading, $email );
         printf(
             /* translators: 1: honoree name, 2: site name */
             esc_html__( 'We wanted to let you know that a generous donor has made a gift to %2$s in honor of %1$s.', 'shelterkit-donations' ),
-            $honoree, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
-            $site // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+            '<strong>' . esc_html( $honoree ) . '</strong>',
+            esc_html( $site )
         );
     } elseif ( $is_anonymous ) {
         printf(
             /* translators: 1: honoree name, 2: site name */
             esc_html__( 'We wanted to let you know that a generous donor has made a memorial donation to %2$s in loving memory of %1$s.', 'shelterkit-donations' ),
-            $honoree, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
-            $site // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+            '<strong>' . esc_html( $honoree ) . '</strong>',
+            esc_html( $site )
         );
     } elseif ( $in_honor ) {
         printf(
             /* translators: 1: donor name, 2: site name, 3: honoree name */
             esc_html__( '%1$s has made a gift to %2$s in honor of %3$s.', 'shelterkit-donations' ),
             '<strong>' . esc_html( $memorial['donor_name'] ?? '' ) . '</strong>',
-            $site, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-            $honoree // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
+            esc_html( $site ),
+            '<strong>' . esc_html( $honoree ) . '</strong>'
         );
     } else {
         printf(
             /* translators: 1: donor name, 2: site name, 3: honoree name */
             esc_html__( '%1$s has made a memorial donation to %2$s in loving memory of %3$s.', 'shelterkit-donations' ),
             '<strong>' . esc_html( $memorial['donor_name'] ?? '' ) . '</strong>',
-            $site, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-            $honoree // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
+            esc_html( $site ),
+            '<strong>' . esc_html( $honoree ) . '</strong>'
         );
     }
     ?>

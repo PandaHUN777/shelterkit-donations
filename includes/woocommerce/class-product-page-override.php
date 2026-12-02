@@ -167,7 +167,12 @@ class Product_Page_Override {
 		add_action(
 			'woocommerce_single_product_summary',
 			static function () use ( $block_name, $product_type ): void {
-				echo do_blocks( self::build_block_markup( $block_name, $product_type ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				// The rendered output of this plugin's own form block: the
+				// markup is the block's comment delimiter with fixed
+				// attributes, and the block's render.php escapes what it
+				// prints. Escaping it again as HTML would strip the form's
+				// inputs and its Interactivity directives.
+				echo do_blocks( self::build_block_markup( $block_name, $product_type ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a rendered block; see above.
 			},
 			30
 		);

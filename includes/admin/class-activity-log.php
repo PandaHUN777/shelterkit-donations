@@ -1515,7 +1515,7 @@ class Activity_Log {
 					?>
             <div class="tablenav bottom">
                 <div class="tablenav-pages">
-                    <?php echo $page_links; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() returns pre-escaped anchor markup. ?>
+                    <?php echo wp_kses_post( $page_links ); ?>
                 </div>
             </div>
             <?php endif; ?>

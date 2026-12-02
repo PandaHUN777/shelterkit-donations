@@ -329,7 +329,13 @@ class Import_Ajax_Handler {
 		header( 'Pragma: no-cache' );
 		header( 'Expires: 0' );
 
-		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		// A file download, not a page: the headers above make the browser save
+		// it. HTML escaping would corrupt the data (an & in a donor's name
+		// would arrive as &amp;). CSV_Importer::get_error_csv() escapes it for
+		// its own format instead: fputcsv_safe() quotes each cell and
+		// neutralises a leading = + - @, so a spreadsheet doesn't run it as a
+		// formula.
+		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a CSV file; see above.
 		exit;
 	}
 

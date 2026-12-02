@@ -26,7 +26,7 @@ if ( ! empty( $donations['items'] ) ) {
     }
 }
 $total_pages  = (int) ceil( ( $donations['total'] ?? 0 ) / 10 );
-$current_page = isset( $_GET['history-page'] ) ? absint( $_GET['history-page'] ) : 1;
+$current_page = max( 1, absint( Helpers\query_param( 'history-page' ) ) );
 ?>
 <div class="sd-giving-history">
     <?php if ( ! empty( $years ) ) : ?>

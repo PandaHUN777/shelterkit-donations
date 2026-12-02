@@ -21,6 +21,7 @@ use Starter_Shelter\Admin\Import_Export\Legacy_Memorial_Parser;
 use WP_UnitTestCase;
 
 use function Starter_Shelter\Abilities\Memorials\create as create_memorial;
+use function Starter_Shelter\REST\is_editor_save;
 
 final class MemorialCreatedOnceTest extends WP_UnitTestCase {
 
@@ -96,7 +97,7 @@ final class MemorialCreatedOnceTest extends WP_UnitTestCase {
 		$wpdb->query( "DELETE FROM {$wpdb->prefix}skdon_activity_log" );
 
 		// Publish from the editor: the meta boxes save, then the post.
-		$_POST = [ 'post_ID' => (string) $memorial, 'action' => 'editpost' ];
+		$_POST = [ 'post_ID' => (string) $memorial, 'action' => 'editpost', '_wpnonce' => wp_create_nonce( 'update-post_' . $memorial ) ];
 		update_post_meta( $memorial, '_skdon_honoree_name', 'Maggie' );
 		update_post_meta( $memorial, '_skdon_donor_id', $donor );
 		update_post_meta( $memorial, '_skdon_amount', 40 );
@@ -116,5 +117,21 @@ final class MemorialCreatedOnceTest extends WP_UnitTestCase {
 		// Saving it again in the editor is an edit, not a new memorial.
 		wp_update_post( [ 'ID' => $memorial, 'post_title' => 'Maggie' ] );
 		$this->assertCount( 1, $this->created );
+	}
+
+	public function test_an_editor_save_is_known_by_the_editors_nonce(): void {
+		$memorial = self::factory()->post->create( [ 'post_type' => 'skdon_memorial' ] );
+		$other    = self::factory()->post->create( [ 'post_type' => 'skdon_memorial' ] );
+
+		$_POST = [ 'post_ID' => (string) $memorial ];
+		$this->assertFalse( is_editor_save( $memorial ), 'A posted ID alone is not the editor.' );
+
+		$_POST = [ 'post_ID' => (string) $memorial, '_wpnonce' => wp_create_nonce( 'update-post_' . $memorial ) ];
+		$this->assertTrue( is_editor_save( $memorial ), 'The edit screen.' );
+		$this->assertFalse( is_editor_save( $other ), 'Not another memorial saved during the same request.' );
+
+		$_POST = [ 'post_ID' => (string) $memorial, '_inline_edit' => wp_create_nonce( 'inlineeditnonce' ) ];
+		$this->assertTrue( is_editor_save( $memorial ), 'Quick Edit.' );
+		$this->assertFalse( is_editor_save( $other ) );
 	}
 }

@@ -78,12 +78,11 @@ $render_tile = static function ( array $item ) use ( $show_logos ): void {
     $website = (string) ( $item['business_website'] ?? '' );
     $has_logo = $show_logos && '' !== $logo;
 
-    $open  = '' !== $website
-        ? '<a class="sd-mw-tile" href="' . esc_url( $website ) . '" target="_blank" rel="noopener noreferrer">'
-        : '<div class="sd-mw-tile">';
-    $close = '' !== $website ? '</a>' : '</div>';
-
-    echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_url above.
+    if ( '' !== $website ) {
+        printf( '<a class="sd-mw-tile" href="%s" target="_blank" rel="noopener noreferrer">', esc_url( $website ) );
+    } else {
+        echo '<div class="sd-mw-tile">';
+    }
 
     if ( $has_logo ) {
         printf(
@@ -95,7 +94,7 @@ $render_tile = static function ( array $item ) use ( $show_logos ): void {
         printf( '<span class="sd-mw-name">%s</span>', esc_html( $name ) );
     }
 
-    echo $close; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal markup.
+    echo '' !== $website ? '</a>' : '</div>';
 };
 ?>
 
