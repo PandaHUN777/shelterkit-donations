@@ -2,48 +2,48 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: ShelterKit Donations 3.2.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-19T22:22:39+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-02T02:24:44+00:00\n"
+"Project-Id-Version: ShelterKit Donations 3.2.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: shelterkit-donations.php
+#: shelterkit-donations.php:3
+#: shelterkit-donations.php:132
+#: shelterkit-donations.php:369
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-menu.php:55
 #: includes/admin/class-menu.php:93
 #: includes/emails/class-email-factory.php:77
 #: includes/woocommerce/class-order-handler.php:498
 #: includes/woocommerce/class-order-handler.php:509
-#: shelterkit-donations.php:128
-#: shelterkit-donations.php:365
 msgid "ShelterKit Donations"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: shelterkit-donations.php
+#: shelterkit-donations.php:4
 msgid "https://github.com/jwincek/shelterkit-donations"
 msgstr ""
 
 #. Description of the plugin
-#: shelterkit-donations.php
+#: shelterkit-donations.php:5
 msgid "Animal shelter donations, memberships, and memorials management using WordPress 6.9+ Abilities API."
 msgstr ""
 
 #. Author of the plugin
-#: shelterkit-donations.php
+#: shelterkit-donations.php:10
 msgid "Jerome Wincek"
 msgstr ""
 
 #. Author URI of the plugin
-#: shelterkit-donations.php
+#: shelterkit-donations.php:11
 msgid "https://github.com/jwincek"
 msgstr ""
 
@@ -546,7 +546,7 @@ msgid "This gift is:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:91
-#: blocks/memorial-wall/render.php:300
+#: blocks/memorial-wall/render.php:303
 #: includes/blocks/register-stores.php:110
 #: includes/core/helpers.php:552
 #: includes/woocommerce/class-cart-handler.php:537
@@ -558,7 +558,7 @@ msgid "In Memory Of"
 msgstr ""
 
 #: blocks/memorial-form/render.php:99
-#: blocks/memorial-wall/render.php:301
+#: blocks/memorial-wall/render.php:304
 #: includes/admin/class-quick-actions.php:659
 #: includes/blocks/register-stores.php:109
 #: includes/core/helpers.php:551
@@ -576,8 +576,8 @@ msgid "Honoring a:"
 msgstr ""
 
 #: blocks/memorial-form/render.php:114
-#: blocks/memorial-wall/render.php:483
-#: blocks/memorial-wall/render.php:497
+#: blocks/memorial-wall/render.php:486
+#: blocks/memorial-wall/render.php:500
 #: includes/admin/class-list-columns.php:420
 #: includes/admin/class-memorial-quick-add.php:875
 #: includes/admin/class-quick-actions.php:657
@@ -590,8 +590,8 @@ msgid "Person"
 msgstr ""
 
 #: blocks/memorial-form/render.php:122
-#: blocks/memorial-wall/render.php:483
-#: blocks/memorial-wall/render.php:497
+#: blocks/memorial-wall/render.php:486
+#: blocks/memorial-wall/render.php:500
 #: includes/admin/class-list-columns.php:421
 #: includes/admin/class-memorial-quick-add.php:875
 #: includes/admin/class-quick-actions.php:658
@@ -680,56 +680,56 @@ msgstr ""
 msgid "No memorials found."
 msgstr ""
 
-#: blocks/memorial-wall/render.php:249
+#: blocks/memorial-wall/render.php:252
 msgid "Filter memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:257
+#: blocks/memorial-wall/render.php:260
 msgid "Search tributes…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:267
+#: blocks/memorial-wall/render.php:270
 msgid "Search"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:286
+#: blocks/memorial-wall/render.php:289
 #: includes/admin/class-quick-actions.php:639
 #: includes/admin/class-quick-actions.php:656
 #: assets/js/admin-legacy-sync.js:101
 msgid "All Types"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:287
+#: blocks/memorial-wall/render.php:290
 #: blocks/memorial-wall/edit.js:151
 msgid "People"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:288
+#: blocks/memorial-wall/render.php:291
 #: blocks/memorial-wall/edit.js:152
 msgid "Pets"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:297
+#: blocks/memorial-wall/render.php:300
 msgid "Filter by dedication"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:299
+#: blocks/memorial-wall/render.php:302
 msgid "All Dedications"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:312
+#: blocks/memorial-wall/render.php:315
 #: includes/blocks/register-editor.php:138
 #: templates/myaccount/giving-history.php:36
 msgid "All Years"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:329
+#: blocks/memorial-wall/render.php:332
 msgid "Clear"
 msgstr ""
 
 #. translators: %d: number of memorials
 #. translators: %d: number of memorials created.
-#: blocks/memorial-wall/render.php:343
+#: blocks/memorial-wall/render.php:346
 #: includes/admin/class-activity-log.php:1222
 #, php-format
 msgid "%d memorial"
@@ -737,7 +737,7 @@ msgid_plural "%d memorials"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:354
+#: blocks/memorial-wall/render.php:357
 #: includes/admin/class-dashboard-widget.php:441
 #: includes/admin/class-reports.php:159
 #: includes/woocommerce/class-my-account.php:1026
@@ -749,56 +749,56 @@ msgstr[1] ""
 msgid "Memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:367
-#: blocks/memorial-wall/render.php:601
+#: blocks/memorial-wall/render.php:370
+#: blocks/memorial-wall/render.php:604
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:512
+#: blocks/memorial-wall/render.php:515
 #: includes/core/helpers.php:263
 msgid "A Friend"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:548
+#: blocks/memorial-wall/render.php:551
 msgid "Light a candle"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:550
+#: blocks/memorial-wall/render.php:553
 msgid "1 candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:552
+#: blocks/memorial-wall/render.php:555
 #, php-format
 msgid "%d candles"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:570
+#: blocks/memorial-wall/render.php:573
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:597
+#: blocks/memorial-wall/render.php:600
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:611
+#: blocks/memorial-wall/render.php:614
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:624
+#: blocks/memorial-wall/render.php:627
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages
-#: blocks/memorial-wall/render.php:631
+#: blocks/memorial-wall/render.php:634
 #: templates/myaccount/my-memorials.php:63
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:646
+#: blocks/memorial-wall/render.php:649
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
@@ -870,7 +870,7 @@ msgstr ""
 msgid "This membership is already cancelled."
 msgstr ""
 
-#: includes/abilities/memorials.php:179
+#: includes/abilities/memorials.php:200
 msgid "Memorial not found."
 msgstr ""
 
@@ -929,7 +929,6 @@ msgstr ""
 msgid "Campaign not found."
 msgstr ""
 
-#. translators: %d: number of members goal.
 #: includes/abilities/reports.php:844
 #: includes/abilities/reports.php:1013
 #: includes/abilities/reports.php:1081
@@ -939,7 +938,6 @@ msgid_plural "%d members"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of members remaining to reach the goal.
 #: includes/abilities/reports.php:855
 #: includes/abilities/reports.php:1024
 #, php-format
@@ -984,8 +982,6 @@ msgstr ""
 msgid "Logo approved for %s"
 msgstr ""
 
-#. translators: %s: business name.
-#. translators: 1: business name; 2: reason.
 #: includes/admin/class-activity-log.php:1049
 #: includes/admin/class-activity-log.php:1053
 msgid "Unknown Business"
@@ -997,13 +993,11 @@ msgstr ""
 msgid "Logo rejected for %1$s: %2$s"
 msgstr ""
 
-#. translators: %d: WooCommerce order ID.
 #: includes/admin/class-activity-log.php:1058
 #, php-format
 msgid "Order #%d processed with errors"
 msgstr ""
 
-#. translators: %d: WooCommerce order ID.
 #: includes/admin/class-activity-log.php:1060
 #, php-format
 msgid "Order #%d processed successfully"
@@ -1015,16 +1009,38 @@ msgstr ""
 msgid "%1$s email sent to %2$s"
 msgstr ""
 
-#. translators: 1: email type (e.g. Receipt, Renewal reminder); 2: recipient's email address.
-#. translators: 1: the name the memorial honours; 2: family member's email address.
 #: includes/admin/class-activity-log.php:1064
 #: includes/admin/class-activity-log.php:1147
 msgid "(removed)"
 msgstr ""
 
+#. translators: %d: number of memorials.
+#: includes/admin/class-activity-log.php:1068
+#, php-format
+msgid "Notify Family had never sent its email: %d memorial marked as notified is waiting to notify the family again"
+msgid_plural "Notify Family had never sent its email: %d memorials marked as notified are waiting to notify the family again"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of activity log entries deleted.
+#: includes/admin/class-activity-log.php:1072
+#, php-format
+msgid "Cleanup deleted %d entry past its retention period"
+msgid_plural "Cleanup deleted %d entries past their retention period"
+msgstr[0] ""
+msgstr[1] ""
+
 #: includes/admin/class-activity-log.php:1075
 msgid "an import"
 msgstr ""
+
+#. translators: 1: number of entries; 2: the import, e.g. "CSV import of gifts.csv: 120 rows, 120 created".
+#: includes/admin/class-activity-log.php:1077
+#, php-format
+msgid "Deleted %1$d entry of %2$s"
+msgid_plural "Deleted %1$d entries of %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: comma-separated list of setting keys that no longer exist.
 #: includes/admin/class-activity-log.php:1088
@@ -1038,13 +1054,11 @@ msgstr ""
 msgid "Settings updated: %s"
 msgstr ""
 
-#. translators: %s: name of a setting group, e.g. Membership tiers.
 #: includes/admin/class-activity-log.php:1096
 #, php-format
 msgid "%s reset to the defaults"
 msgstr ""
 
-#. translators: 1: name of a setting group, e.g. Membership tiers; 2: the changes.
 #: includes/admin/class-activity-log.php:1098
 #, php-format
 msgid "%1$s changed: %2$s"
@@ -1080,6 +1094,14 @@ msgstr ""
 msgid "Address updated for %1$s (from %2$s)"
 msgstr ""
 
+#. translators: 1: order number; 2: number of lines on it.
+#: includes/admin/class-activity-log.php:1128
+#, php-format
+msgid "Order #%1$d synced: %2$d line"
+msgid_plural "Order #%1$d synced: %2$d lines"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: donor's name; 2: membership end date.
 #: includes/admin/class-activity-log.php:1132
 #, php-format
@@ -1092,13 +1114,11 @@ msgstr ""
 msgid "Membership for %1$s extended to %2$s"
 msgstr ""
 
-#. translators: 1: donor's name; 2: cancellation reason.
 #: includes/admin/class-activity-log.php:1141
 #, php-format
 msgid "%1$s cancelled membership: %2$s"
 msgstr ""
 
-#. translators: %s: donor's name.
 #: includes/admin/class-activity-log.php:1143
 #, php-format
 msgid "%s cancelled membership"
@@ -1247,13 +1267,11 @@ msgid_plural "%d new donors"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: the import, e.g. "CSV import of donations.csv"; 2: its counts, e.g. "120 rows, 100 created, 20 skipped".
 #: includes/admin/class-activity-log.php:1236
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
-#. translators: %s: the import, e.g. "CSV import of donations.csv".
 #: includes/admin/class-activity-log.php:1238
 #, php-format
 msgid "%s finished with nothing to do"
@@ -1553,6 +1571,14 @@ msgstr ""
 msgid "Recalculated donor totals: %1$d donors, %2$d changed"
 msgstr ""
 
+#. translators: %d: number of orders.
+#: includes/admin/class-activity-log.php:1666
+#, php-format
+msgid "Reset Legacy Order Sync flags on %d order"
+msgid_plural "Reset Legacy Order Sync flags on %d orders"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: number of records repaired; 2: number that failed.
 #: includes/admin/class-activity-log.php:1669
 #, php-format
@@ -1565,13 +1591,11 @@ msgstr ""
 msgid "Applied past refunds: %1$d orders checked, %2$d gifts changed, %3$d refunds to match"
 msgstr ""
 
-#. translators: 1: refund ID; 2: order number; 3: record ID.
 #: includes/admin/class-activity-log.php:1676
 #, php-format
 msgid "Refund #%1$d on order #%2$d matched to #%3$d"
 msgstr ""
 
-#. translators: 1: refund ID; 2: order number.
 #: includes/admin/class-activity-log.php:1678
 #, php-format
 msgid "Refund #%1$d on order #%2$d marked as returning no gift"
@@ -1615,7 +1639,6 @@ msgstr ""
 msgid "No activity recorded for this record yet."
 msgstr ""
 
-#. translators: %s: the import or tool run the entry belongs to.
 #: includes/admin/class-activity-log.php:1942
 #: includes/admin/class-reports.php:428
 #: includes/admin/class-reports.php:583
@@ -1939,13 +1962,11 @@ msgstr[1] ""
 msgid "That order or refund was not found."
 msgstr ""
 
-#. translators: 1: record ID; 2: order number.
 #: includes/admin/class-data-integrity.php:135
 #, php-format
 msgid "Refund applied to #%1$d on order #%2$s."
 msgstr ""
 
-#. translators: %s: order number.
 #: includes/admin/class-data-integrity.php:137
 #, php-format
 msgid "Refund on order #%s marked as not returning a gift."
@@ -2777,7 +2798,6 @@ msgstr ""
 msgid "The memorial ability could not be loaded."
 msgstr ""
 
-#. translators: 1: donor's name; 2: donor's email address.
 #. translators: 1: membership start date, 2: membership end date
 #: includes/admin/class-memorial-quick-add.php:543
 #: templates/myaccount/my-memberships.php:108
@@ -2785,7 +2805,6 @@ msgstr ""
 msgid "%1$s — %2$s"
 msgstr ""
 
-#. translators: %s: donor's name.
 #: includes/admin/class-memorial-quick-add.php:545
 #, php-format
 msgid "%s (no email)"
@@ -2935,7 +2954,6 @@ msgstr ""
 msgid "Confirmation emailed."
 msgstr ""
 
-#. translators: %s: why it wasn't sent.
 #: includes/admin/class-memorial-quick-add.php:852
 #, php-format
 msgid "Confirmation not sent: %s"
@@ -2945,7 +2963,6 @@ msgstr ""
 msgid "Family emailed."
 msgstr ""
 
-#. translators: %s: why it wasn't sent.
 #: includes/admin/class-memorial-quick-add.php:858
 #, php-format
 msgid "Family not emailed: %s"
@@ -3976,7 +3993,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1192
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:484
+#: shelterkit-donations.php:488
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4434,6 +4451,10 @@ msgstr ""
 msgid "Choose which format of email to send."
 msgstr ""
 
+#: includes/rest/class-private-records-controller.php:59
+msgid "Sorry, you are not allowed to view these records."
+msgstr ""
+
 #: includes/rest/class-rest-controller.php:345
 #: includes/rest/class-rest-controller.php:369
 #: includes/rest/class-rest-controller.php:397
@@ -4861,47 +4882,47 @@ msgstr ""
 msgid "ShelterKit Donations requires WordPress 6.9 or higher."
 msgstr ""
 
-#: shelterkit-donations.php:129
+#: shelterkit-donations.php:133
 msgid "Abilities for managing animal shelter donations."
 msgstr ""
 
-#: shelterkit-donations.php:133
+#: shelterkit-donations.php:137
 msgid "Shelter Memberships"
 msgstr ""
 
-#: shelterkit-donations.php:134
+#: shelterkit-donations.php:138
 msgid "Abilities for managing shelter memberships."
 msgstr ""
 
-#: shelterkit-donations.php:138
+#: shelterkit-donations.php:142
 msgid "Shelter Memorials"
 msgstr ""
 
-#: shelterkit-donations.php:139
+#: shelterkit-donations.php:143
 msgid "Abilities for managing memorial donations."
 msgstr ""
 
-#: shelterkit-donations.php:143
+#: shelterkit-donations.php:147
 msgid "Shelter Donors"
 msgstr ""
 
-#: shelterkit-donations.php:144
+#: shelterkit-donations.php:148
 msgid "Abilities for managing donor profiles."
 msgstr ""
 
-#: shelterkit-donations.php:148
+#: shelterkit-donations.php:152
 msgid "Shelter Reports"
 msgstr ""
 
-#: shelterkit-donations.php:149
+#: shelterkit-donations.php:153
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:485
+#: shelterkit-donations.php:489
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:486
+#: shelterkit-donations.php:490
 msgid "Set up products"
 msgstr ""
 
@@ -5362,13 +5383,11 @@ msgstr ""
 msgid "Thank you for supporting our mission to help animals in need!"
 msgstr ""
 
-#. translators: %s: honoree name
 #: templates/emails/memorial-confirmation-plain.php:30
 #, php-format
 msgid "Thank you for your thoughtful tribute in honor of %s."
 msgstr ""
 
-#. translators: %s: honoree name
 #: templates/emails/memorial-confirmation-plain.php:32
 #, php-format
 msgid "Thank you for your heartfelt memorial tribute in honor of %s."
@@ -5423,13 +5442,11 @@ msgstr ""
 msgid "With deepest gratitude,"
 msgstr ""
 
-#. translators: %s: honoree name
 #: templates/emails/memorial-confirmation.php:44
 #, php-format
 msgid "Thank you for your thoughtful tribute in honor of %s. Your gift helps us continue our mission."
 msgstr ""
 
-#. translators: %s: honoree name
 #: templates/emails/memorial-confirmation.php:46
 #, php-format
 msgid "Thank you for your heartfelt memorial tribute in honor of %s. Your donation helps us continue our mission while honoring the memory of your loved one."
@@ -5451,26 +5468,22 @@ msgstr ""
 msgid "This donation is tax-deductible. Please keep this email as your receipt for tax purposes."
 msgstr ""
 
-#. translators: 1: honoree name, 2: site name
 #: templates/emails/memorial-family-notification-plain.php:37
 #, php-format
 msgid "A generous donor has made a gift to %2$s in honor of %1$s."
 msgstr ""
 
-#. translators: 1: honoree name, 2: site name
 #: templates/emails/memorial-family-notification-plain.php:39
 #, php-format
 msgid "A generous donor has made a memorial donation to %2$s in loving memory of %1$s."
 msgstr ""
 
-#. translators: 1: donor name, 2: site name, 3: honoree name
 #: templates/emails/memorial-family-notification-plain.php:47
 #: templates/emails/memorial-family-notification.php:66
 #, php-format
 msgid "%1$s has made a gift to %2$s in honor of %3$s."
 msgstr ""
 
-#. translators: 1: donor name, 2: site name, 3: honoree name
 #: templates/emails/memorial-family-notification-plain.php:49
 #: templates/emails/memorial-family-notification.php:68
 #, php-format
@@ -5515,13 +5528,11 @@ msgstr ""
 msgid "With heartfelt sympathy,"
 msgstr ""
 
-#. translators: 1: honoree name, 2: site name
 #: templates/emails/memorial-family-notification.php:56
 #, php-format
 msgid "We wanted to let you know that a generous donor has made a gift to %2$s in honor of %1$s."
 msgstr ""
 
-#. translators: 1: honoree name, 2: site name
 #: templates/emails/memorial-family-notification.php:58
 #, php-format
 msgid "We wanted to let you know that a generous donor has made a memorial donation to %2$s in loving memory of %1$s."
@@ -6692,20 +6703,20 @@ msgstr ""
 msgid "Show Send Card Option"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:69
+#: blocks/memorial-wall/edit.js:68
 msgid "Grid Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:75
+#: blocks/memorial-wall/edit.js:74
 msgid "Masonry Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:81
+#: blocks/memorial-wall/edit.js:80
 msgid "List Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:94
-msgid "Visitors can search by honoree name or donor name. Use the toolbar to quickly switch layouts."
+#: blocks/memorial-wall/edit.js:95
+msgid "Visitors can search by honoree name. Use the toolbar to quickly switch layouts."
 msgstr ""
 
 #: blocks/memorial-wall/edit.js:104

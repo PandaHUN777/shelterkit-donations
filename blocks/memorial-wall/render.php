@@ -126,7 +126,10 @@ if ( $ability ) {
     $result = $query->paginate( $current_page, $per_page );
 }
 
-$items       = $result['items'] ?? [];
+// Public fields only, whoever is viewing: the items go into the page's
+// data-wp-context, which any visitor, crawler or page cache can read, and an
+// administrator's ability call returns the whole record.
+$items       = array_map( [ \Starter_Shelter\Core\Record_Privacy::class, 'public_memorial' ], $result['items'] ?? [] );
 $total       = (int) ( $result['total'] ?? 0 );
 $total_pages = (int) ( $result['total_pages'] ?? 0 );
 
@@ -354,7 +357,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         aria-label="<?php esc_attr_e( 'Memorials', 'shelterkit-donations' ); ?>"
         data-wp-class--is-loading="context.isLoading"
         data-wp-bind--aria-busy="context.isLoading"
-        data-wp-watch--highlight="callbacks.applyHighlights"
+        data-wp-watch---highlight="callbacks.applyHighlights"
     >
         <?php // Loading overlay — hidden by default, shown when isLoading is true ?>
         <div

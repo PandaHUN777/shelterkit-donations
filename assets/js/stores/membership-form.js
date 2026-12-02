@@ -27,6 +27,39 @@ const { state, actions } = store( NAMESPACE, {
 	state: {
 		forms: {},
 
+		// Derived state for the conditions a directive negates: WordPress 7.2
+		// stopped calling a negated function (`!callbacks.x` is undefined), so
+		// every hidden section showed and no submit button disabled. The
+		// callbacks of the same names return these.
+		get canProceed() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			if ( ! form || form.isProcessing ) return false;
+			const hasTier = !! form.selectedTier;
+			const businessValid = form.membershipType !== 'business' || form.donorName.trim().length > 0;
+			return hasTier && businessValid && ctx.productConfigured;
+		},
+		get hasTierSelected() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			return !! form?.selectedTier;
+		},
+		get isFamilyTier() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			return form?.membershipType === 'individual' && form?.selectedTier === 'family';
+		},
+		get hasLogo() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			return !! form?.logoPreview;
+		},
+		get isBusinessMembership() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			return form?.membershipType === 'business';
+		},
+
 		/**
 		 * This form's state, for directives.
 		 *
@@ -246,18 +279,11 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		hasTierSelected() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return !! form?.selectedTier;
+			return state.hasTierSelected;
 		},
 
 		canProceed() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form || form.isProcessing ) return false;
-			const hasTier = !! form.selectedTier;
-			const businessValid = form.membershipType !== 'business' || form.donorName.trim().length > 0;
-			return hasTier && businessValid && ctx.productConfigured;
+			return state.canProceed;
 		},
 
 		isTierSelected() {
@@ -299,9 +325,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		isFamilyTier() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'individual' && form?.selectedTier === 'family';
+			return state.isFamilyTier;
 		},
 
 		getDonorNameHelp() {
@@ -313,9 +337,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		hasLogo() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return !! form?.logoPreview;
+			return state.hasLogo;
 		},
 
 		getLogoSrc() {
@@ -325,9 +347,7 @@ const { state, actions } = store( NAMESPACE, {
 		},
 
 		isBusinessMembership() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			return form?.membershipType === 'business';
+			return state.isBusinessMembership;
 		},
 
 		getMembershipTypeLabel() {

@@ -15,7 +15,7 @@ namespace Starter_Shelter\REST;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query };
+use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query, Record_Privacy };
 use Starter_Shelter\Helpers;
 use WP_REST_Server;
 use WP_REST_Request;
@@ -656,6 +656,15 @@ function get_public_memorials( WP_REST_Request $request ): WP_REST_Response {
             ? wp_trim_words( $item['tribute_message'], 20 )
             : '';
     }
+    unset( $item );
+
+    // A public route: each memorial's public fields only, whoever asks. The
+    // record also holds the family's email and address, the donor and the
+    // amount.
+    $result['items'] = array_map(
+        static fn ( array $item ): array => Record_Privacy::public_memorial( $item, [ 'tribute_excerpt' ] ),
+        $result['items']
+    );
 
     return new WP_REST_Response( $result, 200 );
 }

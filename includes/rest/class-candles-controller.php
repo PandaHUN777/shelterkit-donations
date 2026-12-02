@@ -71,9 +71,10 @@ add_action( 'rest_api_init', __NAMESPACE__ . '\\register_candle_routes' );
 function toggle_candle( WP_REST_Request $request ): WP_REST_Response {
 	$memorial_id = $request->get_param( 'memorial_id' );
 
-	// Verify the memorial exists.
-	$memorial = get_post( $memorial_id );
-	if ( ! $memorial || 'skdon_memorial' !== $memorial->post_type ) {
+	// Only a memorial on the site: lighting a candle on a draft, private or
+	// trashed one wrote to it and confirmed it existed. Each answers as a
+	// missing memorial does.
+	if ( ! \Starter_Shelter\Core\Record_Privacy::is_public_memorial( (int) $memorial_id ) ) {
 		return new WP_REST_Response( [ 'error' => 'Memorial not found.' ], 404 );
 	}
 

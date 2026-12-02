@@ -79,7 +79,7 @@ $context = [
     data-wp-interactive="shelter-donations/business-slideshow"
     <?php echo wp_interactivity_data_wp_context( $context ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_interactivity_data_wp_context() returns an escaped data-wp-context attribute. ?>
     <?php if ( $has_controls ) : ?>
-    data-wp-watch--autoplay="callbacks.autoplay"
+    data-wp-watch---autoplay="callbacks.autoplay"
     data-wp-on--mouseenter="actions.pause"
     data-wp-on--mouseleave="actions.resume"
     data-wp-on--focusin="actions.pause"

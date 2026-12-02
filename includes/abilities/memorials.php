@@ -12,7 +12,7 @@ namespace Starter_Shelter\Abilities\Memorials;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Query, Entity_Hydrator };
+use Starter_Shelter\Core\{ Query, Entity_Hydrator, Record_Privacy };
 use Starter_Shelter\Helpers;
 use WP_Error;
 
@@ -127,9 +127,14 @@ function create( array $input ): array|WP_Error {
  * @return array Paginated memorial list.
  */
 function list_memorials( array $input = [] ): array {
+    // The ability is public, for the Memorial Wall. Filtering by donor would
+    // link a donor's anonymous memorials to their named ones (an anonymity
+    // bypass, like searching donor names), so it is for administrators only.
+    $private = Record_Privacy::can_see_private();
+
     $query = Query::for( 'skdon_memorial' )
-        ->withPermalinks()                    // ← one-line addition
-        ->where( 'donor_id', $input['donor_id'] ?? null )
+        ->withPermalinks()
+        ->where( 'donor_id', $private ? ( $input['donor_id'] ?? null ) : null )
         ->whereInTaxonomy( 'skdon_campaign', $input['campaign_id'] ?? null )
         // Public wall search targets the honoree only. Searching donor_display_name
         // would match the real name even on memorials shown as "Anonymous Donor",
@@ -156,10 +161,18 @@ function list_memorials( array $input = [] ): array {
         $query->whereInTaxonomy( 'skdon_memorial_year', (string) $input['year'], 'slug' );
     }
 
-    return $query->paginate(                  // ← direct return, no loop
+    $result = $query->paginate(
         max( 1, (int) ( $input['page'] ?? 1 ) ),
         max( 1, (int) ( $input['per_page'] ?? 12 ) )
     );
+
+    // Anyone else sees each memorial's public fields only: the record also
+    // holds the family's email and address, the donor and the amount.
+    if ( ! $private ) {
+        $result['items'] = array_map( [ Record_Privacy::class, 'public_memorial' ], $result['items'] ?? [] );
+    }
+
+    return $result;
 }
 
 /**
@@ -171,7 +184,15 @@ function list_memorials( array $input = [] ): array {
  * @return array|WP_Error Memorial data or error.
  */
 function get( array $input ): array|WP_Error {
-    $result = Entity_Hydrator::get( 'skdon_memorial', $input['memorial_id'] );
+    $memorial_id = (int) $input['memorial_id'];
+    $private     = Record_Privacy::can_see_private();
+
+    // The ability is public: anyone else may read a published memorial only.
+    // A draft, private, trashed or refunded one answers as if it didn't
+    // exist, so the answer can't confirm an ID either.
+    $result = $private || Record_Privacy::is_public_memorial( $memorial_id )
+        ? Entity_Hydrator::get( 'skdon_memorial', $memorial_id )
+        : null;
 
     if ( ! $result ) {
         return new WP_Error(
@@ -182,7 +203,7 @@ function get( array $input ): array|WP_Error {
     }
 
     // Add permalink.
-    $result['permalink'] = get_permalink( $input['memorial_id'] );
+    $result['permalink'] = get_permalink( $memorial_id );
 
-    return $result;
+    return $private ? $result : Record_Privacy::public_memorial( $result );
 }

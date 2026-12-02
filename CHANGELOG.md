@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-01
+
+### Security
+- **Donors', families' and gifts' details were readable by anyone.** A
+  memorial holds the family's email and postal address, the donor, the
+  amount and the order, and every release before this one gave all of it
+  to visitors:
+  - in the Memorial Wall page's HTML, for every memorial it showed;
+  - from the public Memorial list and get abilities, their Abilities REST
+    routes, and `/wp-json/shelter-donations/v1/memorials`;
+  - from the core REST API, which also listed every donor, donation and
+    membership by name, anonymous gifts included.
+
+  The public now sees a memorial's tribute and nothing else: the honoree,
+  type, dedication, message, photo, date, candles and the donor's name
+  (or "Anonymous"). Donors, donations and memberships are for
+  administrators only in core REST.
+- **A memorial that wasn't on the site could still be read** through the
+  get ability, whether a draft, private, pending, trashed, refunded or
+  password-protected. It now answers as if the memorial didn't exist, and
+  candles can be lit only on a memorial on the site.
+- **The memorial list's donor filter tied anonymous memorials to their
+  donors.** It now works for administrators only.
+- **An Editor could change or delete any record over the REST API.** The
+  plugin's post types used WordPress's "post" capabilities. Every one is
+  now the capability the plugin's own screens require, Manage Options.
+- **Block bindings gave any record's fields to anyone who can write a
+  post,** in a preview. They now give others only a published memorial's
+  public fields, and a donor their own record.
+
+Pages cached before this update still hold the old Memorial Wall: purge
+the page cache after updating.
+
+### Fixed
+- **The forms, Memorial Wall and business slideshow broke on WordPress
+  7.2** (December 8), which drops two deprecated Interactivity API
+  behaviours. On 7.2-RC4, with no error anywhere:
+  - every section the donation, memorial and membership forms hide showed:
+    the business fields and tiers, the family-tier note, the logo preview
+    and the anonymous-gift explainer;
+  - no submit button disabled, so the membership and memorial forms could
+    be sent before a tier or honoree was chosen;
+  - the Memorial Wall's search highlight and the business slideshow's
+    autoplay never ran.
+
+  Each now works the same on 7.2 as on 7.1. The Memorial Wall's editor
+  tip no longer uses the Tip component 7.2 deprecates, and no longer says
+  visitors can search donor names: the wall searches honorees only.
+
 ## [3.2.0] - 2026-11-19
 
 ### Added
