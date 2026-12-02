@@ -36,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   only where this plugin was installed before 3.1.0.
 - **Copying the default product images overwrote uploads of the same
   name,** including an earlier copy another product still used.
+- **30 strings reached translators without their translator comment,** or
+  with another string's. Each was one of a pair of messages a ternary chose
+  between, and WP-CLI 3's `make-pot` gives every string in a statement the
+  statement's first comment and drops one written before a branch. Each
+  message now has its own statement, and a unit test keeps the pattern out.
 
 ## [3.2.1] - 2026-12-01
 

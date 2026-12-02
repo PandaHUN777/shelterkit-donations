@@ -24,14 +24,19 @@ printf(
 );
 echo "\n\n";
 
-printf(
-    $in_honor
+if ( $in_honor ) {
+    printf(
         /* translators: %s: honoree name */
-        ? esc_html__( 'Thank you for your thoughtful tribute in honor of %s.', 'shelterkit-donations' )
+        esc_html__( 'Thank you for your thoughtful tribute in honor of %s.', 'shelterkit-donations' ),
+        esc_html( $memorial['honoree_name'] ?? '' )
+    );
+} else {
+    printf(
         /* translators: %s: honoree name */
-        : esc_html__( 'Thank you for your heartfelt memorial tribute in honor of %s.', 'shelterkit-donations' ),
-    esc_html( $memorial['honoree_name'] ?? '' )
-);
+        esc_html__( 'Thank you for your heartfelt memorial tribute in honor of %s.', 'shelterkit-donations' ),
+        esc_html( $memorial['honoree_name'] ?? '' )
+    );
+}
 echo "\n\n";
 
 echo '= ' . esc_html__( 'Memorial Details', 'shelterkit-donations' ) . " =\n\n";

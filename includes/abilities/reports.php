@@ -832,16 +832,24 @@ function campaign_progress( array $input ): array|WP_Error {
     $progress = $goal > 0 ? min( 100.0, round( ( $primary / $goal ) * 100, 1 ) ) : 0.0;
     $remaining = max( 0.0, $goal - $primary );
 
+    // One statement per string, so each keeps its translators comment.
+    if ( 'donation_drive' === $type ) {
+        $goal_formatted      = Helpers\format_currency( $goal );
+        $remaining_formatted = Helpers\format_currency( $remaining );
+    } else {
+        /* translators: %d: number of members goal. */
+        $goal_formatted = sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal );
+        /* translators: %d: number of members remaining to reach the goal. */
+        $remaining_formatted = sprintf( _n( '%d to go', '%d to go', (int) $remaining, 'shelterkit-donations' ), (int) $remaining );
+    }
+
     return [
         'campaign_id'         => $campaign_id,
         'name'                => $term->name,
         'type'                => $type,
         'goal'                => $goal,
         'goal_unit'           => 'donation_drive' === $type ? 'currency' : 'members',
-        'goal_formatted'      => 'donation_drive' === $type
-            ? Helpers\format_currency( $goal )
-            /* translators: %d: number of members goal. */
-            : sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal ),
+        'goal_formatted'      => $goal_formatted,
         'end_date'            => $end_date,
         'tier_filter'         => $tier,
         'raised'              => $raised,
@@ -849,10 +857,7 @@ function campaign_progress( array $input ): array|WP_Error {
         'member_count'        => $member_count,
         'progress'            => $progress,
         'remaining'           => $remaining,
-        'remaining_formatted' => 'donation_drive' === $type
-            ? Helpers\format_currency( $remaining )
-            /* translators: %d: number of members remaining to reach the goal. */
-            : sprintf( _n( '%d to go', '%d to go', (int) $remaining, 'shelterkit-donations' ), (int) $remaining ),
+        'remaining_formatted' => $remaining_formatted,
         'is_active'           => ! $end_date || strtotime( $end_date ) >= time(),
     ];
 }
@@ -1001,16 +1006,24 @@ function campaigns_progress( array $input = [] ): array {
             continue;
         }
 
+        // One statement per string, so each keeps its translators comment.
+        if ( 'donation_drive' === $type ) {
+            $goal_formatted      = Helpers\format_currency( $goal );
+            $remaining_formatted = Helpers\format_currency( $remaining );
+        } else {
+            /* translators: %d: number of members goal. */
+            $goal_formatted = sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal );
+            /* translators: %d: number of members remaining to reach the goal. */
+            $remaining_formatted = sprintf( _n( '%d to go', '%d to go', (int) $remaining, 'shelterkit-donations' ), (int) $remaining );
+        }
+
         $campaigns[] = [
             'campaign_id'         => $cid,
             'name'                => $term->name,
             'type'                => $type,
             'goal'                => $goal,
             'goal_unit'           => 'donation_drive' === $type ? 'currency' : 'members',
-            'goal_formatted'      => 'donation_drive' === $type
-                ? Helpers\format_currency( $goal )
-                /* translators: %d: number of members goal. */
-                : sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal ),
+            'goal_formatted'      => $goal_formatted,
             'end_date'            => $end_date,
             'tier_filter'         => $tier,
             'raised'              => $raised,
@@ -1018,10 +1031,7 @@ function campaigns_progress( array $input = [] ): array {
             'member_count'        => $member_count,
             'progress'            => $progress,
             'remaining'           => $remaining,
-            'remaining_formatted' => 'donation_drive' === $type
-                ? Helpers\format_currency( $remaining )
-                /* translators: %d: number of members remaining to reach the goal. */
-                : sprintf( _n( '%d to go', '%d to go', (int) $remaining, 'shelterkit-donations' ), (int) $remaining ),
+            'remaining_formatted' => $remaining_formatted,
             'is_active'           => $is_active,
         ];
     }
@@ -1067,18 +1077,23 @@ function campaign_report( array $input ): array|WP_Error {
     $goal     = '' !== $goal_raw && null !== $goal_raw ? (float) $goal_raw : null;
     $tier     = (string) get_term_meta( $campaign_id, '_skdon_membership_tier_filter', true );
 
+    // One statement per string, so its translators comment stays its own.
+    if ( null === $goal ) {
+        $goal_formatted = null;
+    } elseif ( 'donation_drive' === $type ) {
+        $goal_formatted = Helpers\format_currency( $goal );
+    } else {
+        /* translators: %d: number of members goal. */
+        $goal_formatted = sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal );
+    }
+
     $campaign = [
         'id'             => $campaign_id,
         'name'           => $term->name,
         'description'    => $term->description,
         'type'           => $type,
         'goal'           => $goal,
-        'goal_formatted' => null === $goal
-            ? null
-            : ( 'donation_drive' === $type
-                ? Helpers\format_currency( $goal )
-                /* translators: %d: number of members goal. */
-                : sprintf( _n( '%d member', '%d members', (int) $goal, 'shelterkit-donations' ), (int) $goal ) ),
+        'goal_formatted' => $goal_formatted,
         'tier_filter'    => $tier,
     ];
 

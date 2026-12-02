@@ -49,23 +49,33 @@ do_action( 'woocommerce_email_header', $heading, $email );
 
 <p>
     <?php
-    if ( $is_anonymous ) {
+    // One printf per message, so each keeps its translators comment.
+    if ( $is_anonymous && $in_honor ) {
         printf(
-            $in_honor
-                /* translators: 1: honoree name, 2: site name */
-                ? esc_html__( 'We wanted to let you know that a generous donor has made a gift to %2$s in honor of %1$s.', 'shelterkit-donations' )
-                /* translators: 1: honoree name, 2: site name */
-                : esc_html__( 'We wanted to let you know that a generous donor has made a memorial donation to %2$s in loving memory of %1$s.', 'shelterkit-donations' ),
+            /* translators: 1: honoree name, 2: site name */
+            esc_html__( 'We wanted to let you know that a generous donor has made a gift to %2$s in honor of %1$s.', 'shelterkit-donations' ),
             $honoree, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
             $site // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
         );
+    } elseif ( $is_anonymous ) {
+        printf(
+            /* translators: 1: honoree name, 2: site name */
+            esc_html__( 'We wanted to let you know that a generous donor has made a memorial donation to %2$s in loving memory of %1$s.', 'shelterkit-donations' ),
+            $honoree, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
+            $site // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+        );
+    } elseif ( $in_honor ) {
+        printf(
+            /* translators: 1: donor name, 2: site name, 3: honoree name */
+            esc_html__( '%1$s has made a gift to %2$s in honor of %3$s.', 'shelterkit-donations' ),
+            '<strong>' . esc_html( $memorial['donor_name'] ?? '' ) . '</strong>',
+            $site, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+            $honoree // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.
+        );
     } else {
         printf(
-            $in_honor
-                /* translators: 1: donor name, 2: site name, 3: honoree name */
-                ? esc_html__( '%1$s has made a gift to %2$s in honor of %3$s.', 'shelterkit-donations' )
-                /* translators: 1: donor name, 2: site name, 3: honoree name */
-                : esc_html__( '%1$s has made a memorial donation to %2$s in loving memory of %3$s.', 'shelterkit-donations' ),
+            /* translators: 1: donor name, 2: site name, 3: honoree name */
+            esc_html__( '%1$s has made a memorial donation to %2$s in loving memory of %3$s.', 'shelterkit-donations' ),
             '<strong>' . esc_html( $memorial['donor_name'] ?? '' ) . '</strong>',
             $site, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
             $honoree // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, inside <strong>.

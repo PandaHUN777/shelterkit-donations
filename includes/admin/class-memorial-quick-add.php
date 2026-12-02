@@ -538,11 +538,12 @@ final class Memorial_Quick_Add {
 	private static function donor_label( int $donor_id ): string {
 		$name  = (string) ( get_post_meta( $donor_id, '_skdon_display_name', true ) ?: get_the_title( $donor_id ) );
 		$email = (string) get_post_meta( $donor_id, '_skdon_email', true );
-		return '' !== $email
+		if ( '' !== $email ) {
 			/* translators: 1: donor's name; 2: donor's email address. */
-			? sprintf( __( '%1$s — %2$s', 'shelterkit-donations' ), $name, $email )
-			/* translators: %s: donor's name. */
-			: sprintf( __( '%s (no email)', 'shelterkit-donations' ), $name );
+			return sprintf( __( '%1$s — %2$s', 'shelterkit-donations' ), $name, $email );
+		}
+		/* translators: %s: donor's name. */
+		return sprintf( __( '%s (no email)', 'shelterkit-donations' ), $name );
 	}
 
 	// ─── Rendering ─────────────────────────────────────────────────
@@ -846,16 +847,20 @@ final class Memorial_Quick_Add {
 			) . ( ! empty( $r['donor_created'] ) ? ' ' . __( '(new donor)', 'shelterkit-donations' ) : '' ) . '.',
 		];
 		if ( array_key_exists( 'donor_email', $r ) ) {
-			$parts[] = true === $r['donor_email']
-				? __( 'Confirmation emailed.', 'shelterkit-donations' )
+			if ( true === $r['donor_email'] ) {
+				$parts[] = __( 'Confirmation emailed.', 'shelterkit-donations' );
+			} else {
 				/* translators: %s: why it wasn't sent. */
-				: sprintf( __( 'Confirmation not sent: %s', 'shelterkit-donations' ), (string) $r['donor_email'] );
+				$parts[] = sprintf( __( 'Confirmation not sent: %s', 'shelterkit-donations' ), (string) $r['donor_email'] );
+			}
 		}
 		if ( array_key_exists( 'family_email', $r ) ) {
-			$parts[] = true === $r['family_email']
-				? __( 'Family emailed.', 'shelterkit-donations' )
+			if ( true === $r['family_email'] ) {
+				$parts[] = __( 'Family emailed.', 'shelterkit-donations' );
+			} else {
 				/* translators: %s: why it wasn't sent. */
-				: sprintf( __( 'Family not emailed: %s', 'shelterkit-donations' ), (string) $r['family_email'] );
+				$parts[] = sprintf( __( 'Family not emailed: %s', 'shelterkit-donations' ), (string) $r['family_email'] );
+			}
 		}
 
 		$text = esc_html( implode( ' ', $parts ) );
