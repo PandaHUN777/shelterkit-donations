@@ -20,20 +20,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The admin scripts' handles and data objects use the `skdon` prefix**
   (`skdon-reports`, `skdonReports` and so on). Code that enqueued after or
   read one of the `sd` names needs the new one.
-- **The candle cookie is `skdon_candles`.** A visitor's `sd_candles` cookie
-  is still read, and replaced the next time they light or put out a candle.
+- **The candle cookie is `skdon_candles`.** The candles a visitor lit
+  before updating, under the old `sd_candles` cookie, show as unlit to them
+  until they light them again. The counts are unchanged.
 
 ### Removed
-- **The old `sd_` AJAX and admin-post action names.** 3.1.0 and 3.2.x
-  still answered them for cached pages. Purge any page cache when updating
-  from 2.x, 3.0 or 3.1, or a cached form fails until it is purged.
+- **The move from the 2.x names.** Releases 3.1 to 3.2.1 moved a site's
+  data from the `sd_` names to `skdon_` on its first request. 4.0 has no
+  move, no `wp shelterkit-donations migrate-prefix` command and no migration
+  guides. A site still on Shelter Donations 2.x or ShelterKit Donations 3.0
+  must install 3.2.1 first: on such a site 4.0 stays inert and says so on
+  the Dashboard and the Plugins screen. Also gone: the copy of a cart's item
+  data saved in a session before the move.
+- **The old `sd_` AJAX and admin-post action names.** 3.1.0 to 3.2.1 still
+  answered them for cached pages. Purge any page cache when updating, or a
+  cached form fails until it is purged.
 
 ### Fixed
-- **A new install could take over another plugin's data.** The move from
-  `sd_` to `skdon_` names ran on every new install, so a site where another
-  plugin used a name on its lists, such as an `sd_donation` post type,
-  would have had that plugin's posts, terms and meta renamed. It now runs
-  only where this plugin was installed before 3.1.0.
+- **A new install could take over another plugin's data.** 3.1 to 3.2.1 ran
+  the move from the 2.x names on every new install, so a site where another
+  plugin used a name on its lists, such as an `sd_donation` post type, would
+  have had that plugin's posts, terms and meta renamed. 4.0 has no move.
+- **Uninstall left options behind.** With "Delete all data on uninstall"
+  on, options added since 3.1 survived: the settings version and the notice
+  of switches turned on, the family-notification repair and its notice,
+  and the date repair. Uninstall now reads a list of every stored name, and
+  a test fails when the code writes one that isn't on it.
 - **Copying the default product images overwrote uploads of the same
   name,** including an earlier copy another product still used.
 - **30 strings reached translators without their translator comment,** or

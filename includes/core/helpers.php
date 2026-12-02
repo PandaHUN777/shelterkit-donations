@@ -557,9 +557,9 @@ function get_dedication_type_label( string $type ): string {
  * Resolve a memorial's family-notification settings as a nested array.
  *
  * Storage is five flat `_skdon_notify_family_*` meta keys. Rows written
- * before 1.1.2 kept a single nested family-notification array instead;
- * Core\Prefix_Migration expands those into the flat keys (#30), so there is
- * nothing left to fall back to.
+ * before 1.1.2 kept a single nested family-notification array instead; the
+ * move to the skdon_ names (3.1 to 3.2.1) expanded those into the flat keys
+ * (#30), so there is nothing left to fall back to.
  *
  * Always returns the same five-key shape so consumers can dot-access
  * `enabled`, `name`, `email`, `address`, `send_card` uniformly.

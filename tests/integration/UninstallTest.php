@@ -101,29 +101,43 @@ final class UninstallTest extends WP_UnitTestCase {
     }
 
     /**
-     * A site can be uninstalled before it ever loaded the release that moved
-     * its data, so the purge also removes the 2.x names.
+     * Every option, transient and per-user option the plugin stores, by
+     * name. Until 4.0 the options added since 3.1 (the settings version, the
+     * family-notification repair, the date repair) survived a purge.
      */
-    public function test_purge_removes_data_still_under_the_old_names(): void {
-        $memorial = self::factory()->post->create( [ 'post_type' => 'sd_memorial' ] );
-        $user     = self::factory()->user->create();
-        update_user_meta( $user, '_sd_candles', [ $memorial ] );
-        update_option( 'sd_donation_product_id', 42 );
-        update_option( 'woocommerce_sd_donation_receipt_settings', [ 'enabled' => 'no' ] );
-        update_option( 'sd_organization', [ 'name' => 'Old Shelter' ] );
-        set_transient( 'sd_menu_pending_count', 2 );
-        set_transient( 'sd_donor_id_9', 3 );
+    public function test_purge_removes_every_stored_name(): void {
+        $names = \Starter_Shelter\Core\Stored_Names::class;
+        $user  = self::factory()->user->create();
+        foreach ( $names::OPTIONS as $option ) {
+            update_option( $option, 1 );
+        }
+        update_option( 'skdon_config_settings_pet_species', [ 'dog' => 'Dog' ] );
+        foreach ( $names::TRANSIENTS as $transient ) {
+            set_transient( $transient, 1 );
+        }
+        foreach ( $names::TRANSIENT_PREFIXES as $prefix ) {
+            set_transient( $prefix . '42', 1 );
+        }
+        foreach ( $names::USER_OPTIONS as $option ) {
+            update_user_option( $user, $option, 'year' );
+        }
         update_option( 'starter_shelter_options', [ 'delete_data_on_uninstall' => true ] );
 
         starter_shelter_run_uninstall();
         wp_cache_flush();
 
-        $this->assertNull( get_post( $memorial ) );
-        $this->assertSame( '', get_user_meta( $user, '_sd_candles', true ) );
-        $this->assertFalse( get_option( 'sd_donation_product_id' ) );
-        $this->assertFalse( get_option( 'woocommerce_sd_donation_receipt_settings' ) );
-        $this->assertFalse( get_option( 'sd_organization' ) );
-        $this->assertFalse( get_transient( 'sd_menu_pending_count' ) );
-        $this->assertFalse( get_transient( 'sd_donor_id_9' ) );
+        foreach ( $names::OPTIONS as $option ) {
+            $this->assertFalse( get_option( $option ), $option );
+        }
+        $this->assertFalse( get_option( 'skdon_config_settings_pet_species' ) );
+        foreach ( $names::TRANSIENTS as $transient ) {
+            $this->assertFalse( get_transient( $transient ), $transient );
+        }
+        foreach ( $names::TRANSIENT_PREFIXES as $prefix ) {
+            $this->assertFalse( get_transient( $prefix . '42' ), $prefix );
+        }
+        foreach ( $names::USER_OPTIONS as $option ) {
+            $this->assertFalse( get_user_option( $option, $user ), $option );
+        }
     }
 }

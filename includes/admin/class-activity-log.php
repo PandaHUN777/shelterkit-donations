@@ -40,7 +40,7 @@ class Activity_Log {
 
     /**
      * Option holding the schema version this site's table was built at.
-     * Listed in Core\Prefix_Migration::OPTIONS, so uninstall removes it with the table.
+     * Listed in Core\Stored_Names::OPTIONS, so uninstall removes it with the table.
      *
      * @var string
      */

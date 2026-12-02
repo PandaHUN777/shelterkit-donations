@@ -12,8 +12,8 @@
  *   family-notification settings. The sibling `notify_family` field
  *   (type: object) describes the composite shape that
  *   `Helpers\get_memorial_notify_family()` returns and the email
- *   placeholders walk; nothing stores it. Core\Prefix_Migration expands
- *   pre-1.1.2 nested rows into the flat keys (#30).
+ *   placeholders walk; nothing stores it. The move to the skdon_ names
+ *   (3.1 to 3.2.1) expanded pre-1.1.2 nested rows into the flat keys (#30).
  *   The memorial form collects them onto the cart item; there are no
  *   checkout fields (#57).
  * - The ability `shelter-memorials/create.input.notify_family`

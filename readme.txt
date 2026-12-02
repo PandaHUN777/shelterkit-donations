@@ -140,7 +140,7 @@ Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGE
 Security release, also needed for WordPress 7.2: visitors could read donors' and families' contact details and gifts. Update now, then purge any page cache. From 2.x, first read MIGRATION-skdon-prefix.md in the GitHub repository.
 
 = 3.2.0 =
-Fixes family emails, dates on sites not set to UTC, and double-counted memorials. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/main/migration-scripts/MIGRATION-skdon-prefix.md. Then run Data Tools → Recalculate and check Settings → General.
+Fixes family emails, dates on sites not set to UTC, and double-counted memorials. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/v3.2.1/migration-scripts/MIGRATION-skdon-prefix.md. Then run Data Tools → Recalculate and check Settings → General.
 
 = 3.1.0 =
 Moves stored data to new names on the first request, and makes refunds count. Back up first. From 2.x, follow MIGRATION-skdon-prefix.md in the GitHub repository; afterwards, run Data Tools → Order Records.

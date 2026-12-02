@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-02T03:03:50+00:00\n"
+"POT-Creation-Date: 2026-12-02T03:11:43+00:00\n"
 "Project-Id-Version: ShelterKit Donations 3.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -16,8 +16,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: shelterkit-donations.php:3
-#: shelterkit-donations.php:131
-#: shelterkit-donations.php:371
+#: shelterkit-donations.php:150
+#: shelterkit-donations.php:390
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-menu.php:55
 #: includes/admin/class-menu.php:93
@@ -4011,7 +4011,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1192
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:500
+#: shelterkit-donations.php:519
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4404,18 +4404,6 @@ msgstr[1] ""
 
 #: includes/core/class-family-notification.php:157
 msgid "See memorials waiting to notify the family"
-msgstr ""
-
-#: includes/core/class-prefix-migration.php:403
-msgid "ShelterKit Donations is paused: its data was moved back to the 2.x names for a rollback. Install a 2.x release. To move the data forward again instead, deactivate and reactivate this plugin, or run `wp shelterkit-donations migrate-prefix`."
-msgstr ""
-
-#: includes/core/class-prefix-migration.php:412
-msgid "ShelterKit Donations has not finished moving its data to the new storage names, so it is switched off until it does. It retries on every request. Check the database, then reload this page."
-msgstr ""
-
-#: includes/core/class-prefix-migration.php:430
-msgid "ShelterKit Donations moved its stored data to the new skdon_ names."
 msgstr ""
 
 #: includes/core/helpers.php:600
@@ -4896,51 +4884,57 @@ msgstr ""
 msgid "ShelterKit Donations: refund #%d names no order lines, and this order has more than one, so it isn't clear which gift it returns. Choose one under ShelterKit Donations → Data Tools → Order Records."
 msgstr ""
 
-#: shelterkit-donations.php:88
+#. translators: %s: link to the ShelterKit Donations 3.2.1 release.
+#: shelterkit-donations.php:77
+#, php-format
+msgid "<strong>ShelterKit Donations is paused.</strong> This site’s donations, donors, memberships and memorials are still stored the way Shelter Donations 2.x and ShelterKit Donations 3.0 stored them, which 4.0 can’t read. Install %s first: it moves the data on its first page load. Then update to 4.0."
+msgstr ""
+
+#: shelterkit-donations.php:107
 msgid "ShelterKit Donations requires WordPress 6.9 or higher."
 msgstr ""
 
-#: shelterkit-donations.php:132
+#: shelterkit-donations.php:151
 msgid "Abilities for managing animal shelter donations."
 msgstr ""
 
-#: shelterkit-donations.php:136
+#: shelterkit-donations.php:155
 msgid "Shelter Memberships"
 msgstr ""
 
-#: shelterkit-donations.php:137
+#: shelterkit-donations.php:156
 msgid "Abilities for managing shelter memberships."
 msgstr ""
 
-#: shelterkit-donations.php:141
+#: shelterkit-donations.php:160
 msgid "Shelter Memorials"
 msgstr ""
 
-#: shelterkit-donations.php:142
+#: shelterkit-donations.php:161
 msgid "Abilities for managing memorial donations."
 msgstr ""
 
-#: shelterkit-donations.php:146
+#: shelterkit-donations.php:165
 msgid "Shelter Donors"
 msgstr ""
 
-#: shelterkit-donations.php:147
+#: shelterkit-donations.php:166
 msgid "Abilities for managing donor profiles."
 msgstr ""
 
-#: shelterkit-donations.php:151
+#: shelterkit-donations.php:170
 msgid "Shelter Reports"
 msgstr ""
 
-#: shelterkit-donations.php:152
+#: shelterkit-donations.php:171
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:501
+#: shelterkit-donations.php:520
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:502
+#: shelterkit-donations.php:521
 msgid "Set up products"
 msgstr ""
 

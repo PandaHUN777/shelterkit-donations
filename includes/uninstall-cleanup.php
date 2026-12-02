@@ -18,9 +18,9 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
-// The lists of every stored name, old and new (#30). Self-contained: it needs
-// nothing from the plugin's bootstrap.
-require_once __DIR__ . '/core/class-prefix-migration.php';
+// Every stored name. Self-contained: it needs nothing from the plugin's
+// bootstrap.
+require_once __DIR__ . '/core/class-stored-names.php';
 
 /**
  * Run uninstall cleanup across the install (network-aware), honoring each
@@ -46,11 +46,9 @@ function starter_shelter_maybe_purge_current_site(): void {
     // Scheduled events are not data, so they go whatever the preserve setting.
     // Deactivation normally clears them first; this catches a site where it
     // did not. The plugin is not loaded here, so the hooks are named directly.
-    foreach ( \Starter_Shelter\Core\Prefix_Migration::CRON_HOOKS as $hook ) {
+    foreach ( \Starter_Shelter\Core\Stored_Names::CRON_HOOKS as $hook ) {
         wp_clear_scheduled_hook( $hook );
-        wp_clear_scheduled_hook( \Starter_Shelter\Core\Prefix_Migration::new_name( $hook ) );
     }
-    wp_clear_scheduled_hook( 'starter_shelter_renewal_reminders' );
 
     $options = get_option( 'starter_shelter_options', [] );
 
@@ -66,16 +64,14 @@ function starter_shelter_maybe_purge_current_site(): void {
  */
 function starter_shelter_purge_site_data(): void {
     global $wpdb;
-    $prefix = \Starter_Shelter\Core\Prefix_Migration::class;
+    $names = \Starter_Shelter\Core\Stored_Names::class;
 
-    // Old names as well as new: a site can be uninstalled before the plugin
-    // ever loaded the release that moved its data (#30). Nothing here matches
-    // by `LIKE 'sd\_%'`, which also deleted other plugins' options.
-    $both = static fn ( array $old ): array => array_merge( $old, array_map( [ $prefix, 'new_name' ], $old ) );
+    // Every name is the plugin's own, listed in Stored_Names. Nothing here
+    // matches by a bare `LIKE 'skdon\_%'`, which could reach another plugin's.
 
     // 1. CPT posts + their meta and term relationships. The post_type strings
     // work even though the CPTs aren't registered at uninstall time.
-    $types = $both( $prefix::POST_TYPES );
+    $types = $names::POST_TYPES;
     $ids   = $wpdb->get_col( $wpdb->prepare(
         "SELECT ID FROM {$wpdb->posts} WHERE post_type IN (" . implode( ',', array_fill( 0, count( $types ), '%s' ) ) . ')', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- a generated %s placeholder list.
         $types
@@ -86,28 +82,34 @@ function starter_shelter_purge_site_data(): void {
 
     // 2. Taxonomy terms (taxonomies aren't registered at uninstall, so operate
     // on the tables directly).
-    foreach ( $both( $prefix::TAXONOMIES ) as $taxonomy ) {
+    foreach ( $names::TAXONOMIES as $taxonomy ) {
         starter_shelter_delete_taxonomy_terms( $taxonomy );
     }
 
     // 3. Activity-log table. DROP TABLE IF EXISTS needs no existence check,
     // and unlike SHOW TABLES it also sees the TEMPORARY tables tests create.
-    foreach ( $both( [ $prefix::TABLE ] ) as $table ) {
-        $wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$table}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.SchemaChange -- the site prefix plus a constant.
-    }
+    $table = $names::TABLE;
+    $wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$table}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.SchemaChange -- the site prefix plus a constant.
 
     // 4. Options: the settings blob plus every option the plugin owns, by name.
-    $options = array_merge( [ 'starter_shelter_options' ], $prefix::all_option_names() );
+    $options = array_merge( [ 'starter_shelter_options' ], $names::OPTIONS );
     $wpdb->query( $wpdb->prepare(
         "DELETE FROM {$wpdb->options} WHERE option_name IN (" . implode( ',', array_fill( 0, count( $options ), '%s' ) ) . ')', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- a generated %s placeholder list.
         $options
     ) );
 
+    // Options named by a prefix and an ID (Config overrides).
+    foreach ( $names::OPTION_PREFIXES as $option_prefix ) {
+        $wpdb->query( $wpdb->prepare(
+            "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
+            $wpdb->esc_like( $option_prefix ) . '%'
+        ) );
+    }
+
     // 5. User meta: the candle list and per-user options.
-    $user_keys = $both( [ '_sd_candles' ] );
-    foreach ( $prefix::USER_OPTIONS as $option ) {
+    $user_keys = $names::USER_META;
+    foreach ( $names::USER_OPTIONS as $option ) {
         $user_keys[] = $wpdb->get_blog_prefix() . $option;
-        $user_keys[] = $wpdb->get_blog_prefix() . $prefix::new_name( $option );
     }
     foreach ( $user_keys as $key ) {
         $wpdb->delete( $wpdb->usermeta, [ 'meta_key' => $key ] ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- uninstall.
@@ -116,7 +118,7 @@ function starter_shelter_purge_site_data(): void {
     // 6. Plugin transients (and their timeout twins): the fixed names, then
     // the ones that carry an id after a long, specific prefix.
     $transients = [];
-    foreach ( $both( $prefix::TRANSIENTS ) as $name ) {
+    foreach ( $names::TRANSIENTS as $name ) {
         $transients[] = '_transient_' . $name;
         $transients[] = '_transient_timeout_' . $name;
     }
@@ -124,7 +126,7 @@ function starter_shelter_purge_site_data(): void {
         "DELETE FROM {$wpdb->options} WHERE option_name IN (" . implode( ',', array_fill( 0, count( $transients ), '%s' ) ) . ')', // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- a generated %s placeholder list.
         $transients
     ) );
-    foreach ( $both( $prefix::TRANSIENT_PREFIXES ) as $name ) {
+    foreach ( $names::TRANSIENT_PREFIXES as $name ) {
         foreach ( [ '_transient_', '_transient_timeout_' ] as $kind ) {
             $wpdb->query( $wpdb->prepare(
                 "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",

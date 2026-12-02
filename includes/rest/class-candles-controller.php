@@ -30,8 +30,6 @@ const CANDLE_RATE_LIMIT_SECONDS = 2;
 /** The visitor's candle cookie. */
 const CANDLE_COOKIE = 'skdon_candles';
 
-/** Its name until 3.3.0, still read so candles lit before stay lit. */
-const LEGACY_CANDLE_COOKIE = 'sd_candles';
 
 /**
  * Register candle routes.
@@ -174,28 +172,21 @@ function get_user_candles(): array {
 /**
  * The memorial IDs in the visitor's candle cookie.
  *
- * The cookie was `sd_candles` until 3.3.0. WordPress.org asks for prefixes
- * of four characters or more, and a visitor's browser is somewhere no
- * migration reaches, so the old cookie is still read, and replaced on the
- * visitor's next toggle.
+ * Named `skdon_candles` since 4.0 (WordPress.org asks for prefixes of four
+ * characters or more); before, `sd_candles`.
  *
- * @since 3.3.0
+ * @since 4.0.0
  *
  * @return int[] Up to 100 IDs.
  */
 function read_candle_cookie(): array {
-	foreach ( [ CANDLE_COOKIE, LEGACY_CANDLE_COOKIE ] as $name ) {
-		if ( empty( $_COOKIE[ $name ] ) ) {
-			continue;
-		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded as JSON and cast to integers below; /candles/* is deliberately public and rate-limited.
-		$decoded = json_decode( wp_unslash( (string) $_COOKIE[ $name ] ), true );
-		if ( is_array( $decoded ) ) {
-			// Limit to 100 IDs to prevent abuse via oversized cookies.
-			return array_map( 'intval', array_slice( $decoded, 0, 100 ) );
-		}
+	if ( empty( $_COOKIE[ CANDLE_COOKIE ] ) ) {
+		return [];
 	}
-	return [];
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded as JSON and cast to integers below; /candles/* is deliberately public and rate-limited.
+	$decoded = json_decode( wp_unslash( (string) $_COOKIE[ CANDLE_COOKIE ] ), true );
+	// Limit to 100 IDs to prevent abuse via oversized cookies.
+	return is_array( $decoded ) ? array_map( 'intval', array_slice( $decoded, 0, 100 ) ) : [];
 }
 
 /**
@@ -220,10 +211,6 @@ function save_user_candles( array $candles ): void {
 	}
 
 	$expires = time() + ( 30 * DAY_IN_SECONDS );
-	if ( isset( $_COOKIE[ LEGACY_CANDLE_COOKIE ] ) ) {
-		// Replaced by the new name: expire the old one.
-		setcookie( LEGACY_CANDLE_COOKIE, '', [ 'expires' => time() - HOUR_IN_SECONDS, 'path' => COOKIEPATH, 'domain' => COOKIE_DOMAIN, 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ] );
-	}
 	setcookie(
 		CANDLE_COOKIE,
 		wp_json_encode( array_slice( $candles, 0, 100 ) ),

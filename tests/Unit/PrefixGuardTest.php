@@ -1,6 +1,6 @@
 <?php
 /**
- * Guards for the sd_ → skdon_ storage move (#30).
+ * Guards for the sd_ → skdon_ storage move (#30), which 3.1 to 3.2.1 ran.
  *
  * The rename left `sd_` names in the code on purpose: markup, nonce actions,
  * URL parameters and the candle cookie (see KEEP). Anything else spelled
@@ -16,9 +16,12 @@ declare( strict_types = 1 );
 namespace Starter_Shelter\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
-use Starter_Shelter\Core\Prefix_Migration;
+use Starter_Shelter\Core\Stored_Names;
 
-require_once dirname( __DIR__, 2 ) . '/includes/core/class-prefix-migration.php';
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', dirname( __DIR__, 2 ) . '/' );
+}
+require_once dirname( __DIR__, 2 ) . '/includes/core/class-stored-names.php';
 
 final class PrefixGuardTest extends TestCase {
 
@@ -47,20 +50,18 @@ final class PrefixGuardTest extends TestCase {
 		'sd_data', 'sd_emails', 'sd_export_selected', 'sd_extend_30_days', 'sd_features', 'sd_general',
 		'sd_notify_families', 'sd_pages', 'sd_processing_status', 'sd_resend_receipts', 'sd_send_reminders',
 		'sd_dashboard_widget',
-		// The candle cookie's old name: still read, because visitors' browsers
-		// are where no migration reaches. Written as skdon_candles (3.3.0).
+		// The candle cookie's name before 4.0, named in a comment.
 		'sd_candles',
+		// Read, never written, to recognise a site whose data still uses the
+		// 2.x names: 4.0 stays inert there and says to install 3.2.1 first.
+		'sd_products_created',
 	];
 
 	/** Shipped code. Docs, tests and history keep the old names on purpose. */
 	private const SCAN = [ 'shelterkit-donations.php', 'includes', 'blocks', 'assets', 'config', 'templates' ];
 
-	/** The migration and uninstall name the old keys; that is their job. */
-	private const EXEMPT = [
-		'includes/core/class-prefix-migration.php',
-		'includes/uninstall-cleanup.php',
-		'includes/cli/class-prefix-command.php',
-	];
+	/** Files that may name old keys. None since 4.0 dropped the move from the 2.x names. */
+	private const EXEMPT = [];
 
 	public function test_no_stored_name_keeps_the_old_prefix(): void {
 		$root  = dirname( __DIR__, 2 ) . '/';
@@ -87,51 +88,28 @@ final class PrefixGuardTest extends TestCase {
 		);
 	}
 
-	public function test_names_map_one_to_one(): void {
+	public function test_every_stored_name_uses_the_prefix(): void {
 		$lists = [
-			Prefix_Migration::POST_TYPES, Prefix_Migration::TAXONOMIES, Prefix_Migration::META_KEYS,
-			Prefix_Migration::ATTACHMENT_KEYS, Prefix_Migration::PRODUCT_KEYS, Prefix_Migration::USER_KEYS,
-			Prefix_Migration::OPTIONS, Prefix_Migration::USER_OPTIONS, Prefix_Migration::TRANSIENTS,
-			Prefix_Migration::TRANSIENT_PREFIXES, Prefix_Migration::CRON_HOOKS, Prefix_Migration::TEMPLATE_SLUGS,
-			Prefix_Migration::CART_KEYS, Prefix_Migration::email_option_names(),
-			[ Prefix_Migration::TABLE ],
+			Stored_Names::POST_TYPES, Stored_Names::TAXONOMIES, [ Stored_Names::TABLE ], Stored_Names::OPTIONS,
+			Stored_Names::OPTION_PREFIXES, Stored_Names::TRANSIENTS, Stored_Names::TRANSIENT_PREFIXES,
+			Stored_Names::USER_META, Stored_Names::USER_OPTIONS,
 		];
 		foreach ( $lists as $names ) {
 			$this->assertSame( array_values( array_unique( $names ) ), $names, 'No duplicates.' );
-			foreach ( $names as $old ) {
-				$new = Prefix_Migration::new_name( $old );
-				$this->assertStringContainsString( 'skdon_', $new, $old );
-				$this->assertStringNotContainsString( 'sd_', str_replace( 'skdon_', '', $new ), "$old renames only its prefix." );
-				$this->assertSame( $old, Prefix_Migration::old_name( $new ), "$old round-trips." );
+			foreach ( $names as $name ) {
+				$this->assertStringContainsString( 'skdon_', $name );
 			}
 		}
+		// The renewal reminder's hook kept the plugin's older, longer prefix.
+		$this->assertSame( [], array_diff( Stored_Names::CRON_HOOKS, [ 'skdon_cleanup_activity_log', 'starter_shelter_renewal_reminders' ] ) );
 	}
 
-	public function test_known_renames(): void {
-		$this->assertSame( '_skdon_amount', Prefix_Migration::new_name( '_sd_amount' ) );
-		$this->assertSame( 'skdon_campaign_children', Prefix_Migration::new_name( 'sd_campaign_children' ) );
-		$this->assertSame( 'single-skdon_memorial', Prefix_Migration::new_name( 'single-sd_memorial' ) );
-		$this->assertSame( 'woocommerce_skdon_logo_approved_settings', Prefix_Migration::new_name( 'woocommerce_sd_logo_approved_settings' ) );
-		$this->assertSame( 'manageedit-skdon_donationcolumnshidden', Prefix_Migration::new_name( 'manageedit-sd_donationcolumnshidden' ) );
-	}
-
-	public function test_new_names_fit_core_limits(): void {
-		foreach ( Prefix_Migration::POST_TYPES as $old ) {
-			$this->assertLessThanOrEqual( 20, strlen( Prefix_Migration::new_name( $old ) ), 'Post type names max out at 20 characters.' );
+	public function test_names_fit_core_limits(): void {
+		foreach ( Stored_Names::POST_TYPES as $type ) {
+			$this->assertLessThanOrEqual( 20, strlen( $type ), 'Post type names max out at 20 characters.' );
 		}
-		foreach ( Prefix_Migration::TAXONOMIES as $old ) {
-			$this->assertLessThanOrEqual( 32, strlen( Prefix_Migration::new_name( $old ) ), 'Taxonomy names max out at 32 characters.' );
-		}
-	}
-
-	public function test_scoped_key_lists_are_on_the_main_list(): void {
-		foreach ( [ Prefix_Migration::ATTACHMENT_KEYS, Prefix_Migration::PRODUCT_KEYS, Prefix_Migration::USER_KEYS ] as $keys ) {
-			$this->assertSame( [], array_diff( $keys, Prefix_Migration::META_KEYS ) );
-		}
-		$this->assertNotContains( Prefix_Migration::LEGACY_DATE_KEY, Prefix_Migration::META_KEYS, '_sd_date is dropped, not moved.' );
-		// Order-item meta is '_' . cart key, so every cart key's item key moves too.
-		foreach ( Prefix_Migration::CART_KEYS as $key ) {
-			$this->assertContains( '_' . $key, Prefix_Migration::META_KEYS );
+		foreach ( Stored_Names::TAXONOMIES as $taxonomy ) {
+			$this->assertLessThanOrEqual( 32, strlen( $taxonomy ), 'Taxonomy names max out at 32 characters.' );
 		}
 	}
 
