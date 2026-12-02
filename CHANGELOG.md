@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-02
+
+### Fixed
+- **Apostrophes vanished from plain-text emails.** A plain-text receipt or
+  family notification read "Max OBrien" for "Max O'Brien" and "Well always
+  miss you" for "We'll always miss you". WooCommerce turns a plain-text
+  email's HTML entities back into characters and deletes any it doesn't
+  know, and the `&#039;` that `esc_html()` writes for an apostrophe was one
+  of them. The plugin's emails now turn it back into an apostrophe first.
+- **Searching the Memorial Wall for a name with an apostrophe found
+  nothing.** WordPress adds a backslash before a quote in the request, and
+  the wall searched for `O\'Brien`. The wall's search, filters and page
+  number, the My Account pages and the printable statement now read the
+  request through one function, which removes it.
+
+### Changed
+- **Values are escaped where they are printed.** WordPress.org's review
+  tools ignore `phpcs:ignore` notes, so an echo of a value escaped a few
+  lines earlier reads as unescaped. Templates, blocks and admin screens now
+  escape at the echo; the printed HTML is unchanged. The echoes left as they
+  are print markup WordPress builds and escapes (a block's wrapper
+  attributes and Interactivity context), rendered blocks, or a CSV
+  download, and each says so where it is printed. A unit test keeps the
+  pattern out.
+- **A memorial's editor save is recognized by the editor's nonce.** What
+  follows a save in the editor (the donor's lifetime giving, the memorial's
+  "created" entry) runs when the edit screen's nonce for that memorial, or
+  Quick Edit's nonce, verifies. It used to check only that the posted ID
+  matched.
+
 ## [4.0.0] - 2026-12-01
 
 ### Changed
