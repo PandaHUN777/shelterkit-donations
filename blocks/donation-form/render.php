@@ -171,7 +171,7 @@ $partials = dirname( __DIR__ ) . '/shared/partials';
 
             <button type="button" class="sd-submit-button wp-element-button"
                 data-wp-on--click="actions.submitToCart"
-                data-wp-bind--disabled="!callbacks.canProceed"
+                data-wp-bind--disabled="!state.canProceed"
                 data-wp-class--is-processing="state.form.isProcessing">
                 <span data-wp-bind--hidden="state.form.isProcessing">
                     <?php echo esc_html( $submit_text ); ?>

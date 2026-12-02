@@ -230,7 +230,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
         <div class="sd-form-section sd-donor-name-section">
             <label for="<?php echo esc_attr( $form_id ); ?>-donor-name" class="sd-section-label">
                 <span data-wp-text="callbacks.getDonorNameLabel"><?php esc_html_e( 'Your Name', 'shelterkit-donations' ); ?></span>
-                <span class="sd-required" data-wp-class--sd-collapsed="!callbacks.isBusinessMembership">*</span>
+                <span class="sd-required" data-wp-class--sd-collapsed="!state.isBusinessMembership">*</span>
             </label>
             <input type="text" id="<?php echo esc_attr( $form_id ); ?>-donor-name" class="sd-text-input" maxlength="200"
                 data-wp-bind--placeholder="callbacks.getDonorNamePlaceholder"
@@ -238,15 +238,15 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 data-wp-on--input="actions.setDonorName"
                 data-wp-bind--value="state.form.donorName">
             <p class="description sd-field-help" data-wp-text="callbacks.getDonorNameHelp"><?php esc_html_e( 'How your name will appear on our membership records.', 'shelterkit-donations' ); ?></p>
-            <p class="sd-family-tier-note sd-collapsed" data-wp-class--sd-collapsed="!callbacks.isFamilyTier" aria-live="polite">
+            <p class="sd-family-tier-note sd-collapsed" data-wp-class--sd-collapsed="!state.isFamilyTier" aria-live="polite">
                 <?php esc_html_e( 'Please list all family members to be included in your membership (e.g. "John & Mary Smith").', 'shelterkit-donations' ); ?>
             </p>
         </div>
 
         <!-- Business Logo (business memberships only) -->
         <div class="sd-form-section sd-business-section sd-collapsed"
-            data-wp-class--sd-collapsed="!callbacks.isBusinessMembership"
-            data-wp-bind--aria-hidden="!callbacks.isBusinessMembership">
+            data-wp-class--sd-collapsed="!state.isBusinessMembership"
+            data-wp-bind--aria-hidden="!state.isBusinessMembership">
             <div class="sd-field-wrapper sd-logo-upload">
                 <label class="sd-section-label"><?php esc_html_e( 'Business Logo', 'shelterkit-donations' ); ?> <span class="sd-optional">(<?php esc_html_e( 'Optional', 'shelterkit-donations' ); ?>)</span></label>
                 <div class="sd-logo-dropzone" data-wp-on--click="actions.triggerLogoInput"
@@ -254,7 +254,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                     <input type="file" id="<?php echo esc_attr( $form_id ); ?>-logo" class="sd-logo-input"
                         accept="image/png,image/jpeg"
                         data-wp-on--change="actions.setLogo">
-                    <div class="sd-logo-preview sd-collapsed" data-wp-class--sd-collapsed="!callbacks.hasLogo">
+                    <div class="sd-logo-preview sd-collapsed" data-wp-class--sd-collapsed="!state.hasLogo">
                         <img data-wp-bind--src="callbacks.getLogoSrc" alt="" class="sd-logo-img">
                         <div class="sd-logo-info">
                             <span class="sd-logo-status"><?php esc_html_e( 'Logo selected', 'shelterkit-donations' ); ?></span>
@@ -283,14 +283,14 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
         <!-- Summary & Submit -->
         <div class="sd-form-section sd-summary-section">
             <div class="sd-membership-summary sd-collapsed"
-                data-wp-class--sd-collapsed="!callbacks.hasTierSelected">
+                data-wp-class--sd-collapsed="!state.hasTierSelected">
                 <span class="sd-summary-tier" data-wp-text="callbacks.getSelectedTierName"></span>
                 <span class="sd-summary-value" data-wp-text="callbacks.getDisplayPrice">$0</span>
                 <span class="sd-summary-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"
-                data-wp-bind--disabled="!callbacks.canProceed"
+                data-wp-bind--disabled="!state.canProceed"
                 data-wp-class--is-processing="state.form.isProcessing">
                 <span data-wp-bind--hidden="state.form.isProcessing"><?php echo esc_html( $submit_text ); ?></span>
                 <span class="sd-button-loading" data-wp-bind--hidden="!state.form.isProcessing">

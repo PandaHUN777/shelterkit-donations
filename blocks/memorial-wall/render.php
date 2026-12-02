@@ -354,7 +354,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
         aria-label="<?php esc_attr_e( 'Memorials', 'shelterkit-donations' ); ?>"
         data-wp-class--is-loading="context.isLoading"
         data-wp-bind--aria-busy="context.isLoading"
-        data-wp-watch--highlight="callbacks.applyHighlights"
+        data-wp-watch---highlight="callbacks.applyHighlights"
     >
         <?php // Loading overlay — hidden by default, shown when isLoading is true ?>
         <div
