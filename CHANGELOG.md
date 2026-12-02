@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-01
+
 ### Changed
 - **A batched CSV import keeps its upload in the plugin's own, closed
   folder,** `uploads/shelterkit-donations/imports`, instead of the uploads

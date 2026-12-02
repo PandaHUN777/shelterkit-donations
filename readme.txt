@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.2.1
+Stable tag: 4.0.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,14 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.0.0 =
+* Upgrading from Shelter Donations 2.x or ShelterKit Donations 3.0: install 3.2.1 first. 4.0 no longer moves data stored under the old names; on such a site it stays paused and says so.
+* Uninstalling with "Delete all data on uninstall" now removes every option the plugin stored. Options added since 3.1 used to stay behind.
+* Every translatable message reaches translators with its own note, including 30 that lost theirs to a change in WP-CLI 3.
+* A batched CSV import keeps its upload in a closed folder of its own, and an import left unfinished is cleaned up after a day.
+* The "donation products need to be created" notice appears only on the Dashboard, the Plugins screen and the plugin's own screens.
+* The admin scripts and the candle cookie use the plugin's full prefix. Code that read the old `sd` names needs the new ones.
+
 = 3.2.1 =
 * Security: visitors could read the details of donors, the families named in memorials, and gifts — on the Memorial Wall page and through the public and REST APIs. The public now sees a memorial's tribute and nothing else. Update now, then purge any page cache.
 * Security: an Editor could change or delete any record over the REST API, and block bindings gave any record's fields to anyone who can write a post.
@@ -135,6 +143,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.0.0 =
+Major release. From Shelter Donations 2.x or ShelterKit Donations 3.0, install 3.2.1 first: 4.0 no longer moves data stored under the old names. From 3.1 or later, update as usual, then purge any page cache.
 
 = 3.2.1 =
 Security release, also needed for WordPress 7.2: visitors could read donors' and families' contact details and gifts. Update now, then purge any page cache. From 2.x, first read MIGRATION-skdon-prefix.md in the GitHub repository.
