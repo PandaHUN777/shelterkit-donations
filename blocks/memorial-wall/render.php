@@ -53,13 +53,11 @@ $truncate_length  = (int) ( $attributes['truncateTribute'] ?? 100 );
 $empty_message    = $attributes['emptyMessage'] ?: __( 'No memorials found.', 'shelterkit-donations' );
 
 // ─── URL parameters (for SSR + bookmarkable URLs) ────────────────────
-$current_page = max( 1, absint( $_GET['memorial-page'] ?? 1 ) );
-// phpcs:disable WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- block render callback: reads query-string filters to scope a public, read-only listing. Nothing is written.
-$search_term  = sanitize_text_field( $_GET['memorial-search'] ?? '' );
-$type_filter  = sanitize_key( $_GET['memorial-type'] ?? $default_type );
-$dedication_filter = sanitize_key( $_GET['memorial-dedication'] ?? 'all' );
-$year_filter  = sanitize_text_field( $_GET['memorial-year'] ?? '' );
-// phpcs:enable WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+$current_page      = max( 1, absint( \Starter_Shelter\Helpers\query_param( 'memorial-page' ) ) );
+$search_term       = \Starter_Shelter\Helpers\query_param( 'memorial-search' );
+$type_filter       = sanitize_key( \Starter_Shelter\Helpers\query_param( 'memorial-type', $default_type ) );
+$dedication_filter = sanitize_key( \Starter_Shelter\Helpers\query_param( 'memorial-dedication', 'all' ) );
+$year_filter       = \Starter_Shelter\Helpers\query_param( 'memorial-year' );
 
 $has_active_filters = $search_term
     || ( $type_filter && 'all' !== $type_filter )
@@ -657,12 +655,13 @@ $wrapper_attributes = get_block_wrapper_attributes( [
     <noscript>
         <nav class="sd-noscript-pagination">
             <?php
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() returns ready-to-print, internally-escaped anchor markup.
-            echo paginate_links( [
-                'total'   => $total_pages,
-                'current' => $current_page,
-                'format'  => '?memorial-page=%#%',
-            ] );
+            echo wp_kses_post(
+                (string) paginate_links( [
+                    'total'   => $total_pages,
+                    'current' => $current_page,
+                    'format'  => '?memorial-page=%#%',
+                ] )
+            );
             ?>
         </nav>
     </noscript>

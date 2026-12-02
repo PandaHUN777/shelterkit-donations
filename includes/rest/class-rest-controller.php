@@ -732,6 +732,33 @@ function get_donor_id_for_current_user(): ?int {
 add_action( 'rest_api_init', __NAMESPACE__ . '\\register_routes' );
 
 /**
+ * Whether this request is the editor saving this post.
+ *
+ * The edit screen's form and Quick Edit each send a nonce, which WordPress
+ * verifies before it saves anything. Verifying it again here keeps the check
+ * next to the code that relies on it, and tells this post apart from any
+ * other post saved during the same request.
+ *
+ * @since 4.0.1
+ *
+ * @param int $post_id Post ID.
+ */
+function is_editor_save( int $post_id ): bool {
+    // The edit screen, including the block editor's meta box form: its nonce names the post.
+    $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
+    if ( '' !== $nonce && false !== wp_verify_nonce( $nonce, 'update-post_' . $post_id ) ) {
+        return true;
+    }
+
+    // Quick Edit: its nonce doesn't name the post, so the posted ID must.
+    $nonce = isset( $_POST['_inline_edit'] ) ? sanitize_text_field( wp_unslash( $_POST['_inline_edit'] ) ) : '';
+    return '' !== $nonce
+        && false !== wp_verify_nonce( $nonce, 'inlineeditnonce' )
+        && isset( $_POST['post_ID'] )
+        && absint( wp_unslash( $_POST['post_ID'] ) ) === $post_id;
+}
+
+/**
  * Post-save processing for a memorial saved in the editor.
  *
  * Delegates to the shared Helpers\process_memorial_save(): title sync, donor
@@ -757,10 +784,7 @@ function process_memorial_save( int $post_id ): void {
         return;
     }
 
-    // Saves from the editor's form (and Quick Edit) post the post's ID; WordPress
-    // checked their nonce before saving.
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- reads which post the form saved; post.php verified it.
-    if ( ! isset( $_POST['post_ID'] ) || absint( wp_unslash( $_POST['post_ID'] ) ) !== $post_id ) {
+    if ( ! is_editor_save( $post_id ) ) {
         return;
     }
 

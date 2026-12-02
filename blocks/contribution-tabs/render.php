@@ -76,7 +76,13 @@ $wrapper = get_block_wrapper_attributes( [
 		aria-labelledby="<?php echo esc_attr( $block_id ); ?>-tab-<?php echo (int) $i; ?>"
 		data-wp-class--sd-tab-panel-active="callbacks.isActiveTab"
 		data-wp-context='{"tabIndex":<?php echo (int) $i; ?>}'>
-		<?php echo $panel_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php
+		// The panel's inner block, rendered by WordPress: each block escapes
+		// what it prints. Escaping it again as HTML would strip the markup
+		// that block relies on, such as its form and Interactivity
+		// directives, as it would for any block's inner content.
+		echo $panel_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a rendered inner block; see above.
+		?>
 	</div>
 	<?php endforeach; ?>
 </div>

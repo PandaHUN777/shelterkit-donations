@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,11 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.0.1 =
+* Apostrophes no longer vanish from plain-text emails.
+* Searching the Memorial Wall for a name with an apostrophe finds it.
+* Output is escaped where it is printed, and public page parameters are read in one place, as WordPress.org's review asks.
+
 = 4.0.0 =
 * Upgrading from Shelter Donations 2.x or ShelterKit Donations 3.0: install 3.2.1 first. 4.0 no longer moves data stored under the old names; on such a site it stays paused and says so.
 * Uninstalling with "Delete all data on uninstall" now removes every option the plugin stored. Options added since 3.1 used to stay behind.
@@ -143,6 +148,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.0.1 =
+Fixes apostrophes in plain-text emails and Memorial Wall searches for names with an apostrophe.
 
 = 4.0.0 =
 Major release. From Shelter Donations 2.x or ShelterKit Donations 3.0, install 3.2.1 first: 4.0 no longer moves data stored under the old names. From 3.1 or later, update as usual, then purge any page cache.

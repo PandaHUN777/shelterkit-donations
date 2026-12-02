@@ -260,14 +260,16 @@ class List_Columns {
             case 'campaign':
                 $terms = get_the_terms( $post_id, 'skdon_campaign' );
                 if ( $terms && ! is_wp_error( $terms ) ) {
-                    $links = array_map( function ( $term ) {
-                        return sprintf(
+                    foreach ( array_values( $terms ) as $i => $term ) {
+                        if ( $i > 0 ) {
+                            echo ', ';
+                        }
+                        printf(
                             '<a href="%s">%s</a>',
                             esc_url( admin_url( 'edit.php?post_type=skdon_donation&skdon_campaign=' . $term->slug ) ),
                             esc_html( $term->name )
                         );
-                    }, $terms );
-                    echo implode( ', ', $links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $links elements built from esc_url()/esc_html() above.
+                    }
                 } else {
                     echo '—';
                 }

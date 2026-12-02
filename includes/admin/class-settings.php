@@ -303,7 +303,20 @@ class Settings {
                 break;
 
             case 'page':
-                wp_dropdown_pages( [ 'name' => $name, 'id' => $id, 'selected' => $value, 'show_option_none' => '— Select —', 'option_none_value' => 0 ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_dropdown_pages() escapes its own output; args are internal field identifiers.
+                echo wp_kses(
+                    wp_dropdown_pages( [
+                        'name'              => $name,
+                        'id'                => $id,
+                        'selected'          => $value,
+                        'show_option_none'  => __( '— Select —', 'shelterkit-donations' ),
+                        'option_none_value' => 0,
+                        'echo'              => 0,
+                    ] ),
+                    [
+                        'select' => [ 'name' => true, 'id' => true, 'class' => true ],
+                        'option' => [ 'value' => true, 'selected' => true, 'class' => true ],
+                    ]
+                );
                 break;
         }
 

@@ -133,9 +133,12 @@ class Meta_Boxes {
 
         wp_nonce_field( 'sd_meta_box_' . $args['box_id'], 'sd_meta_box_' . $args['box_id'] . '_nonce' );
 
-        $wrapper_attrs = $args['show_when'] ? ' data-show-when="' . esc_attr( wp_json_encode( $args['show_when'] ) ) . '"' : '';
-
-        echo '<div class="sd-meta-box"' . $wrapper_attrs . '><table class="form-table sd-meta-fields">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $wrapper_attrs built from esc_attr() above; rest is static markup.
+        if ( $args['show_when'] ) {
+            printf( '<div class="sd-meta-box" data-show-when="%s">', esc_attr( wp_json_encode( $args['show_when'] ) ) );
+        } else {
+            echo '<div class="sd-meta-box">';
+        }
+        echo '<table class="form-table sd-meta-fields">';
         foreach ( $args['fields'] as $field_id => $field ) {
             self::render_field( $field_id, $field, $entity, $post );
         }
@@ -154,9 +157,12 @@ class Meta_Boxes {
 
         $value = $entity[ $field_id ] ?? get_post_meta( $post->ID, '_skdon_' . $field_id, true );
 
-        $row_attrs = $show_when ? ' data-show-when="' . esc_attr( wp_json_encode( $show_when ) ) . '" style="display:none;"' : '';
-
-        echo '<tr' . $row_attrs . '><th scope="row"><label for="sd_' . esc_attr( $field_id ) . '">' . esc_html( $label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $row_attrs built from esc_attr() above; other interpolations escaped inline.
+        if ( $show_when ) {
+            printf( '<tr data-show-when="%s" style="display:none;">', esc_attr( wp_json_encode( $show_when ) ) );
+        } else {
+            echo '<tr>';
+        }
+        echo '<th scope="row"><label for="sd_' . esc_attr( $field_id ) . '">' . esc_html( $label );
         if ( $required ) {
 			echo ' <span class="required">*</span>';
         }
@@ -204,9 +210,16 @@ class Meta_Boxes {
                 echo '<option value="">' . esc_html__( '— Select Tier —', 'shelterkit-donations' ) . '</option>';
                 foreach ( $all_tiers as $tier_type => $tiers ) {
                     foreach ( $tiers as $slug => $data ) {
-                        $hidden = $tier_type !== $type_val ? ' style="display:none;"' : '';
                         $price = $data['amount'] ?? $data['price'] ?? 0;
-                        printf( '<option value="%s" data-type="%s" %s%s>%s (%s)</option>', esc_attr( $slug ), esc_attr( $tier_type ), selected( $value, $slug, false ), $hidden, esc_html( $data['label'] ?? ucfirst( $slug ) ), esc_html( Helpers\format_currency( $price ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $hidden is a static literal style attribute; all dynamic args escaped.
+                        printf(
+                            '<option value="%s" data-type="%s" %s%s>%s (%s)</option>',
+                            esc_attr( $slug ),
+                            esc_attr( $tier_type ),
+                            selected( $value, $slug, false ),
+                            $tier_type !== $type_val ? ' style="display:none;"' : '',
+                            esc_html( $data['label'] ?? ucfirst( $slug ) ),
+                            esc_html( Helpers\format_currency( $price ) )
+                        );
                     }
                 }
                 echo '</select>';

@@ -58,7 +58,13 @@ class CSV_Exporter {
 
 		$filename = ( $type_config['export']['filename_prefix'] ?? $entity_type ) . '-' . wp_date( 'Y-m-d' ) . '.csv';
 		self::send_headers( $filename );
-		echo self::build_csv( $entity_type, $options ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV cells are neutralized by fputcsv_safe.
+
+		// A file download, not a page: the headers above make the browser save
+		// it. HTML escaping would corrupt the data (an & in a donor's name
+		// would arrive as &amp;). It is escaped for its own format instead:
+		// fputcsv_safe() quotes each cell and neutralises a leading = + - @,
+		// so a spreadsheet doesn't run it as a formula.
+		echo self::build_csv( $entity_type, $options ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a CSV file; see above.
 		exit;
 	}
 

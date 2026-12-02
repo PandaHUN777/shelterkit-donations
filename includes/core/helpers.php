@@ -1158,6 +1158,36 @@ function get_allocation_label( string $allocation ): string {
 }
 
 /**
+ * Read a public query parameter.
+ *
+ * For the parameters a visitor's link carries: the Memorial Wall's search,
+ * filters and page, the My Account pages' page numbers and year, and the
+ * donation form's campaign. Each one chooses what a page shows and none
+ * changes stored data, so there is no action for a nonce to protect. They
+ * are also links visitors bookmark and share, and pages a page cache serves
+ * to everyone, where a nonce would expire and break the link.
+ *
+ * The caller still validates the value for its purpose: an ID is cast and
+ * looked up, a filter is matched against known values, and nothing read
+ * here is printed back unescaped.
+ *
+ * @since 4.0.1
+ *
+ * @param string $key     Parameter name.
+ * @param string $default What to return when the parameter is absent, or not a string.
+ * @return string The value, unslashed and sanitised as text.
+ */
+function query_param( string $key, string $default = '' ): string {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public, read-only display parameter; see above.
+    if ( ! isset( $_GET[ $key ] ) || ! is_string( $_GET[ $key ] ) ) {
+        return $default;
+    }
+
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public, read-only display parameter; see above.
+    return sanitize_text_field( wp_unslash( $_GET[ $key ] ) );
+}
+
+/**
  * Resolve a campaign ID from `?campaign=<id>` in the current request.
  *
  * Returns 0 unless the query var is present AND resolves to a valid
@@ -1174,9 +1204,7 @@ function get_allocation_label( string $allocation ): string {
  * @return int Validated term ID, or 0.
  */
 function resolve_campaign_id_from_request(): int {
-    // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- read-only: resolves a campaign id from the query string to scope a public listing. Nothing is written, so a nonce would add nothing, and the value is cast to int.
-    $raw = $_GET['campaign'] ?? '';
-    // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+    $raw = query_param( 'campaign' );
     if ( '' === $raw ) {
         return 0;
     }

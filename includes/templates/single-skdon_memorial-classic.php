@@ -26,8 +26,11 @@ if ( file_exists( $template_file ) ) {
         $content
     );
 
-    // Render block markup.
-    echo do_blocks( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block output is escaped by individual block render callbacks.
+    // Render the plugin's own block template, single-skdon_memorial.html beside
+    // this file: read from the plugin's directory, not from a request. Each block escapes
+    // what it prints; escaping the result again as HTML would strip the
+    // markup those blocks rely on, such as their Interactivity directives.
+    echo do_blocks( $content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered blocks from the plugin's own template; see above.
 }
 
 get_footer();

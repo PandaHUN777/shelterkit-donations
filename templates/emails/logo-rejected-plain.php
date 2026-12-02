@@ -30,8 +30,7 @@ printf(
 echo "\n\n";
 
 echo esc_html__( 'REASON:', 'shelterkit-donations' ) . "\n";
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- text/plain email body; wp_strip_all_tags() removes markup and esc_html() would wrongly entity-encode plain text.
-echo wp_strip_all_tags( $rejection_reason ) . "\n\n";
+echo esc_html( wp_strip_all_tags( $rejection_reason ) ) . "\n\n";
 
 echo esc_html__( 'To update your logo, please ensure it meets the following requirements:', 'shelterkit-donations' ) . "\n";
 echo '- ' . esc_html__( 'High resolution (minimum 300x300 pixels)', 'shelterkit-donations' ) . "\n";
@@ -48,5 +47,5 @@ echo esc_html( get_bloginfo( 'name' ) ) . "\n";
 
 echo "\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n\n";
 
-// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin-set footer text emitted in a text/plain email, mirroring WooCommerce's own plain email footer; same filtered value WC core prints.
-echo apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ) );
+// As WooCommerce's own plain-text emails print it.
+echo wp_kses_post( apply_filters( 'woocommerce_email_footer_text', get_option( 'woocommerce_email_footer_text' ) ) );
