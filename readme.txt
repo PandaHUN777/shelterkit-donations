@@ -157,7 +157,7 @@ Fixes family emails, dates on sites not set to UTC, and double-counted memorials
 Moves stored data to new names on the first request, and makes refunds count. Back up first. From 2.x, follow MIGRATION-skdon-prefix.md in the GitHub repository; afterwards, run Data Tools → Order Records.
 
 = 3.0.0 =
-Renamed to ShelterKit Donations. Your data carries over and placed blocks keep working. Fixes an emailed annual statement that printed "[EIN Number]" instead of your tax ID: re-enter it under Shelter Details after upgrading. Existing installs: see MIGRATION-3.0.0.md in the GitHub repository.
+Renamed to ShelterKit Donations. Your data carries over and placed blocks keep working. Fixes an emailed annual statement that printed [EIN Number] instead of your tax ID: re-enter it under Shelter Details after upgrading. Existing installs: see MIGRATION-3.0.0.md in the GitHub repository.
 
 = 2.0.0 =
 Breaking rename release (folder, main file, text domain, block namespace). Existing pre-2.0.0 installs must follow the migration guide in the GitHub repository; fresh installs are unaffected.
