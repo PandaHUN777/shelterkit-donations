@@ -129,13 +129,15 @@ class Data_Integrity {
 			wp_send_json_error( $result->get_error_message(), 400 );
 		}
 
-		wp_send_json_success( [
-			'message' => $record
-				/* translators: 1: record ID; 2: order number. */
-				? sprintf( __( 'Refund applied to #%1$d on order #%2$s.', 'shelterkit-donations' ), $record, $order->get_order_number() )
-				/* translators: %s: order number. */
-				: sprintf( __( 'Refund on order #%s marked as not returning a gift.', 'shelterkit-donations' ), $order->get_order_number() ),
-		] );
+		// One statement per message, so each keeps its translators comment.
+		if ( $record ) {
+			/* translators: 1: record ID; 2: order number. */
+			$message = sprintf( __( 'Refund applied to #%1$d on order #%2$s.', 'shelterkit-donations' ), $record, $order->get_order_number() );
+		} else {
+			/* translators: %s: order number. */
+			$message = sprintf( __( 'Refund on order #%s marked as not returning a gift.', 'shelterkit-donations' ), $order->get_order_number() );
+		}
+		wp_send_json_success( [ 'message' => $message ] );
 	}
 
 	/**
@@ -229,14 +231,14 @@ class Data_Integrity {
 	 */
 	public static function enqueue_assets(): void {
 		wp_enqueue_script(
-			'sd-data-integrity',
+			'skdon-data-integrity',
 			plugins_url( 'assets/js/admin-data-integrity.js', STARTER_SHELTER_FILE ),
 			[ 'jquery' ],
 			STARTER_SHELTER_VERSION,
 			true
 		);
 
-		wp_localize_script( 'sd-data-integrity', 'sdDataIntegrity', [
+		wp_localize_script( 'skdon-data-integrity', 'skdonDataIntegrity', [
 			'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 			'nonce'      => wp_create_nonce( self::NONCE ),
 			'batchSize'  => self::BATCH_SIZE,

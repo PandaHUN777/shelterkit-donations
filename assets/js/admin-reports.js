@@ -32,7 +32,7 @@
                 action: 'skdon_export_report',
                 report: tab,
                 period: period,
-                _wpnonce: sdReports.nonce
+                _wpnonce: skdonReports.nonce
             };
             // Only include campaign_id when the filter is set so the
             // exported filename stays clean (no &campaign_id=0).
@@ -40,7 +40,7 @@
                 params.campaign_id = campaignId;
             }
 
-            window.location.href = sdReports.ajaxUrl + '?' + $.param(params);
+            window.location.href = skdonReports.ajaxUrl + '?' + $.param(params);
         });
     }
 

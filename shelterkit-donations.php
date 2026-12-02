@@ -3,7 +3,7 @@
  * Plugin Name: ShelterKit Donations
  * Plugin URI: https://github.com/jwincek/shelterkit-donations
  * Description: Animal shelter donations, memberships, and memorials management using WordPress 6.9+ Abilities API.
- * Version: 3.2.1
+ * Version: 4.0.0
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -22,7 +22,7 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'STARTER_SHELTER_VERSION', '3.2.1' );
+define( 'STARTER_SHELTER_VERSION', '4.0.0' );
 define( 'STARTER_SHELTER_FILE', __FILE__ );
 define( 'STARTER_SHELTER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'STARTER_SHELTER_URL', plugin_dir_url( __FILE__ ) );
@@ -55,25 +55,43 @@ spl_autoload_register( function ( string $class ): void {
     }
 } );
 
-// Stored data moved from the `sd_` prefix to `skdon_` (#30). The move runs
-// here, before anything below registers a hook that could read or write
-// plugin data. Until it has completed, the plugin registers nothing else: it
-// never runs against half-moved data, and the activator never sees a missing
-// `skdon_products_created` flag and creates duplicate products.
-require_once STARTER_SHELTER_PATH . 'includes/core/class-prefix-migration.php';
-add_action( 'admin_notices', [ Starter_Shelter\Core\Prefix_Migration::class, 'admin_notice' ] );
-if ( defined( 'WP_CLI' ) && WP_CLI ) {
-    \WP_CLI::add_command( 'shelterkit-donations migrate-prefix', \Starter_Shelter\Cli\Prefix_Command::class );
-}
-if ( ! Starter_Shelter\Core\Prefix_Migration::maybe_run() ) {
-    return;
+/**
+ * Tell an administrator that this site's data predates 3.1, so 4.0 can't
+ * use it until 3.2.1 has moved it.
+ *
+ * @since 4.0.0
+ */
+function starter_shelter_needs_3_2_1_notice(): void {
+    if ( ! current_user_can( 'activate_plugins' ) ) {
+        return;
+    }
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    if ( ! $screen || ! in_array( $screen->id, [ 'dashboard', 'plugins', 'plugins-network' ], true ) ) {
+        return;
+    }
+    printf(
+        '<div class="notice notice-error"><p>%s</p></div>',
+        wp_kses(
+            sprintf(
+                /* translators: %s: link to the ShelterKit Donations 3.2.1 release. */
+                __( '<strong>ShelterKit Donations is paused.</strong> This site’s donations, donors, memberships and memorials are still stored the way Shelter Donations 2.x and ShelterKit Donations 3.0 stored them, which 4.0 can’t read. Install %s first: it moves the data on its first page load. Then update to 4.0.', 'shelterkit-donations' ),
+                '<a href="https://github.com/jwincek/shelterkit-donations/releases/tag/v3.2.1">ShelterKit Donations 3.2.1</a>'
+            ),
+            [ 'strong' => [], 'a' => [ 'href' => [] ] ]
+        )
+    );
 }
 
-// For one release after the move: carts saved in a session before it keep
-// their item data, and cached pages that still send the old AJAX and
-// admin-post action names reach the renamed handlers.
-add_filter( 'woocommerce_get_cart_item_from_session', [ Starter_Shelter\Core\Prefix_Migration::class, 'restore_session_cart_item' ], 5, 2 );
-add_action( 'admin_init', [ Starter_Shelter\Core\Prefix_Migration::class, 'register_action_aliases' ], 999 );
+// 4.0 no longer moves data from the 2.x names (`sd_` to `skdon_`): 3.1 to
+// 3.2.1 did that on their first request. A site still on 2.x or 3.0 keeps
+// its data under the old names, and running against it would show an empty
+// plugin and create its products again, so the plugin stays inert there and
+// says to install 3.2.1 first. Every 2.x and 3.0 activation wrote this
+// option, and the move renamed it; it is only read, never written.
+if ( null !== get_option( 'sd_products_created', null ) ) {
+    add_action( 'admin_notices', 'starter_shelter_needs_3_2_1_notice' );
+    return;
+}
 
 /**
  * Initialize the plugin.
@@ -338,6 +356,9 @@ add_action( 'plugins_loaded', 'starter_shelter_admin_init', 25 );
 function starter_shelter_activity_log_init(): void {
     Starter_Shelter\Admin\Activity_Log::init();
 
+    // The daily cleanup also deletes uploads that unfinished imports left.
+    add_action( 'skdon_cleanup_activity_log', [ Starter_Shelter\Admin\Import_Export\CSV_Importer::class, 'delete_stale_uploads' ], 10, 0 );
+
     // Tools → Export / Erase Personal Data (#38).
     Starter_Shelter\Admin\Privacy::init();
 }
@@ -474,6 +495,16 @@ function starter_shelter_product_setup_notice(): void {
     }
 
     if ( ! class_exists( 'WooCommerce' ) ) {
+        return;
+    }
+
+    // Only where it helps: the Dashboard, the Plugins screen and the
+    // plugin's own. It used to show on every admin screen until products
+    // existed, and its dismiss button only hid it until the next page.
+    $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+    if ( ! $screen || ! ( in_array( $screen->id, [ 'dashboard', 'plugins' ], true )
+        || str_contains( (string) $screen->id, 'shelterkit-donations' )
+        || str_starts_with( (string) $screen->post_type, 'skdon_' ) ) ) {
         return;
     }
 

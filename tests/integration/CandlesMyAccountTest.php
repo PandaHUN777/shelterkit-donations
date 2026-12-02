@@ -27,11 +27,11 @@ final class CandlesMyAccountTest extends WP_UnitTestCase {
         parent::set_up();
         require_once dirname( __DIR__, 2 ) . '/includes/abilities/memorials.php';
         require_once dirname( __DIR__, 2 ) . '/includes/rest/class-candles-controller.php';
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'] );
     }
 
     public function tear_down(): void {
-        unset( $_COOKIE['sd_candles'] );
+        unset( $_COOKIE['skdon_candles'] );
         parent::tear_down();
     }
 
@@ -39,7 +39,7 @@ final class CandlesMyAccountTest extends WP_UnitTestCase {
         $user = self::factory()->user->create_and_get();
         update_user_meta( $user->ID, '_skdon_candles', [ 101 ] ); // Already owned.
 
-        $_COOKIE['sd_candles'] = wp_json_encode( [ 101, 202, 303 ] ); // Lit while logged out.
+        $_COOKIE['skdon_candles'] = wp_json_encode( [ 101, 202, 303 ] ); // Lit while logged out.
         merge_anonymous_candles_on_login( $user->user_login, $user );
 
         $merged = get_user_meta( $user->ID, '_skdon_candles', true );

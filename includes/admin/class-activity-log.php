@@ -40,7 +40,7 @@ class Activity_Log {
 
     /**
      * Option holding the schema version this site's table was built at.
-     * Listed in Core\Prefix_Migration::OPTIONS, so uninstall removes it with the table.
+     * Listed in Core\Stored_Names::OPTIONS, so uninstall removes it with the table.
      *
      * @var string
      */
@@ -1053,11 +1053,12 @@ class Activity_Log {
                 return sprintf( __( 'Logo rejected for %1$s: %2$s', 'shelterkit-donations' ), $text( 'business_name' ) ?: __( 'Unknown Business', 'shelterkit-donations' ), $text( 'reason' ) );
 
             case 'order_processed':
-                return ! empty( $d['has_errors'] )
+                if ( ! empty( $d['has_errors'] ) ) {
                     /* translators: %d: WooCommerce order ID. */
-                    ? sprintf( __( 'Order #%d processed with errors', 'shelterkit-donations' ), (int) $row->object_id )
-                    /* translators: %d: WooCommerce order ID. */
-                    : sprintf( __( 'Order #%d processed successfully', 'shelterkit-donations' ), (int) $row->object_id );
+                    return sprintf( __( 'Order #%d processed with errors', 'shelterkit-donations' ), (int) $row->object_id );
+                }
+                /* translators: %d: WooCommerce order ID. */
+                return sprintf( __( 'Order #%d processed successfully', 'shelterkit-donations' ), (int) $row->object_id );
 
             case 'email_sent':
                 /* translators: 1: email type (e.g. Receipt, Renewal reminder); 2: recipient's email address. */
@@ -1091,11 +1092,12 @@ class Activity_Log {
                 return sprintf( __( 'Settings updated: %s', 'shelterkit-donations' ), implode( '; ', $parts ) );
 
             case 'config_changed':
-                return ! empty( $d['reset'] )
+                if ( ! empty( $d['reset'] ) ) {
                     /* translators: %s: name of a setting group, e.g. Membership tiers. */
-                    ? sprintf( __( '%s reset to the defaults', 'shelterkit-donations' ), self::config_label( $text( 'config' ) ) )
-                    /* translators: 1: name of a setting group, e.g. Membership tiers; 2: the changes. */
-                    : sprintf( __( '%1$s changed: %2$s', 'shelterkit-donations' ), self::config_label( $text( 'config' ) ), self::render_changes( (array) ( $d['changes'] ?? [] ) ) );
+                    return sprintf( __( '%s reset to the defaults', 'shelterkit-donations' ), self::config_label( $text( 'config' ) ) );
+                }
+                /* translators: 1: name of a setting group, e.g. Membership tiers; 2: the changes. */
+                return sprintf( __( '%1$s changed: %2$s', 'shelterkit-donations' ), self::config_label( $text( 'config' ) ), self::render_changes( (array) ( $d['changes'] ?? [] ) ) );
 
             case 'funds_changed':
                 return self::render_funds( $d );
@@ -1136,11 +1138,12 @@ class Activity_Log {
                 return sprintf( __( 'Membership for %1$s extended to %2$s', 'shelterkit-donations' ), $donor(), $text( 'new_end_date' ) );
 
             case 'membership_cancelled':
-                return '' !== $text( 'reason' )
+                if ( '' !== $text( 'reason' ) ) {
                     /* translators: 1: donor's name; 2: cancellation reason. */
-                    ? sprintf( __( '%1$s cancelled membership: %2$s', 'shelterkit-donations' ), $donor(), $text( 'reason' ) )
-                    /* translators: %s: donor's name. */
-                    : sprintf( __( '%s cancelled membership', 'shelterkit-donations' ), $donor() );
+                    return sprintf( __( '%1$s cancelled membership: %2$s', 'shelterkit-donations' ), $donor(), $text( 'reason' ) );
+                }
+                /* translators: %s: donor's name. */
+                return sprintf( __( '%s cancelled membership', 'shelterkit-donations' ), $donor() );
 
             case 'family_notified':
                 /* translators: 1: the name the memorial honours; 2: family member's email address. */
@@ -1231,11 +1234,12 @@ class Activity_Log {
             }
         }
 
-        return $parts
+        if ( $parts ) {
             /* translators: 1: the import, e.g. "CSV import of donations.csv"; 2: its counts, e.g. "120 rows, 100 created, 20 skipped". */
-            ? sprintf( __( '%1$s: %2$s', 'shelterkit-donations' ), $what, implode( wp_get_list_item_separator(), $parts ) )
-            /* translators: %s: the import, e.g. "CSV import of donations.csv". */
-            : sprintf( __( '%s finished with nothing to do', 'shelterkit-donations' ), $what );
+            return sprintf( __( '%1$s: %2$s', 'shelterkit-donations' ), $what, implode( wp_get_list_item_separator(), $parts ) );
+        }
+        /* translators: %s: the import, e.g. "CSV import of donations.csv". */
+        return sprintf( __( '%s finished with nothing to do', 'shelterkit-donations' ), $what );
     }
 
     /**
@@ -1671,11 +1675,12 @@ class Activity_Log {
                 /* translators: 1: orders checked; 2: gifts changed; 3: refunds left to match. */
                 return sprintf( __( 'Applied past refunds: %1$d orders checked, %2$d gifts changed, %3$d refunds to match', 'shelterkit-donations' ), $n( 'orders' ), $n( 'changed' ), $n( 'review' ) );
             case 'assign_refund':
-                return (int) ( $d['record'] ?? 0 )
+                if ( (int) ( $d['record'] ?? 0 ) ) {
                     /* translators: 1: refund ID; 2: order number; 3: record ID. */
-                    ? sprintf( __( 'Refund #%1$d on order #%2$d matched to #%3$d', 'shelterkit-donations' ), (int) ( $d['refund_id'] ?? 0 ), (int) ( $d['order_id'] ?? 0 ), (int) $d['record'] )
-                    /* translators: 1: refund ID; 2: order number. */
-                    : sprintf( __( 'Refund #%1$d on order #%2$d marked as returning no gift', 'shelterkit-donations' ), (int) ( $d['refund_id'] ?? 0 ), (int) ( $d['order_id'] ?? 0 ) );
+                    return sprintf( __( 'Refund #%1$d on order #%2$d matched to #%3$d', 'shelterkit-donations' ), (int) ( $d['refund_id'] ?? 0 ), (int) ( $d['order_id'] ?? 0 ), (int) $d['record'] );
+                }
+                /* translators: 1: refund ID; 2: order number. */
+                return sprintf( __( 'Refund #%1$d on order #%2$d marked as returning no gift', 'shelterkit-donations' ), (int) ( $d['refund_id'] ?? 0 ), (int) ( $d['order_id'] ?? 0 ) );
             case 'product_repair':
                 /* translators: 1: products repaired; 2: products skipped. */
                 return sprintf( __( 'Product Sync repair: %1$d repaired, %2$d skipped', 'shelterkit-donations' ), $n( 'repaired' ), $n( 'skipped' ) );

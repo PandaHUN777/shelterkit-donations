@@ -144,12 +144,17 @@ plugin's public name. That decoupling is what made the ShelterKit rename a
 day's work rather than a week's.
 
 The stored-data prefix changed once, from `sd_` to `skdon_`, because
-WordPress.org asks for prefixes of at least four characters (#30).
-`Core\Prefix_Migration::MAP` is the single list of what moved; the
-migration, uninstall, `wp shelterkit-donations validate` and the tests all
-read it. A new stored name uses `skdon_`. The guard test fails on any `sd_`
-name in the code that is not on its list of deliberate exceptions (markup,
-nonce actions and the names above).
+WordPress.org asks for prefixes of at least four characters (#30). Releases
+3.1 to 3.2.1 moved a site's data on its first request; 4.0 dropped that
+move, and on a site whose data is still under the old names it stays inert
+and says to install 3.2.1 first.
+
+`Core\Stored_Names` lists every name the plugin stores data under, and
+uninstall reads it. `StoredNamesTest` fails when the code writes an option
+or transient that class doesn't list, so add a new one there. A new stored
+name uses `skdon_`. `PrefixGuardTest` fails on any `sd_` name in the code
+that is not on its list of deliberate exceptions (markup, nonce actions and
+URL parameters).
 
 ## The shared ShelterKit files
 

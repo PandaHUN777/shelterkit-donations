@@ -514,8 +514,8 @@ class Meta_Boxes {
         }
 
         $deps = array_values( array_filter( [ 'jquery', $select2_handle ] ) );
-        wp_enqueue_script( 'sd-meta-boxes', STARTER_SHELTER_URL . 'assets/js/admin-meta-boxes.js', $deps, STARTER_SHELTER_VERSION, true );
-        wp_localize_script( 'sd-meta-boxes', 'sdMetaBoxes', [ 'restUrl' => rest_url( 'wp/v2/' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'selectImage' => __( 'Select Image', 'shelterkit-donations' ), 'useImage' => __( 'Use this image', 'shelterkit-donations' ) ] );
+        wp_enqueue_script( 'skdon-meta-boxes', STARTER_SHELTER_URL . 'assets/js/admin-meta-boxes.js', $deps, STARTER_SHELTER_VERSION, true );
+        wp_localize_script( 'skdon-meta-boxes', 'skdonMetaBoxes', [ 'restUrl' => rest_url( 'wp/v2/' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'selectImage' => __( 'Select Image', 'shelterkit-donations' ), 'useImage' => __( 'Use this image', 'shelterkit-donations' ) ] );
 
         wp_add_inline_style( 'wp-admin', '
             /* Meta box table layout */

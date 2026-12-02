@@ -30,23 +30,33 @@ printf(
 );
 echo "\n\n";
 
-if ( $is_anonymous ) {
+// One printf per message, so each keeps its translators comment.
+if ( $is_anonymous && $in_honor ) {
     printf(
-        $in_honor
-            /* translators: 1: honoree name, 2: site name */
-            ? esc_html__( 'A generous donor has made a gift to %2$s in honor of %1$s.', 'shelterkit-donations' )
-            /* translators: 1: honoree name, 2: site name */
-            : esc_html__( 'A generous donor has made a memorial donation to %2$s in loving memory of %1$s.', 'shelterkit-donations' ),
+        /* translators: 1: honoree name, 2: site name */
+        esc_html__( 'A generous donor has made a gift to %2$s in honor of %1$s.', 'shelterkit-donations' ),
         esc_html( $memorial['honoree_name'] ?? '' ),
         esc_html( get_bloginfo( 'name' ) )
     );
+} elseif ( $is_anonymous ) {
+    printf(
+        /* translators: 1: honoree name, 2: site name */
+        esc_html__( 'A generous donor has made a memorial donation to %2$s in loving memory of %1$s.', 'shelterkit-donations' ),
+        esc_html( $memorial['honoree_name'] ?? '' ),
+        esc_html( get_bloginfo( 'name' ) )
+    );
+} elseif ( $in_honor ) {
+    printf(
+        /* translators: 1: donor name, 2: site name, 3: honoree name */
+        esc_html__( '%1$s has made a gift to %2$s in honor of %3$s.', 'shelterkit-donations' ),
+        esc_html( $memorial['donor_name'] ?? '' ),
+        esc_html( get_bloginfo( 'name' ) ),
+        esc_html( $memorial['honoree_name'] ?? '' )
+    );
 } else {
     printf(
-        $in_honor
-            /* translators: 1: donor name, 2: site name, 3: honoree name */
-            ? esc_html__( '%1$s has made a gift to %2$s in honor of %3$s.', 'shelterkit-donations' )
-            /* translators: 1: donor name, 2: site name, 3: honoree name */
-            : esc_html__( '%1$s has made a memorial donation to %2$s in loving memory of %3$s.', 'shelterkit-donations' ),
+        /* translators: 1: donor name, 2: site name, 3: honoree name */
+        esc_html__( '%1$s has made a memorial donation to %2$s in loving memory of %3$s.', 'shelterkit-donations' ),
         esc_html( $memorial['donor_name'] ?? '' ),
         esc_html( get_bloginfo( 'name' ) ),
         esc_html( $memorial['honoree_name'] ?? '' )

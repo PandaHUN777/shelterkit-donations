@@ -27,6 +27,10 @@ use WP_REST_Response;
  */
 const CANDLE_RATE_LIMIT_SECONDS = 2;
 
+/** The visitor's candle cookie. */
+const CANDLE_COOKIE = 'skdon_candles';
+
+
 /**
  * Register candle routes.
  *
@@ -90,7 +94,7 @@ function toggle_candle( WP_REST_Request $request ): WP_REST_Response {
 	$candles = get_user_candles();
 
 	// Determine the current lit state. For anonymous users the server-side
-	// IP transient is authoritative — the `sd_candles` cookie is forgeable
+	// IP transient is authoritative — the candle cookie is forgeable
 	// and trusting it would let a visitor inflate the count by clearing the
 	// cookie between toggles (the rate limit only throttles to 1 per 2s).
 	$was_lit = $user_id
@@ -162,17 +166,27 @@ function get_user_candles(): array {
 	}
 
 	// Anonymous: read from cookie, but only trust IDs that are valid memorial posts.
-	if ( ! empty( $_COOKIE['sd_candles'] ) ) {
-		// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard is the route's permission_callback. /candles/* is deliberately public — anonymous candle-lighting is the feature — and rate-limited per sender; the flagged reads are the visitor cookie and REMOTE_ADDR that build that rate-limit key.
-		$decoded = json_decode( wp_unslash( $_COOKIE['sd_candles'] ), true );
-		// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		if ( is_array( $decoded ) ) {
-			// Limit to 100 IDs to prevent abuse via oversized cookies.
-			return array_map( 'intval', array_slice( $decoded, 0, 100 ) );
-		}
-	}
+	return read_candle_cookie();
+}
 
-	return [];
+/**
+ * The memorial IDs in the visitor's candle cookie.
+ *
+ * Named `skdon_candles` since 4.0 (WordPress.org asks for prefixes of four
+ * characters or more); before, `sd_candles`.
+ *
+ * @since 4.0.0
+ *
+ * @return int[] Up to 100 IDs.
+ */
+function read_candle_cookie(): array {
+	if ( empty( $_COOKIE[ CANDLE_COOKIE ] ) ) {
+		return [];
+	}
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded as JSON and cast to integers below; /candles/* is deliberately public and rate-limited.
+	$decoded = json_decode( wp_unslash( (string) $_COOKIE[ CANDLE_COOKIE ] ), true );
+	// Limit to 100 IDs to prevent abuse via oversized cookies.
+	return is_array( $decoded ) ? array_map( 'intval', array_slice( $decoded, 0, 100 ) ) : [];
 }
 
 /**
@@ -198,7 +212,7 @@ function save_user_candles( array $candles ): void {
 
 	$expires = time() + ( 30 * DAY_IN_SECONDS );
 	setcookie(
-		'sd_candles',
+		CANDLE_COOKIE,
 		wp_json_encode( array_slice( $candles, 0, 100 ) ),
 		[
 			'expires'  => $expires,
@@ -285,18 +299,14 @@ function get_rate_limit_key(): string {
  * @param \WP_User $user       The logged-in user.
  */
 function merge_anonymous_candles_on_login( string $user_login, $user ): void {
-	if ( ! $user instanceof \WP_User || empty( $_COOKIE['sd_candles'] ) ) {
+	if ( ! $user instanceof \WP_User ) {
 		return;
 	}
 
-	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard is the route's permission_callback. /candles/* is deliberately public — anonymous candle-lighting is the feature — and rate-limited per sender; the flagged reads are the visitor cookie and REMOTE_ADDR that build that rate-limit key.
-	$decoded = json_decode( wp_unslash( $_COOKIE['sd_candles'] ), true );
-	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-	if ( ! is_array( $decoded ) || empty( $decoded ) ) {
+	$cookie_ids = read_candle_cookie();
+	if ( ! $cookie_ids ) {
 		return;
 	}
-
-	$cookie_ids = array_map( 'intval', array_slice( $decoded, 0, 100 ) );
 
 	$existing = get_user_meta( $user->ID, '_skdon_candles', true );
 	$existing = is_array( $existing ) ? array_map( 'intval', $existing ) : [];

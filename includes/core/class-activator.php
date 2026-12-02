@@ -303,22 +303,39 @@ class Activator {
      * @param string $title      Attachment title.
      */
     private static function set_product_image( int $product_id, string $filename, string $title ): void {
-        $source = STARTER_SHELTER_PATH . 'assets/images/' . $filename;
+        self::attach_default_image( $product_id, $filename, $title );
+    }
 
+    /**
+     * Copy one of the plugin's default product images into the uploads
+     * folder as an attachment and make it the product's image.
+     *
+     * The copy gets a unique name: a fixed one overwrote any upload of the
+     * same name, including an earlier copy another product still uses.
+     *
+     * @since 3.3.0
+     *
+     * @param int    $product_id Product ID.
+     * @param string $filename   File under assets/images (e.g. 'product-donation.svg').
+     * @param string $title      Attachment title.
+     * @return int The attachment ID, or 0.
+     */
+    public static function attach_default_image( int $product_id, string $filename, string $title ): int {
+        $source = STARTER_SHELTER_PATH . 'assets/images/' . basename( $filename );
         if ( ! file_exists( $source ) ) {
-            return;
+            return 0;
         }
 
-        // Copy to uploads directory.
         $upload_dir = wp_upload_dir();
-        $dest_dir   = $upload_dir['path'];
-        $dest_file  = $dest_dir . '/' . $filename;
+        if ( ! empty( $upload_dir['error'] ) || ! wp_mkdir_p( $upload_dir['path'] ) ) {
+            return 0;
+        }
+        $dest_file = trailingslashit( $upload_dir['path'] ) . wp_unique_filename( $upload_dir['path'], basename( $filename ) );
 
         if ( ! copy( $source, $dest_file ) ) {
-            return;
+            return 0;
         }
 
-        // Create attachment.
         $attachment_id = wp_insert_attachment( [
             'post_title'     => $title,
             'post_mime_type' => 'image/svg+xml',
@@ -326,16 +343,15 @@ class Activator {
         ], $dest_file, $product_id );
 
         if ( ! $attachment_id || is_wp_error( $attachment_id ) ) {
-            return;
+            wp_delete_file( $dest_file );
+            return 0;
         }
 
-        // Generate attachment metadata.
         require_once ABSPATH . 'wp-admin/includes/image.php';
-        $metadata = wp_generate_attachment_metadata( $attachment_id, $dest_file );
-        wp_update_attachment_metadata( $attachment_id, $metadata );
-
-        // Set as product image.
+        wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $dest_file ) );
         set_post_thumbnail( $product_id, $attachment_id );
+
+        return (int) $attachment_id;
     }
 
     /**

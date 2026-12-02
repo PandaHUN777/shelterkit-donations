@@ -40,11 +40,11 @@
                     allowClear: true,
                     minimumInputLength: 2,
                     ajax: {
-                        url: sdMetaBoxes.restUrl + postType,
+                        url: skdonMetaBoxes.restUrl + postType,
                         dataType: 'json',
                         delay: 300,
                         headers: {
-                            'X-WP-Nonce': sdMetaBoxes.nonce
+                            'X-WP-Nonce': skdonMetaBoxes.nonce
                         },
                         data: function( params ) {
                             return {
@@ -86,9 +86,9 @@
                 // Create media frame if it doesn't exist.
                 if ( ! mediaFrame ) {
                     mediaFrame = wp.media( {
-                        title: sdMetaBoxes.selectImage,
+                        title: skdonMetaBoxes.selectImage,
                         button: {
-                            text: sdMetaBoxes.useImage
+                            text: skdonMetaBoxes.useImage
                         },
                         multiple: false
                     } );

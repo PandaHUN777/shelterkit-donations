@@ -69,21 +69,21 @@
             }
 
             // Show loading state.
-            $btn.addClass( 'disabled' ).text( sdLogoMod.approving );
+            $btn.addClass( 'disabled' ).text( skdonLogoMod.approving );
 
             $.ajax( {
-                url: sdLogoMod.ajaxUrl,
+                url: skdonLogoMod.ajaxUrl,
                 type: 'POST',
                 data: {
                     action: 'skdon_approve_logo',
-                    nonce: sdLogoMod.nonce,
+                    nonce: skdonLogoMod.nonce,
                     membership_id: membershipId
                 },
                 success: function( response ) {
                     if ( response.success ) {
                         // Show success and fade out card.
                         $card.addClass( 'sd-card-approved' );
-                        $btn.text( sdLogoMod.approved );
+                        $btn.text( skdonLogoMod.approved );
                         
                         setTimeout( function() {
                             $card.fadeOut( 300, function() {
@@ -92,12 +92,12 @@
                             } );
                         }, 500 );
                     } else {
-                        alert( response.data.message || sdLogoMod.error );
+                        alert( response.data.message || skdonLogoMod.error );
                         $btn.removeClass( 'disabled' ).html( '<span class="dashicons dashicons-yes"></span> Approve' );
                     }
                 },
                 error: function() {
-                    alert( sdLogoMod.error );
+                    alert( skdonLogoMod.error );
                     $btn.removeClass( 'disabled' ).html( '<span class="dashicons dashicons-yes"></span> Approve' );
                 }
             } );
@@ -145,14 +145,14 @@
             }
 
             const $confirmBtn = $( '.sd-modal-confirm' );
-            $confirmBtn.addClass( 'disabled' ).text( sdLogoMod.rejecting );
+            $confirmBtn.addClass( 'disabled' ).text( skdonLogoMod.rejecting );
 
             $.ajax( {
-                url: sdLogoMod.ajaxUrl,
+                url: skdonLogoMod.ajaxUrl,
                 type: 'POST',
                 data: {
                     action: 'skdon_reject_logo',
-                    nonce: sdLogoMod.nonce,
+                    nonce: skdonLogoMod.nonce,
                     membership_id: membershipId,
                     reason: reason,
                     notes: notes
@@ -171,13 +171,13 @@
                             } );
                         }, 300 );
                     } else {
-                        alert( response.data.message || sdLogoMod.error );
+                        alert( response.data.message || skdonLogoMod.error );
                     }
                     
                     $confirmBtn.removeClass( 'disabled' ).text( 'Reject Logo' );
                 },
                 error: function() {
-                    alert( sdLogoMod.error );
+                    alert( skdonLogoMod.error );
                     $confirmBtn.removeClass( 'disabled' ).text( 'Reject Logo' );
                 }
             } );

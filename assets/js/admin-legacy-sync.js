@@ -33,7 +33,7 @@
     const { __, sprintf } = wp.i18n;
 
     // Get localized data
-    const config = window.sdLegacySync || {};
+    const config = window.skdonLegacySync || {};
 
     /**
      * Stats Card Component

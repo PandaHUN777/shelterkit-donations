@@ -99,7 +99,7 @@ class Legacy_Sync_Page {
 		wp_enqueue_style( 'wp-components' );
 
 		wp_enqueue_script(
-			'sd-legacy-sync',
+			'skdon-legacy-sync',
 			STARTER_SHELTER_URL . 'assets/js/admin-legacy-sync.js',
 			[ 'wp-element', 'wp-components', 'wp-i18n', 'wp-api-fetch' ],
 			STARTER_SHELTER_VERSION,
@@ -117,7 +117,7 @@ class Legacy_Sync_Page {
 			];
 		}
 
-		wp_localize_script( 'sd-legacy-sync', 'sdLegacySync', [
+		wp_localize_script( 'skdon-legacy-sync', 'skdonLegacySync', [
 			'ajaxUrl'         => admin_url( 'admin-ajax.php' ),
 			'nonce'           => wp_create_nonce( self::NONCE_ACTION ),
 			'batchSize'       => self::BATCH_SIZE,

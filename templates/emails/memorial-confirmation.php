@@ -38,14 +38,19 @@ do_action( 'woocommerce_email_header', $heading, $email );
 
 <p>
     <?php
-    printf(
-        $in_honor
+    if ( $in_honor ) {
+        printf(
             /* translators: %s: honoree name */
-            ? esc_html__( 'Thank you for your thoughtful tribute in honor of %s. Your gift helps us continue our mission.', 'shelterkit-donations' )
+            esc_html__( 'Thank you for your thoughtful tribute in honor of %s. Your gift helps us continue our mission.', 'shelterkit-donations' ),
+            '<strong>' . esc_html( $memorial['honoree_name'] ?? '' ) . '</strong>'
+        );
+    } else {
+        printf(
             /* translators: %s: honoree name */
-            : esc_html__( 'Thank you for your heartfelt memorial tribute in honor of %s. Your donation helps us continue our mission while honoring the memory of your loved one.', 'shelterkit-donations' ),
-        '<strong>' . esc_html( $memorial['honoree_name'] ?? '' ) . '</strong>'
-    );
+            esc_html__( 'Thank you for your heartfelt memorial tribute in honor of %s. Your donation helps us continue our mission while honoring the memory of your loved one.', 'shelterkit-donations' ),
+            '<strong>' . esc_html( $memorial['honoree_name'] ?? '' ) . '</strong>'
+        );
+    }
     ?>
 </p>
 

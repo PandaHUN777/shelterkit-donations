@@ -145,14 +145,14 @@ class Logo_Moderation {
         wp_enqueue_script( 'thickbox' );
 
         wp_enqueue_script(
-            'sd-logo-moderation',
+            'skdon-logo-moderation',
             STARTER_SHELTER_URL . 'assets/js/admin-logo-moderation.js',
             [ 'jquery', 'thickbox' ],
             STARTER_SHELTER_VERSION,
             true
         );
 
-        wp_localize_script( 'sd-logo-moderation', 'sdLogoMod', [
+        wp_localize_script( 'skdon-logo-moderation', 'skdonLogoMod', [
             'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
             'nonce'         => wp_create_nonce( self::NONCE_ACTION ),
             'confirmReject' => __( 'Are you sure you want to reject this logo?', 'shelterkit-donations' ),
