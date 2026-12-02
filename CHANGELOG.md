@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **The forms, Memorial Wall and business slideshow broke on WordPress
+  7.2** (December 8), which drops two deprecated Interactivity API
+  behaviours. On 7.2-RC4, with no error anywhere:
+  - every section the donation, memorial and membership forms hide showed:
+    the business fields and tiers, the family-tier note, the logo preview
+    and the anonymous-gift explainer;
+  - no submit button disabled, so the membership and memorial forms could
+    be sent before a tier or honoree was chosen;
+  - the Memorial Wall's search highlight and the business slideshow's
+    autoplay never ran.
+
+  Each now works the same on 7.2 as on 7.1. The Memorial Wall's editor
+  tip no longer uses the Tip component 7.2 deprecates, and no longer says
+  visitors can search donor names: the wall searches honorees only.
+
 ## [3.2.0] - 2026-11-19
 
 ### Added
