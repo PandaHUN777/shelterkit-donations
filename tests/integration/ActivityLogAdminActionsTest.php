@@ -29,6 +29,12 @@ final class ActivityLogAdminActionsTest extends WP_Ajax_UnitTestCase {
 		parent::set_up();
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 		Record_Edit_Tracker::reset();
+		// A site always has the fields registered, with their defaults. The
+		// 7.0 test library's post type reset dropped them and the 7.2 one
+		// keeps them, so without this an entry's old values depended on the
+		// library: a membership with no stored type read "(empty)" on one and
+		// "individual", what a site shows, on the other.
+		\Starter_Shelter\Core\CPT_Registry::register_post_meta();
 	}
 
 	public function tear_down(): void {
@@ -238,7 +244,7 @@ final class ActivityLogAdminActionsTest extends WP_Ajax_UnitTestCase {
 		$rows = $this->rows();
 		$this->assertCount( 1, $rows, '…is one entry, not one per field.' );
 		$this->assertSame( 'record_edited', $rows[0]->event_type );
-		$this->assertSame( 'Membership edited: tier: single → family; amount: 10 → 50; membership_type: (empty) → business', Activity_Log::render_message( $rows[0] ) );
+		$this->assertSame( 'Membership edited: tier: single → family; amount: 10 → 50; membership_type: individual → business', Activity_Log::render_message( $rows[0] ) );
 	}
 
 	public function test_a_new_record_is_not_an_edit(): void {

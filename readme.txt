@@ -86,6 +86,7 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 = 3.2.1 =
 * Security: visitors could read the details of donors, the families named in memorials, and gifts — on the Memorial Wall page and through the public and REST APIs. The public now sees a memorial's tribute and nothing else. Update now, then purge any page cache.
 * Security: an Editor could change or delete any record over the REST API, and block bindings gave any record's fields to anyone who can write a post.
+* Ready for WordPress 7.2: on 7.2 the donation, memorial and membership forms showed every hidden section and never disabled their submit buttons, and the Memorial Wall's search highlight and the business slideshow stopped.
 
 = 3.2.0 =
 * New: Quick Add enters one memorial or several from the Memorials list, finding or creating each donor, with an optional confirmation email.
@@ -136,7 +137,7 @@ Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGE
 == Upgrade Notice ==
 
 = 3.2.1 =
-Security release. Visitors could read donors' and families' contact details and gifts on the Memorial Wall and through the APIs. Update now, then purge any page cache. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/main/migration-scripts/MIGRATION-skdon-prefix.md
+Security release, also needed for WordPress 7.2: visitors could read donors' and families' contact details and gifts. Update now, then purge any page cache. From 2.x, first read MIGRATION-skdon-prefix.md in the GitHub repository.
 
 = 3.2.0 =
 Fixes family emails, dates on sites not set to UTC, and double-counted memorials. From 2.x, first read https://github.com/jwincek/shelterkit-donations/blob/main/migration-scripts/MIGRATION-skdon-prefix.md. Then run Data Tools → Recalculate and check Settings → General.

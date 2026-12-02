@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T02:26:09+00:00\n"
+"POT-Creation-Date: 2026-12-02T02:05:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: shelterkit-donations\n"
@@ -6696,20 +6696,20 @@ msgstr ""
 msgid "Show Send Card Option"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:69
+#: blocks/memorial-wall/edit.js:68
 msgid "Grid Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:75
+#: blocks/memorial-wall/edit.js:74
 msgid "Masonry Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:81
+#: blocks/memorial-wall/edit.js:80
 msgid "List Layout"
 msgstr ""
 
-#: blocks/memorial-wall/edit.js:94
-msgid "Visitors can search by honoree name or donor name. Use the toolbar to quickly switch layouts."
+#: blocks/memorial-wall/edit.js:95
+msgid "Visitors can search by honoree name. Use the toolbar to quickly switch layouts."
 msgstr ""
 
 #: blocks/memorial-wall/edit.js:104
