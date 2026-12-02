@@ -3,7 +3,7 @@
  * Plugin Name: ShelterKit Donations
  * Plugin URI: https://github.com/jwincek/shelterkit-donations
  * Description: Animal shelter donations, memberships, and memorials management using WordPress 6.9+ Abilities API.
- * Version: 3.2.0
+ * Version: 3.2.1
  * Requires at least: 6.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -22,7 +22,7 @@ declare( strict_types = 1 );
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'STARTER_SHELTER_VERSION', '3.2.0' );
+define( 'STARTER_SHELTER_VERSION', '3.2.1' );
 define( 'STARTER_SHELTER_FILE', __FILE__ );
 define( 'STARTER_SHELTER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'STARTER_SHELTER_URL', plugin_dir_url( __FILE__ ) );
@@ -97,6 +97,10 @@ function starter_shelter_init(): void {
 
     // Initialize CPT and taxonomy registration.
     Starter_Shelter\Core\CPT_Registry::init();
+
+    // Who may see and change records: a memorial's private fields stay out
+    // of core REST for anyone who can't edit it.
+    Starter_Shelter\Core\Record_Privacy::init();
 
     // Register skdon_campaign term meta (_skdon_goal, _skdon_end_date) for REST
     // and add matching fields to the WP term-edit form. Runs from

@@ -137,7 +137,9 @@ The first admin page after the move shows a notice with what moved. Then:
 
 ## 6. Afterwards
 
-- **Purge any page cache.** A cached page still posts the old action names.
+- **Purge any page cache.** A Memorial Wall page cached before 3.2.1 holds
+  the email and postal addresses of families named in memorials (see 3.2.1
+  in the CHANGELOG). A cached page also still posts the old action names:
   3.1.0 and 3.2.x answered them; from 3.3.0 nothing does, so a cached form
   or button fails until the cache is purged.
 - **SEO plugins** keep per-post-type settings under the post type's name.

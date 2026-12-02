@@ -25,6 +25,18 @@ const { state, actions } = store( NAMESPACE, {
 	state: {
 		forms: {},
 
+		// Derived state for the conditions a directive negates: WordPress 7.2
+		// stopped calling a negated function (`!callbacks.x` is undefined), so
+		// every hidden section showed and no submit button disabled. The
+		// callbacks of the same names return these.
+		get canProceed() {
+			const ctx = getContext();
+			const form = state.forms[ ctx.formId ];
+			if ( ! form || form.isProcessing ) return false;
+			const amount = form.amount || parseAmount( form.customAmount );
+			return amount >= ( ctx.minAmount || 1 ) && ctx.productConfigured;
+		},
+
 		/**
 		 * This form's state, for directives.
 		 *
@@ -135,11 +147,7 @@ const { state, actions } = store( NAMESPACE, {
 
 	callbacks: {
 		canProceed() {
-			const ctx = getContext();
-			const form = state.forms[ ctx.formId ];
-			if ( ! form || form.isProcessing ) return false;
-			const amount = form.amount || parseAmount( form.customAmount );
-			return amount >= ( ctx.minAmount || 1 ) && ctx.productConfigured;
+			return state.canProceed;
 		},
 	},
 } );

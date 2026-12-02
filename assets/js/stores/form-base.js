@@ -321,6 +321,16 @@ export function registerToggleAnonymous( namespace, stateRef ) {
  */
 export function registerFieldErrorCallbacks( namespace, stateRef ) {
 	store( namespace, {
+		state: {
+			// Derived state, because a directive negates it: WordPress 7.2
+			// stopped calling a negated function (`!callbacks.x` is undefined),
+			// so the explainer showed for every gift.
+			get isAnonymousExplainer() {
+				const ctx = getContext();
+				const form = stateRef.forms[ ctx.formId ];
+				return !! form?.isAnonymous;
+			},
+		},
 		callbacks: {
 			hasFieldError() {
 				const ctx = getContext();
@@ -335,9 +345,7 @@ export function registerFieldErrorCallbacks( namespace, stateRef ) {
 			},
 
 			isAnonymousExplainer() {
-				const ctx = getContext();
-				const form = stateRef.forms[ ctx.formId ];
-				return !! form?.isAnonymous;
+				return stateRef.isAnonymousExplainer;
 			},
 		},
 	} );

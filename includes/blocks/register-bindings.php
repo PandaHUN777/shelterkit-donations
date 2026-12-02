@@ -13,7 +13,7 @@ namespace Starter_Shelter\Blocks;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query };
+use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query, Record_Privacy };
 use Starter_Shelter\Helpers;
 
 /**
@@ -100,11 +100,29 @@ function get_entity_value( array $source_args, $block_instance, string $attribut
         'donor'      => 'skdon_donor',
     ];
 
-    $post_type = $entity_map[ $entity_type ] ?? $entity_type;
-    $entity = Entity_Hydrator::get( $post_type, (int) $post_id );
+    $post_type = $entity_map[ $entity_type ] ?? ( in_array( $entity_type, $entity_map, true ) ? $entity_type : null );
+    $post_id   = (int) $post_id;
+    if ( ! $post_type ) {
+        return null;
+    }
+
+    // Anyone who can write a post can bind any record by its ID and see the
+    // value in a preview. Only whoever can edit a record sees all of it. The
+    // public may see a published memorial's public fields; donors, donations
+    // and memberships aren't public at all.
+    $private = current_user_can( 'edit_post', $post_id );
+    if ( ! $private && ( 'skdon_memorial' !== $post_type || ! Record_Privacy::is_public_memorial( $post_id ) ) ) {
+        return null;
+    }
+
+    $entity = Entity_Hydrator::get( $post_type, $post_id );
 
     if ( ! $entity ) {
         return null;
+    }
+
+    if ( ! $private ) {
+        $entity = Record_Privacy::public_memorial( $entity );
     }
 
     // Support nested field access with dot notation.
@@ -123,7 +141,14 @@ function get_entity_value( array $source_args, $block_instance, string $attribut
  */
 function get_donor_value( array $source_args, $block_instance, string $attribute_name ) {
     $field = $source_args['field'] ?? null;
-    $donor_id = $source_args['id'] ?? null;
+    $donor_id = (int) ( $source_args['id'] ?? 0 );
+
+    // A donor ID in the binding is for whoever can edit that donor. Anyone
+    // else sees their own record or nothing: a post could otherwise bind any
+    // donor's email, address or giving.
+    if ( $donor_id && ! current_user_can( 'edit_post', $donor_id ) && (int) get_current_user_donor_id() !== $donor_id ) {
+        return null;
+    }
 
     // If no donor ID, try to get from current user.
     if ( ! $donor_id ) {

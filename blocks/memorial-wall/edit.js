@@ -24,7 +24,6 @@
         ToolbarGroup,
         ToolbarButton,
         Placeholder,
-        Tip,
     } = wp.components;
     const { __ } = wp.i18n;
     const { useSelect } = wp.data;
@@ -88,11 +87,12 @@
             // ─── Inspector Controls ────────────────────────────────────
             el( InspectorControls, {},
 
-                // Quick tip.
-                el( 'div', { style: { padding: '0 16px 16px' } },
-                    el( Tip, {},
-                        __( 'Visitors can search by honoree name or donor name. Use the toolbar to quickly switch layouts.', 'shelterkit-donations' )
-                    )
+                // Quick tip. (A plain paragraph: WordPress 7.2 deprecates
+                // the Tip component, for removal in 7.4.) Visitors search by
+                // honoree only: searching donor names would identify the
+                // giver of a memorial shown as anonymous.
+                el( 'p', { style: { padding: '0 16px 16px', margin: 0 } },
+                    __( 'Visitors can search by honoree name. Use the toolbar to quickly switch layouts.', 'shelterkit-donations' )
                 ),
 
                 // Layout panel.
