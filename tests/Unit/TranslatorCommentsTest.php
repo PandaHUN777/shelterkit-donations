@@ -2,11 +2,12 @@
 /**
  * Translator comments make-pot can attach.
  *
- * WP-CLI 3.0.1 (i18n-command 3.1.0) gives every gettext call in a statement
- * the statement's first translators comment, and drops one written before a
- * `?` or `:` branch. 27 strings lost theirs that way, each one of a pair of
- * messages a ternary chose between. Each message now has its own statement
- * (if/else, or a variable per branch). This keeps the pattern out.
+ * WP-CLI 3.0.1 (i18n-command 3.1.0) drops a translators comment written
+ * before a `?` or `:` branch, and gives a string the comment written inline
+ * on the line above in place of its own. 27 strings lost theirs that way,
+ * each one of a pair of messages a ternary chose between. Each message now
+ * has its own statement (if/else, or a variable per branch). This keeps the
+ * pattern out.
  *
  * @package Starter_Shelter
  */
@@ -40,6 +41,6 @@ final class TranslatorCommentsTest extends TestCase {
 				}
 			}
 		}
-		$this->assertSame( [], $hits, 'Give each message its own statement: make-pot 3.x drops a comment before a ?/: branch, or gives it to every string in the statement.' );
+		$this->assertSame( [], $hits, 'Give each message its own statement: make-pot 3.x drops a comment before a ?/: branch.' );
 	}
 }
