@@ -155,7 +155,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                     // ── Compact list layout (no benefits) ──
 					?>
                 <div class="sd-tiers-list <?php echo esc_attr( $container_class ); ?>"
-                    data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'callbacks.isBusinessMembership' : '!callbacks.isBusinessMembership'; ?>">
+                    data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'state.isBusinessMembership' : '!state.isBusinessMembership'; ?>">
                     <?php
                     foreach ( $tiers as $slug => $tier ) :
                         $price = $tier['price'] ?? $tier['amount'] ?? 0;
@@ -180,7 +180,7 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                     // ── Cards layout (with benefits) ──
 					?>
                 <div class="sd-tiers-grid sd-columns-<?php echo esc_attr( $columns ); ?> <?php echo esc_attr( $container_class ); ?>"
-                    data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'callbacks.isBusinessMembership' : '!callbacks.isBusinessMembership'; ?>">
+                    data-wp-class--sd-collapsed="<?php echo $type === 'individual' ? 'state.isBusinessMembership' : '!state.isBusinessMembership'; ?>">
                     <?php
                     $prev_benefits = [];
                     foreach ( $tiers as $slug => $tier ) :

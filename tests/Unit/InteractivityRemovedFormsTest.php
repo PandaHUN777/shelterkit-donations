@@ -62,7 +62,10 @@ final class InteractivityRemovedFormsTest extends TestCase {
 	}
 
 	public function test_no_directive_negates_a_function(): void {
-		$this->assertSame( [], self::find( '/data-wp-[a-z-]+(--[a-zA-Z0-9_-]+)?="!\s*(callbacks|actions)\./' ), 'Negate derived state, `!state.x`.' );
+		// Any quoted value, not just a literal attribute: the membership form
+		// builds `'!callbacks.isBusinessMembership'` in PHP, and an attribute-
+		// only check missed it.
+		$this->assertSame( [], self::find( '/[\'"]!\s*(callbacks|actions)\.[a-zA-Z]/' ), 'Negate derived state, `!state.x`.' );
 	}
 
 	public function test_every_unique_id_has_three_hyphens(): void {
@@ -81,7 +84,7 @@ final class InteractivityRemovedFormsTest extends TestCase {
 		}
 		$names = [];
 		foreach ( self::markup() as $source ) {
-			preg_match_all( '/="!\s*state\.([a-zA-Z0-9_]+)"/', $source, $m );
+			preg_match_all( '/[\'"]!\s*state\.([a-zA-Z0-9_]+)[\'"]/', $source, $m );
 			$names = array_merge( $names, $m[1] );
 		}
 		$this->assertNotEmpty( $names, 'The forms negate derived state.' );
