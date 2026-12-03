@@ -11,6 +11,10 @@
  *   changed nothing.
  * - Core reads a block's selectors under "root" and the names of style
  *   features. Any other key is read by nothing.
+ * - A block declares no `style` attribute: its supports register it. Up to
+ *   WordPress 7.1 shadow support replaced a declared one and dropped its
+ *   default, and 7.2 keeps it, so a default printed nothing for years and
+ *   then would have added a border and padding to every instance on 7.2.
  *
  * @package Starter_Shelter
  */
@@ -55,6 +59,16 @@ final class BlockStyleControlsTest extends TestCase {
 			}
 		}
 		$this->assertSame( [], array_values( array_unique( $found ) ), 'Size text as a multiple of var(--sd-base-size).' );
+	}
+
+	public function test_no_block_declares_a_style_attribute(): void {
+		$found = [];
+		foreach ( $this->blocks() as $name => $block ) {
+			if ( isset( $block['attributes']['style'] ) ) {
+				$found[] = $name;
+			}
+		}
+		$this->assertSame( [], $found, 'Let block supports register style; a declared default renders differently across WordPress versions.' );
 	}
 
 	public function test_block_spacing_is_offered_only_with_layout(): void {
