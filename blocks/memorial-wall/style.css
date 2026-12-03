@@ -32,6 +32,17 @@
     --sd-base-size: 1em;
 }
 
+/*
+ * Accent: a color chosen under Styles → Accent sets --sd-accent on the block.
+ * With none chosen it is unset, so these shades are invalid and every
+ * var(--sd-accent…, …) falls back to the block's own color.
+ */
+.sd-memorial-wall {
+    --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent) 10%, #fff);
+    --sd-accent-ring: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+}
+
 /* ─── Root ─────────────────────────────────────────────────────────── */
 
 .sd-memorial-wall {
@@ -86,8 +97,8 @@
 
 .sd-search-input:focus {
     outline: none;
-    border-color: var(--wp--preset--color--primary, #0073aa);
-    box-shadow: 0 0 0 1px var(--wp--preset--color--primary, #0073aa);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
 }
 
 /* Remove WebKit search cancel button that conflicts with padding */
@@ -106,8 +117,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--wp--preset--color--primary, #0073aa);
-    border: 1px solid var(--wp--preset--color--primary, #0073aa);
+    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    border: 1px solid var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
     border-radius: 0 4px 4px 0;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -121,8 +132,8 @@
 }
 
 .sd-search-button:hover {
-    background: var(--wp--preset--color--primary-dark, #005a87);
-    border-color: var(--wp--preset--color--primary-dark, #005a87);
+    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
+    border-color: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
 }
 
 /* Filters */
@@ -146,8 +157,8 @@
 
 .sd-filter-select:focus {
     outline: none;
-    border-color: var(--wp--preset--color--primary, #0073aa);
-    box-shadow: 0 0 0 1px var(--wp--preset--color--primary, #0073aa);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
+    box-shadow: 0 0 0 1px var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
 }
 
 /* Filter controls while a filter/navigation is in flight. Inputs are
@@ -236,7 +247,7 @@
     width: 20px;
     height: 20px;
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
-    border-top-color: var(--wp--preset--color--primary, #0073aa);
+    border-top-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
     border-radius: 50%;
     animation: sd-spin 0.8s linear infinite;
     vertical-align: middle;
@@ -542,7 +553,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--wp--preset--color--primary, #0073aa);
+    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
     color: #fff;
     padding: 0.75rem 2rem;
     border: none;
@@ -554,12 +565,29 @@
 }
 
 .sd-load-more:hover:not(:disabled) {
-    background: var(--wp--preset--color--primary-dark, #005a87);
+    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #005a87));
 }
 
 .sd-load-more:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+/*
+ * Load More and the Previous / Next links are also wp-element-buttons. A
+ * theme's button style ties with the rules above and prints after them, so on
+ * Twenty Twenty-Five these are the theme's buttons at rest. With an accent
+ * chosen, they take it, at rest and on hover, with the white text the Accent
+ * panel checks it against. With none, the theme's buttons stay, as before: an
+ * unset var() here would reset the background instead.
+ */
+.sd-memorial-wall[style*="--sd-accent"] :is(.sd-load-more, .sd-pagination-link) {
+    background: var(--sd-accent);
+    color: #fff;
+}
+
+.sd-memorial-wall[style*="--sd-accent"] :is(.sd-load-more, .sd-pagination-link):hover:not(:disabled) {
+    background: var(--sd-accent-dark);
 }
 
 /* ─── Layout: List (mobile-first) ─────────────────────────────────── */
@@ -713,9 +741,9 @@
 }
 
 .sd-noscript-pagination .page-numbers.current {
-    background: var(--wp--preset--color--primary, #0073aa);
+    background: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
     color: #fff;
-    border-color: var(--wp--preset--color--primary, #0073aa);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #0073aa));
 }
 
 /* ─── Responsive ───────────────────────────────────────────────────── */

@@ -59,6 +59,7 @@ $context = wp_json_encode( [
 
 $wrapper = get_block_wrapper_attributes( [
     'class' => 'sd-memorial-form', 'id' => $form_id,
+    'style' => \Starter_Shelter\Helpers\accent_style( $attributes ),
     'data-wp-interactive' => '{"namespace":"shelter-donations/memorial-form"}',
     'data-wp-context' => $context, 'data-wp-init' => 'actions.initForm',
 ] );

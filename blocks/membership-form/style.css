@@ -29,9 +29,20 @@
     --sd-base-size: 1em;
 }
 
+/*
+ * Accent: a color chosen under Styles → Accent sets --sd-accent on the block.
+ * With none chosen it is unset, so these shades are invalid and every
+ * var(--sd-accent…, …) falls back to the block's own color.
+ */
 .sd-membership-form {
-    --sd-membership-color: #2563eb;
-    --sd-membership-color-light: #eff6ff;
+    --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent) 10%, #fff);
+    --sd-accent-ring: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+}
+
+.sd-membership-form {
+    --sd-membership-color: var(--sd-accent, #2563eb);
+    --sd-membership-color-light: var(--sd-accent-light, #eff6ff);
 }
 
 /* Type Toggle */
@@ -145,7 +156,7 @@
 .sd-tier-option.selected .sd-tier-option-content {
     border-color: var(--sd-membership-color);
     background: var(--sd-membership-color-light);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    box-shadow: 0 0 0 3px var(--sd-accent-ring, rgba(37, 99, 235, 0.1));
 }
 
 .sd-tier-option .sd-radio:focus-visible + .sd-tier-option-content {

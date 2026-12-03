@@ -1188,6 +1188,52 @@ function query_param( string $key, string $default = '' ): string {
 }
 
 /**
+ * A color chosen in a block attribute, as a CSS value.
+ *
+ * A palette color is stored as its slug and written as the palette's custom
+ * property, so it follows the theme when the palette changes. A custom color
+ * must be a hex color. The value goes into a style attribute, and neither
+ * esc_attr() nor get_block_wrapper_attributes() stops a `;` from adding
+ * declarations of its own.
+ *
+ * @since 4.1.0
+ *
+ * @param mixed $slug   Palette slug, as withColors() stores it.
+ * @param mixed $custom Custom color.
+ * @return string A CSS color, or '' when neither is a color.
+ */
+function block_color( $slug, $custom ): string {
+    if ( is_string( $slug ) && '' !== $slug ) {
+        $slug = _wp_to_kebab_case( $slug );
+        if ( 1 === preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+            return 'var(--wp--preset--color--' . $slug . ')';
+        }
+    }
+    if ( is_string( $custom ) && 1 === preg_match( '/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $custom ) ) {
+        return $custom;
+    }
+    return '';
+}
+
+/**
+ * The style that gives a block the accent chosen under Styles → Accent.
+ *
+ * Sets --sd-accent, which the block's stylesheet reads for its buttons,
+ * selected options and highlights. With no accent chosen it sets nothing,
+ * and the block keeps its own colors.
+ *
+ * @since 4.1.0
+ *
+ * @param array<string, mixed> $attributes Block attributes.
+ * @return string A declaration ending in `;`, as get_block_wrapper_attributes()
+ *                joins extra styles to its own with a bare space, or ''.
+ */
+function accent_style( array $attributes ): string {
+    $color = block_color( $attributes['accentColor'] ?? null, $attributes['customAccentColor'] ?? null );
+    return '' === $color ? '' : '--sd-accent:' . $color . ';';
+}
+
+/**
  * Resolve a campaign ID from `?campaign=<id>` in the current request.
  *
  * Returns 0 unless the query var is present AND resolves to a valid

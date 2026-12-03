@@ -138,7 +138,7 @@ $show_raised      = $attributes['showRaised'] ?? true;
 $show_donors      = $attributes['showDonors'] ?? true;
 $show_end_date    = $attributes['showEndDate'] ?? true;
 $show_donate_btn  = $attributes['showDonateButton'] ?? true;
-$progress_color   = $attributes['progressBarColor'] ?? '#059669';
+$progress_color   = Helpers\block_color( null, $attributes['progressBarColor'] ?? null ) ?: '#059669';
 
 // Generate unique ID for animations.
 $block_id = 'campaign-card-' . wp_unique_id();

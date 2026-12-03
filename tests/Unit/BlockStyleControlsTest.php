@@ -80,6 +80,47 @@ final class BlockStyleControlsTest extends TestCase {
 		$this->assertSame( [], $found, 'Core reads selectors only under root and style feature names.' );
 	}
 
+	public function test_a_block_with_an_accent_is_wired_through(): void {
+		$found = [];
+		foreach ( $this->blocks() as $name => $block ) {
+			$dir = self::ROOT . "/blocks/{$name}";
+			$css = is_file( "{$dir}/style.css" ) ? (string) file_get_contents( "{$dir}/style.css" ) : '';
+			if ( ! isset( $block['attributes']['accentColor'] ) ) {
+				if ( 1 === preg_match( '/--sd-accent(-dark|-light|-ring)?(?![\w-])/', $css ) ) {
+					$found[] = "{$name}: reads --sd-accent but has no accentColor attribute";
+				}
+				continue;
+			}
+			$checks = [
+				'customAccentColor attribute'             => isset( $block['attributes']['customAccentColor'] ),
+				'edit.js wraps Edit in skdonWithAccent()' => str_contains( (string) file_get_contents( "{$dir}/edit.js" ), 'window.skdonWithAccent( Edit )' ),
+				'edit.asset.php lists the control'        => str_contains( (string) file_get_contents( "{$dir}/edit.asset.php" ), "'skdon-accent-control'" ),
+				'render.php sets the accent'              => str_contains( (string) file_get_contents( "{$dir}/render.php" ), 'accent_style( $attributes )' ),
+				'style.css defines the accent shades'     => str_contains( $css, '--sd-accent-dark: color-mix(' ),
+			];
+			foreach ( $checks as $what => $ok ) {
+				if ( ! $ok ) {
+					$found[] = "{$name}: {$what}";
+				}
+			}
+			$sheets = [ "blocks/{$name}/style.css" => $css ];
+			if ( str_ends_with( $name, '-form' ) ) {
+				$sheets['blocks/shared/form-feedback.css'] = (string) file_get_contents( self::ROOT . '/blocks/shared/form-feedback.css' );
+			}
+			// The theme's primary color is each accented block's own color: it may
+			// appear only as the fallback of the chosen accent.
+			foreach ( $sheets as $file => $text ) {
+				foreach ( explode( "\n", $text ) as $i => $line ) {
+					$bare = preg_replace( '/var\(--sd-accent(-dark)?, var\(--wp--preset--color--primary/', '', $line );
+					if ( str_contains( (string) $bare, 'var(--wp--preset--color--primary' ) ) {
+						$found[] = $file . ':' . ( $i + 1 ) . ' ' . trim( $line );
+					}
+				}
+			}
+		}
+		$this->assertSame( [], array_values( array_unique( $found ) ), 'Wire the accent through: attribute, editor control, render and stylesheet.' );
+	}
+
 	/** @return array<string, array<string, mixed>> Each block's block.json, by directory name. */
 	private function blocks(): array {
 		$blocks = [];
