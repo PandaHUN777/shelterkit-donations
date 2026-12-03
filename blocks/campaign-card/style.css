@@ -5,6 +5,30 @@
  * @since 1.0.0
  */
 
+/*
+ * Text sizes are multiples of --sd-base-size: the root size (1rem) by
+ * default, or the block's own size once one is chosen under Typography →
+ * Size. Registered as a length, it resolves 1em once, on the block, so a
+ * size inside a sized element doesn't compound.
+ */
+@property --sd-base-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:root {
+    --sd-base-size: 1rem;
+}
+
+.sd-campaign-card {
+    --sd-base-size: 1rem;
+}
+
+.sd-campaign-card:is([class*="-font-size"], [style*="font-size"]) {
+    --sd-base-size: 1em;
+}
+
 .sd-campaign-card {
     --sd-progress-color: #059669;
     --sd-progress-bg: #e5e7eb;
@@ -41,7 +65,7 @@
 
 .sd-campaign-name {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
     line-height: 1.3;
     color: #1f2937;
@@ -50,7 +74,7 @@
 .sd-campaign-badge {
     flex-shrink: 0;
     padding: 0.25rem 0.5rem;
-    font-size: 0.75rem;
+    font-size: calc(0.75 * var(--sd-base-size));
     font-weight: 500;
     border-radius: 4px;
 }
@@ -63,7 +87,7 @@
 /* Description */
 .sd-campaign-description {
     margin: 0 0 1rem;
-    font-size: 0.9375rem;
+    font-size: calc(0.9375 * var(--sd-base-size));
     color: var(--sd-text-muted);
     line-height: 1.5;
 }
@@ -93,7 +117,7 @@
 
 .sd-progress-text {
     flex-shrink: 0;
-    font-size: 0.875rem;
+    font-size: calc(0.875 * var(--sd-base-size));
     font-weight: 600;
     color: var(--sd-progress-color);
     min-width: 3rem;
@@ -118,7 +142,7 @@
 
 .sd-campaign-stat .sd-stat-value {
     display: block;
-    font-size: 1.125rem;
+    font-size: calc(1.125 * var(--sd-base-size));
     font-weight: 600;
     color: #1f2937;
     line-height: 1.2;
@@ -128,7 +152,7 @@
 .sd-campaign-stat .sd-stat-label {
     display: block;
     margin-top: 0.25rem;
-    font-size: 0.75rem;
+    font-size: calc(0.75 * var(--sd-base-size));
     color: var(--sd-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.025em;
@@ -148,7 +172,7 @@
     display: block;
     width: 100%;
     padding: 0.875rem 1.5rem;
-    font-size: 1rem;
+    font-size: var(--sd-base-size);
     font-weight: 600;
     text-align: center;
     color: #fff;

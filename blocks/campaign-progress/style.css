@@ -5,6 +5,30 @@
  * @since 1.0.0
  */
 
+/*
+ * Text sizes are multiples of --sd-base-size: the root size (1rem) by
+ * default, or the block's own size once one is chosen under Typography →
+ * Size. Registered as a length, it resolves 1em once, on the block, so a
+ * size inside a sized element doesn't compound.
+ */
+@property --sd-base-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:root {
+    --sd-base-size: 1rem;
+}
+
+.sd-campaign-progress {
+    --sd-base-size: 1rem;
+}
+
+.sd-campaign-progress:is([class*="-font-size"], [style*="font-size"]) {
+    --sd-base-size: 1em;
+}
+
 .sd-campaign-progress {
     background: var(--wp--preset--color--base, #fff);
     border: 1px solid var(--wp--preset--color--contrast-2, #e0e0e0);
@@ -17,14 +41,14 @@
 }
 
 .sd-campaign-name {
-    font-size: 1.25rem;
+    font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
     margin: 0 0 0.5rem;
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
 
 .sd-campaign-description {
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
     margin: 0;
 }
@@ -51,7 +75,7 @@
 
 .sd-campaign-stats .sd-amount {
     display: block;
-    font-size: 1.5rem;
+    font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
@@ -61,7 +85,7 @@
 }
 
 .sd-campaign-stats .sd-label {
-    font-size: 0.75rem;
+    font-size: calc(0.75 * var(--sd-base-size));
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--wp--preset--color--contrast-2, #666);
@@ -88,7 +112,7 @@
 }
 
 .sd-progress-text {
-    font-size: 0.7rem;
+    font-size: calc(0.7 * var(--sd-base-size));
     font-weight: 600;
     color: #fff;
     text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
@@ -112,13 +136,13 @@
 
 .sd-meta-value {
     display: block;
-    font-size: 1.25rem;
+    font-size: calc(1.25 * var(--sd-base-size));
     font-weight: 600;
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
 
 .sd-meta-label {
-    font-size: 0.75rem;
+    font-size: calc(0.75 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
 }
 
@@ -159,7 +183,7 @@
 }
 
 .sd-layout-compact .sd-campaign-name {
-    font-size: 1rem;
+    font-size: var(--sd-base-size);
 }
 
 .sd-layout-compact .sd-campaign-description {
@@ -167,7 +191,7 @@
 }
 
 .sd-layout-compact .sd-campaign-stats .sd-amount {
-    font-size: 1.25rem;
+    font-size: calc(1.25 * var(--sd-base-size));
 }
 
 .sd-layout-compact .sd-progress-bar-container {

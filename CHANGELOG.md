@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Typography → Size now sizes the whole block.** The Campaign Card,
+  Campaign Progress, Donation Form, Members Wall, Membership Form, Memorial
+  Form and Memorial Wall blocks offer the control, but headings, amounts,
+  buttons and labels kept their fixed sizes, so only plain text followed it.
+  Their sizes are now multiples of the block's size once one is chosen. With
+  no size chosen, every text size is unchanged. Text fields stay at 16px or
+  more, since iOS zooms the page into a smaller field.
+- **The Block spacing control did nothing** on the Donation Form, Membership
+  Form, Memorial Form and Memorial Wall blocks. WordPress applies it only to
+  blocks with layout support, which these don't have. They no longer offer
+  it.
+
+### Removed
+- **Unused `selectors` entries** in the Donation Form (`button`,
+  `amountButton`, `input`) and Campaign Progress (`progressBar`,
+  `progressFill`) blocks. WordPress reads a block's selectors only under
+  `root` and the names of style features, so nothing used them.
+
 ## [4.0.1] - 2026-12-02
 
 ### Fixed
