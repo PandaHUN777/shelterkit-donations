@@ -20,8 +20,7 @@
         },
         "spacing": {
             "margin": true,
-            "padding": true,
-            "blockGap": true
+            "padding": true
         },
         "typography": {
             "fontSize": true,
@@ -124,10 +123,7 @@
         }
     },
     "selectors": {
-        "root": ".sd-donation-form",
-        "button": ".sd-submit-button",
-        "amountButton": ".sd-amount-button",
-        "input": ".sd-text-input, .sd-custom-input, .sd-select"
+        "root": ".sd-donation-form"
     },
     "viewScriptModule": "file:./view.js",
     "editorScript": "file:./edit.js",

@@ -8,6 +8,30 @@
  * @since   2.1.0
  */
 
+/*
+ * Text sizes are multiples of --sd-base-size: the root size (1rem) by
+ * default, or the block's own size once one is chosen under Typography →
+ * Size. Registered as a length, it resolves 1em once, on the block, so a
+ * size inside a sized element doesn't compound.
+ */
+@property --sd-base-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:root {
+    --sd-base-size: 1rem;
+}
+
+.sd-memorial-wall {
+    --sd-base-size: 1rem;
+}
+
+.sd-memorial-wall:is([class*="-font-size"], [style*="font-size"]) {
+    --sd-base-size: 1em;
+}
+
 /* ─── Root ─────────────────────────────────────────────────────────── */
 
 .sd-memorial-wall {
@@ -50,7 +74,7 @@
     padding: 0.75rem 3rem 0.75rem 1rem;
     border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: max(1rem, var(--sd-base-size));
     background: var(--wp--preset--color--base, #fff);
     transition: border-color 0.2s, box-shadow 0.2s;
     /* Reset mobile browser styling */
@@ -114,7 +138,7 @@
     border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
     border-radius: 4px;
     background: var(--wp--preset--color--base, #fff);
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
     cursor: pointer;
     transition: border-color 0.2s;
     box-sizing: border-box;
@@ -146,7 +170,7 @@
     border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
     border-radius: 4px;
     background: transparent;
-    font-size: 0.85rem;
+    font-size: calc(0.85 * var(--sd-base-size));
     cursor: pointer;
     color: var(--wp--preset--color--contrast-2, #666);
     transition: background-color 0.2s, color 0.2s, visibility 0s, opacity 0.2s;
@@ -198,7 +222,7 @@
     gap: 0.5rem;
     background: rgba(255, 255, 255, 0.7);
     z-index: 10;
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
 }
 
@@ -299,7 +323,7 @@
     gap: 0.3rem;
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
-    font-size: 0.75rem;
+    font-size: calc(0.75 * var(--sd-base-size));
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -362,7 +386,7 @@
 /* Dedication eyebrow ("In Memory Of" / "In Honor Of") */
 
 .sd-memorial-dedication {
-    font-size: 0.7rem;
+    font-size: calc(0.7 * var(--sd-base-size));
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -491,7 +515,7 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.6rem 1.25rem;
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
     text-decoration: none;
     border-radius: 4px;
     transition: background-color 0.2s, opacity 0.2s;
@@ -503,7 +527,7 @@
 }
 
 .sd-pagination-info {
-    font-size: 0.85rem;
+    font-size: calc(0.85 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
     margin: 0.5rem 0 0;
 }
@@ -523,7 +547,7 @@
     padding: 0.75rem 2rem;
     border: none;
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: var(--sd-base-size);
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s;
@@ -609,7 +633,7 @@
     display: inline-flex;
     align-self: flex-start;
     margin-bottom: 0.25rem;
-    font-size: 0.65rem;
+    font-size: calc(0.65 * var(--sd-base-size));
     padding: 0.15rem 0.45rem;
 }
 
@@ -685,7 +709,7 @@
     border: 1px solid var(--wp--preset--color--contrast-3, #ccc);
     border-radius: 3px;
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
 }
 
 .sd-noscript-pagination .page-numbers.current {
@@ -759,7 +783,7 @@
     .sd-filter-select {
         flex: 1 1 calc(50% - 0.25rem);
         padding: 0.6rem 1.5rem 0.6rem 0.75rem;
-        font-size: 0.85rem;
+        font-size: calc(0.85 * var(--sd-base-size));
     }
 
     .sd-clear-filters {
@@ -769,7 +793,7 @@
 
     .sd-search-input {
         padding: 0.65rem 3rem 0.65rem 0.75rem;
-        font-size: 1rem; /* 16px prevents iOS auto-zoom on focus */
+        font-size: max(1rem, var(--sd-base-size)); /* at least 16px: iOS zooms into a smaller field on focus */
     }
 
     /* Compact horizontal cards at single column */
@@ -824,7 +848,7 @@
     }
 
     .sd-pagination--load-more .sd-pagination-info {
-        font-size: 0.8rem;
+        font-size: calc(0.8 * var(--sd-base-size));
     }
 
     .sd-memorial-count {
@@ -911,7 +935,7 @@
     padding: 4px 8px;
     border-radius: 4px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: calc(0.8125 * var(--sd-base-size));
     color: var(--sd-wall-text-muted, #888);
     transition: all 0.2s ease;
 }

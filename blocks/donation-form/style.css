@@ -5,6 +5,30 @@
  * @since 1.0.0
  */
 
+/*
+ * Text sizes are multiples of --sd-base-size: the root size (1rem) by
+ * default, or the block's own size once one is chosen under Typography →
+ * Size. Registered as a length, it resolves 1em once, on the block, so a
+ * size inside a sized element doesn't compound.
+ */
+@property --sd-base-size {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 16px;
+}
+
+:root {
+    --sd-base-size: 1rem;
+}
+
+.sd-donation-form {
+    --sd-base-size: 1rem;
+}
+
+.sd-donation-form:is([class*="-font-size"], [style*="font-size"]) {
+    --sd-base-size: 1em;
+}
+
 .sd-donation-form {
     max-width: 500px;
     margin: 0 auto;
@@ -17,7 +41,7 @@
 }
 
 .sd-form-title {
-    font-size: 1.5rem;
+    font-size: calc(1.5 * var(--sd-base-size));
     margin: 0 0 0.5rem;
     color: var(--wp--preset--color--contrast, #1e1e1e);
 }
@@ -33,7 +57,7 @@
     color: #fff;
     padding: 0.5rem 1rem;
     border-radius: 4px;
-    font-size: 0.85rem;
+    font-size: calc(0.85 * var(--sd-base-size));
     font-weight: 500;
 }
 
@@ -62,7 +86,7 @@
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
     border-radius: 8px;
     background: var(--wp--preset--color--base, #fff);
-    font-size: 1.1rem;
+    font-size: calc(1.1 * var(--sd-base-size));
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
@@ -86,7 +110,7 @@
 
 .sd-custom-amount label {
     display: block;
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
     margin-bottom: 0.5rem;
 }
@@ -110,7 +134,7 @@
     flex: 1;
     padding: 0.75rem;
     border: none;
-    font-size: 1.1rem;
+    font-size: max(1rem, calc(1.1 * var(--sd-base-size)));
     outline: none;
 }
 
@@ -129,7 +153,7 @@
     padding: 0.75rem 1rem;
     border: 2px solid var(--wp--preset--color--contrast-3, #e0e0e0);
     border-radius: 4px;
-    font-size: 1rem;
+    font-size: max(1rem, var(--sd-base-size));
     background: #fff;
 }
 
@@ -175,7 +199,7 @@
 }
 
 .sd-summary-amount {
-    font-size: 1.5rem;
+    font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
     color: var(--wp--preset--color--primary, #28a745);
 }
@@ -188,7 +212,7 @@
     color: #fff;
     border: none;
     border-radius: 4px;
-    font-size: 1.1rem;
+    font-size: calc(1.1 * var(--sd-base-size));
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
@@ -238,7 +262,7 @@
 
 .sd-form-error p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: calc(0.9 * var(--sd-base-size));
 }
 
 /* Footer */
@@ -252,7 +276,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: calc(0.85 * var(--sd-base-size));
     color: var(--wp--preset--color--contrast-2, #666);
     margin: 0;
 }
@@ -273,6 +297,6 @@
 
     .sd-amount-button {
         padding: 0.75rem;
-        font-size: 1rem;
+        font-size: var(--sd-base-size);
     }
 }
