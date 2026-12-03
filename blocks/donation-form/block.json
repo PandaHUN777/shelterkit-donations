@@ -43,6 +43,12 @@
         "shelter-donations/campaignId": "campaignId"
     },
     "attributes": {
+        "accentColor": {
+            "type": "string"
+        },
+        "customAccentColor": {
+            "type": "string"
+        },
         "formId": {
             "type": "string",
             "default": ""

@@ -265,6 +265,6 @@
     };
 
     wp.blocks.registerBlockType( 'shelter-donations/memorial-wall', {
-        edit: Edit,
+        edit: window.skdonWithAccent( Edit ),
     } );
 } )( window.wp );

@@ -102,6 +102,6 @@
     };
 
     wp.blocks.registerBlockType( 'shelter-donations/memorial-form', {
-        edit: Edit,
+        edit: window.skdonWithAccent( Edit ),
     } );
 } )( window.wp );

@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T03:43:50+00:00\n"
-"Project-Id-Version: ShelterKit Donations 4.0.2\n"
+"POT-Creation-Date: 2026-12-03T03:19:18+00:00\n"
+"Project-Id-Version: ShelterKit Donations 4.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -202,26 +202,26 @@ msgid "Medical Care"
 msgstr ""
 
 #. translators: %s: campaign name.
-#: blocks/donation-form/render.php:114
-#: blocks/membership-form/render.php:107
+#: blocks/donation-form/render.php:115
+#: blocks/membership-form/render.php:108
 #, php-format
 msgid "Supporting: %s"
 msgstr ""
 
-#: blocks/donation-form/render.php:117
+#: blocks/donation-form/render.php:118
 msgid "Donation form not configured."
 msgstr ""
 
-#: blocks/donation-form/render.php:124
+#: blocks/donation-form/render.php:125
 #: blocks/shared/partials/amount-selector.php:21
 msgid "Select Amount"
 msgstr ""
 
-#: blocks/donation-form/render.php:131
+#: blocks/donation-form/render.php:132
 msgid "Direct Your Gift"
 msgstr ""
 
-#: blocks/donation-form/render.php:146
+#: blocks/donation-form/render.php:147
 #: includes/admin/class-quick-actions.php:361
 #: includes/woocommerce/class-cart-handler.php:542
 #: includes/woocommerce/class-cart-handler.php:576
@@ -230,32 +230,32 @@ msgstr ""
 msgid "Dedication"
 msgstr ""
 
-#: blocks/donation-form/render.php:147
-#: blocks/membership-form/render.php:251
-#: blocks/memorial-form/render.php:145
-#: blocks/memorial-form/render.php:167
+#: blocks/donation-form/render.php:148
+#: blocks/membership-form/render.php:252
+#: blocks/memorial-form/render.php:146
+#: blocks/memorial-form/render.php:168
 msgid "Optional"
 msgstr ""
 
-#: blocks/donation-form/render.php:150
+#: blocks/donation-form/render.php:151
 msgid "In honor of…"
 msgstr ""
 
-#: blocks/donation-form/render.php:158
+#: blocks/donation-form/render.php:159
 #: blocks/shared/partials/anonymous-toggle.php:15
 msgid "Make my donation anonymous"
 msgstr ""
 
-#: blocks/donation-form/render.php:166
+#: blocks/donation-form/render.php:167
 msgid "Your Gift:"
 msgstr ""
 
-#: blocks/donation-form/render.php:180
-#: blocks/memorial-form/render.php:240
+#: blocks/donation-form/render.php:181
+#: blocks/memorial-form/render.php:241
 msgid "Adding..."
 msgstr ""
 
-#: blocks/donation-form/render.php:190
+#: blocks/donation-form/render.php:191
 msgid "Secure donation powered by WooCommerce"
 msgstr ""
 
@@ -429,11 +429,11 @@ msgstr ""
 msgid "Join our community of animal advocates."
 msgstr ""
 
-#: blocks/membership-form/render.php:112
+#: blocks/membership-form/render.php:113
 msgid "Membership form not configured."
 msgstr ""
 
-#: blocks/membership-form/render.php:125
+#: blocks/membership-form/render.php:126
 #: includes/admin/class-list-columns.php:327
 #: includes/admin/class-quick-actions.php:640
 #: includes/admin/legacy-sync/class-order-scanner.php:441
@@ -441,86 +441,86 @@ msgstr ""
 msgid "Individual"
 msgstr ""
 
-#: blocks/membership-form/render.php:131
+#: blocks/membership-form/render.php:132
 #: includes/admin/class-list-columns.php:329
 #: includes/admin/class-quick-actions.php:642
 #: includes/admin/legacy-sync/class-order-scanner.php:440
 msgid "Business"
 msgstr ""
 
-#: blocks/membership-form/render.php:139
+#: blocks/membership-form/render.php:140
 msgid "Select Your Level"
 msgstr ""
 
-#: blocks/membership-form/render.php:173
+#: blocks/membership-form/render.php:174
 msgid "yr"
 msgstr ""
 
-#: blocks/membership-form/render.php:198
+#: blocks/membership-form/render.php:199
 msgid "Most Popular"
 msgstr ""
 
-#: blocks/membership-form/render.php:206
-#: blocks/membership-form/render.php:289
+#: blocks/membership-form/render.php:207
+#: blocks/membership-form/render.php:290
 #: templates/myaccount/my-memberships.php:65
 msgid "year"
 msgstr ""
 
-#: blocks/membership-form/render.php:232
-#: blocks/memorial-form/render.php:216
+#: blocks/membership-form/render.php:233
+#: blocks/memorial-form/render.php:217
 #: blocks/shared/partials/donor-name.php:19
 msgid "Your Name"
 msgstr ""
 
-#: blocks/membership-form/render.php:237
+#: blocks/membership-form/render.php:238
 #: blocks/shared/partials/donor-name.php:27
 msgid "Enter your name..."
 msgstr ""
 
-#: blocks/membership-form/render.php:240
+#: blocks/membership-form/render.php:241
 msgid "How your name will appear on our membership records."
 msgstr ""
 
-#: blocks/membership-form/render.php:242
+#: blocks/membership-form/render.php:243
 msgid "Please list all family members to be included in your membership (e.g. \"John & Mary Smith\")."
 msgstr ""
 
-#: blocks/membership-form/render.php:251
+#: blocks/membership-form/render.php:252
 #: includes/woocommerce/class-cart-handler.php:618
 msgid "Business Logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:260
+#: blocks/membership-form/render.php:261
 msgid "Logo selected"
 msgstr ""
 
-#: blocks/membership-form/render.php:261
+#: blocks/membership-form/render.php:262
 msgid "Will be reviewed by our team before publishing."
 msgstr ""
 
-#: blocks/membership-form/render.php:263
+#: blocks/membership-form/render.php:264
 msgid "Remove logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:267
+#: blocks/membership-form/render.php:268
 msgid "Click to upload logo"
 msgstr ""
 
-#: blocks/membership-form/render.php:268
+#: blocks/membership-form/render.php:269
 msgid "PNG or JPG"
 msgstr ""
 
-#: blocks/membership-form/render.php:278
+#: blocks/membership-form/render.php:279
 msgid "Keep my membership anonymous"
 msgstr ""
 
-#: blocks/membership-form/render.php:297
+#: blocks/membership-form/render.php:298
 #: includes/blocks/register-stores.php:116
 #: includes/woocommerce/class-order-handler.php:611
 msgid "Processing..."
 msgstr ""
 
-#: blocks/membership-form/render.php:309
+#: blocks/membership-form/render.php:310
 #: blocks/shared/partials/trust-badge.php:13
 msgid "Secure payment powered by WooCommerce"
 msgstr ""
@@ -537,16 +537,16 @@ msgstr ""
 msgid "Add Memorial Gift to Cart"
 msgstr ""
 
-#: blocks/memorial-form/render.php:77
+#: blocks/memorial-form/render.php:78
 msgid "Memorial form not configured."
 msgstr ""
 
-#: blocks/memorial-form/render.php:84
+#: blocks/memorial-form/render.php:85
 msgid "This gift is:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:91
-#: blocks/memorial-wall/render.php:301
+#: blocks/memorial-form/render.php:92
+#: blocks/memorial-wall/render.php:302
 #: includes/blocks/register-stores.php:110
 #: includes/core/helpers.php:552
 #: includes/woocommerce/class-cart-handler.php:537
@@ -557,8 +557,8 @@ msgstr ""
 msgid "In Memory Of"
 msgstr ""
 
-#: blocks/memorial-form/render.php:99
-#: blocks/memorial-wall/render.php:302
+#: blocks/memorial-form/render.php:100
+#: blocks/memorial-wall/render.php:303
 #: includes/admin/class-quick-actions.php:659
 #: includes/blocks/register-stores.php:109
 #: includes/core/helpers.php:551
@@ -571,13 +571,13 @@ msgstr ""
 msgid "In Honor Of"
 msgstr ""
 
-#: blocks/memorial-form/render.php:107
+#: blocks/memorial-form/render.php:108
 msgid "Honoring a:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:114
-#: blocks/memorial-wall/render.php:484
-#: blocks/memorial-wall/render.php:498
+#: blocks/memorial-form/render.php:115
+#: blocks/memorial-wall/render.php:485
+#: blocks/memorial-wall/render.php:499
 #: includes/admin/class-list-columns.php:422
 #: includes/admin/class-memorial-quick-add.php:880
 #: includes/admin/class-quick-actions.php:657
@@ -589,9 +589,9 @@ msgstr ""
 msgid "Person"
 msgstr ""
 
-#: blocks/memorial-form/render.php:122
-#: blocks/memorial-wall/render.php:484
-#: blocks/memorial-wall/render.php:498
+#: blocks/memorial-form/render.php:123
+#: blocks/memorial-wall/render.php:485
+#: blocks/memorial-wall/render.php:499
 #: includes/admin/class-list-columns.php:423
 #: includes/admin/class-memorial-quick-add.php:880
 #: includes/admin/class-quick-actions.php:658
@@ -604,75 +604,75 @@ msgstr ""
 msgid "Pet"
 msgstr ""
 
-#: blocks/memorial-form/render.php:131
+#: blocks/memorial-form/render.php:132
 #: includes/blocks/register-stores.php:111
 msgid "Person's Name"
 msgstr ""
 
-#: blocks/memorial-form/render.php:135
+#: blocks/memorial-form/render.php:136
 msgid "Enter their name..."
 msgstr ""
 
-#: blocks/memorial-form/render.php:144
+#: blocks/memorial-form/render.php:145
 #: includes/admin/class-memorial-quick-add.php:708
 #: includes/woocommerce/class-cart-handler.php:560
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
 
-#: blocks/memorial-form/render.php:149
+#: blocks/memorial-form/render.php:150
 #: includes/admin/class-memorial-quick-add.php:710
 msgid "—"
 msgstr ""
 
-#: blocks/memorial-form/render.php:161
+#: blocks/memorial-form/render.php:162
 msgid "Gift Amount"
 msgstr ""
 
-#: blocks/memorial-form/render.php:167
+#: blocks/memorial-form/render.php:168
 #: includes/woocommerce/class-cart-handler.php:567
 #: assets/js/memorial-panel.js:163
 msgid "Tribute Message"
 msgstr ""
 
-#: blocks/memorial-form/render.php:169
+#: blocks/memorial-form/render.php:170
 msgid "Share a memory or message about your loved one..."
 msgstr ""
 
-#: blocks/memorial-form/render.php:182
+#: blocks/memorial-form/render.php:183
 msgid "Notify the family of this tribute gift"
 msgstr ""
 
-#: blocks/memorial-form/render.php:190
+#: blocks/memorial-form/render.php:191
 msgid "Family Contact Name"
 msgstr ""
 
-#: blocks/memorial-form/render.php:194
+#: blocks/memorial-form/render.php:195
 #: assets/js/memorial-panel.js:427
 msgid "Family Email"
 msgstr ""
 
-#: blocks/memorial-form/render.php:199
+#: blocks/memorial-form/render.php:200
 msgid "Family Mailing Address"
 msgstr ""
 
-#: blocks/memorial-form/render.php:206
+#: blocks/memorial-form/render.php:207
 msgid "Send a physical sympathy/tribute card"
 msgstr ""
 
-#: blocks/memorial-form/render.php:217
+#: blocks/memorial-form/render.php:218
 msgid "How your name will appear on the memorial wall."
 msgstr ""
 
-#: blocks/memorial-form/render.php:222
+#: blocks/memorial-form/render.php:223
 msgid "Make my tribute gift anonymous"
 msgstr ""
 
-#: blocks/memorial-form/render.php:232
+#: blocks/memorial-form/render.php:233
 msgid "Gift Amount:"
 msgstr ""
 
-#: blocks/memorial-form/render.php:251
+#: blocks/memorial-form/render.php:252
 msgid "Secure tribute gift powered by WooCommerce"
 msgstr ""
 
@@ -680,56 +680,56 @@ msgstr ""
 msgid "No memorials found."
 msgstr ""
 
-#: blocks/memorial-wall/render.php:250
+#: blocks/memorial-wall/render.php:251
 msgid "Filter memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:258
+#: blocks/memorial-wall/render.php:259
 msgid "Search tributes…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:268
+#: blocks/memorial-wall/render.php:269
 msgid "Search"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:287
+#: blocks/memorial-wall/render.php:288
 #: includes/admin/class-quick-actions.php:639
 #: includes/admin/class-quick-actions.php:656
 #: assets/js/admin-legacy-sync.js:101
 msgid "All Types"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:288
+#: blocks/memorial-wall/render.php:289
 #: blocks/memorial-wall/edit.js:151
 msgid "People"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:289
+#: blocks/memorial-wall/render.php:290
 #: blocks/memorial-wall/edit.js:152
 msgid "Pets"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:298
+#: blocks/memorial-wall/render.php:299
 msgid "Filter by dedication"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:300
+#: blocks/memorial-wall/render.php:301
 msgid "All Dedications"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:313
+#: blocks/memorial-wall/render.php:314
 #: includes/blocks/register-editor.php:138
 #: templates/myaccount/giving-history.php:36
 msgid "All Years"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:330
+#: blocks/memorial-wall/render.php:331
 msgid "Clear"
 msgstr ""
 
 #. translators: %d: number of memorials
 #. translators: %d: number of memorials created.
-#: blocks/memorial-wall/render.php:344
+#: blocks/memorial-wall/render.php:345
 #: includes/admin/class-activity-log.php:1225
 #, php-format
 msgid "%d memorial"
@@ -737,7 +737,7 @@ msgid_plural "%d memorials"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/memorial-wall/render.php:355
+#: blocks/memorial-wall/render.php:356
 #: includes/admin/class-dashboard-widget.php:453
 #: includes/admin/class-reports.php:159
 #: includes/woocommerce/class-my-account.php:1038
@@ -749,56 +749,56 @@ msgstr[1] ""
 msgid "Memorials"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:368
-#: blocks/memorial-wall/render.php:602
+#: blocks/memorial-wall/render.php:369
+#: blocks/memorial-wall/render.php:603
 msgid "Loading…"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:513
+#: blocks/memorial-wall/render.php:514
 #: includes/core/helpers.php:263
 msgid "A Friend"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:549
+#: blocks/memorial-wall/render.php:550
 msgid "Light a candle"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:551
+#: blocks/memorial-wall/render.php:552
 msgid "1 candle"
 msgstr ""
 
 #. translators: %d: number of candles lit.
-#: blocks/memorial-wall/render.php:553
+#: blocks/memorial-wall/render.php:554
 #, php-format
 msgid "%d candles"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:571
+#: blocks/memorial-wall/render.php:572
 msgid "Clear Filters"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:598
+#: blocks/memorial-wall/render.php:599
 msgid "Load More"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:612
+#: blocks/memorial-wall/render.php:613
 msgid "Memorial pagination"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:625
+#: blocks/memorial-wall/render.php:626
 #: templates/myaccount/giving-history.php:77
 #: templates/myaccount/my-memorials.php:61
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages
-#: blocks/memorial-wall/render.php:632
+#: blocks/memorial-wall/render.php:633
 #: templates/myaccount/my-memorials.php:63
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: blocks/memorial-wall/render.php:647
+#: blocks/memorial-wall/render.php:648
 #: templates/myaccount/giving-history.php:95
 #: templates/myaccount/my-memorials.php:65
 msgid "Next"
@@ -4012,7 +4012,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1205
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:519
+#: shelterkit-donations.php:531
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4931,11 +4931,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:520
+#: shelterkit-donations.php:532
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:521
+#: shelterkit-donations.php:533
 msgid "Set up products"
 msgstr ""
 
@@ -6864,6 +6864,15 @@ msgstr ""
 
 #: blocks/memorial-wall/edit.js:257
 msgid "No memorial tributes have been created yet. Once donors submit tributes through the Memorial Form block or WooCommerce checkout, they will appear here."
+msgstr ""
+
+#: blocks/shared/accent-control.js:31
+#: blocks/shared/accent-control.js:35
+msgid "Accent"
+msgstr ""
+
+#: blocks/shared/accent-control.js:39
+msgid "Buttons, selected options and highlights. With none chosen, the block keeps its own colors."
 msgstr ""
 
 #: blocks/business-slideshow/block.json

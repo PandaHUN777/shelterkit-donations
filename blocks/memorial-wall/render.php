@@ -233,6 +233,7 @@ $classes = [
 $wrapper_attributes = get_block_wrapper_attributes( [
     'class'            => implode( ' ', $classes ),
     'id'               => $archive_id,
+    'style'            => \Starter_Shelter\Helpers\accent_style( $attributes ),
     'data-sd-columns'  => (int) $columns,
 ] );
 ?>

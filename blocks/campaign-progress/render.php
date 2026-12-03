@@ -35,7 +35,7 @@ $show_donors      = $attributes['showDonorCount'] ?? true;
 $show_end_date    = $attributes['showEndDate'] ?? true;
 $show_percentage  = $attributes['showPercentage'] ?? true;
 $bar_height       = $attributes['progressBarHeight'] ?? 24;
-$bar_color        = $attributes['progressBarColor'] ?? '#059669';
+$bar_color        = Helpers\block_color( null, $attributes['progressBarColor'] ?? null ) ?: '#059669';
 $layout           = $attributes['layout'] ?? 'horizontal';
 $refresh_interval = $attributes['refreshInterval'] ?? 0;
 

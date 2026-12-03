@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [4.0.2] - 2026-12-02
 
+### Added
+- **An Accent color for the Donation Form, Membership Form, Memorial Form
+  and Memorial Wall blocks**, under Styles → Accent. It colors the block's
+  buttons, selected options and highlights: the submit button, Load More and
+  the page links, the selected amount, the tier prices, the order summary
+  and the dedication card. A palette color is stored by name, so the block
+  follows the theme when the palette changes. With no accent chosen, every
+  color is unchanged. On a theme that styles buttons, such as Twenty
+  Twenty-Five, the buttons stay the theme's until an accent is chosen. The
+  panel warns when white text on the chosen color would be hard to read.
+
+### Security
+- **The Campaign Card and Campaign Progress blocks' progress-bar color is
+  validated.** It was written into the block's `style` attribute escaped
+  only as an attribute, so a value containing `;` added CSS declarations of
+  its own, past the filtering WordPress gives the styles in a post's HTML.
+  It is now used only if it is a hex color, as the block's color control
+  stores; anything else falls back to the default green.
+
 ### Fixed
 - **WordPress 7.2 would have framed the Contribution Tabs, Donation Form,
   Membership Form and Memorial Form blocks.** Each declared a default 1px
