@@ -5,9 +5,18 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.0.2] - 2026-12-02
 
 ### Fixed
+- **WordPress 7.2 would have framed the Contribution Tabs, Donation Form,
+  Membership Form and Memorial Form blocks.** Each declared a default 1px
+  border, 8px corners and padding (2rem in the forms) that never showed:
+  up to WordPress 7.1, shadow support replaces a block's declared `style`
+  attribute and drops its default. WordPress 7.2 fixes that, so every
+  instance without border or padding settings of its own would have gained
+  a border in the text color and grown wider. The blocks no longer declare
+  the attribute, and look on 7.2 as they always have. A border or padding
+  chosen in the editor is unaffected.
 - **Typography → Size now sizes the whole block.** The Campaign Card,
   Campaign Progress, Donation Form, Members Wall, Membership Form, Memorial
   Form and Memorial Wall blocks offer the control, but headings, amounts,

@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 4.0.1
+Stable tag: 4.0.2
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -83,6 +83,11 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.0.2 =
+* The Contribution Tabs, Donation Form, Membership Form and Memorial Form blocks keep their look on WordPress 7.2, which would have added a border and padding to them.
+* Typography → Size now sizes the whole block, headings, amounts and buttons included, in the Campaign Card, Campaign Progress, Donation Form, Members Wall, Membership Form, Memorial Form and Memorial Wall blocks.
+* The Donation, Membership and Memorial Forms and the Memorial Wall no longer offer a Block spacing control that did nothing.
+
 = 4.0.1 =
 * Apostrophes no longer vanish from plain-text emails.
 * Searching the Memorial Wall for a name with an apostrophe finds it.
@@ -148,6 +153,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.0.2 =
+Update before WordPress 7.2: it keeps the Contribution Tabs and the Donation, Membership and Memorial Forms from gaining a border and padding.
 
 = 4.0.1 =
 Fixes apostrophes in plain-text emails and Memorial Wall searches for names with an apostrophe.
