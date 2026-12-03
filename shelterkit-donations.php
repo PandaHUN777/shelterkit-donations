@@ -404,6 +404,18 @@ function starter_shelter_register_blocks(): void {
         filemtime( STARTER_SHELTER_PATH . 'blocks/shared/form-feedback.css' )
     );
 
+    // The Accent control the form and wall blocks' editors share. Their
+    // edit.asset.php lists this handle, so it must exist before the blocks
+    // register their editor scripts below.
+    wp_register_script(
+        'skdon-accent-control',
+        STARTER_SHELTER_URL . 'blocks/shared/accent-control.js',
+        [ 'wp-block-editor', 'wp-element', 'wp-i18n' ],
+        (string) filemtime( STARTER_SHELTER_PATH . 'blocks/shared/accent-control.js' ),
+        false
+    );
+    wp_set_script_translations( 'skdon-accent-control', 'shelterkit-donations' );
+
     // Register blocks from blocks directory.
     $blocks_dir = STARTER_SHELTER_PATH . 'blocks/';
 

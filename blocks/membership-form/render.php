@@ -82,6 +82,7 @@ $context = wp_json_encode( [
 $wrapper = get_block_wrapper_attributes( [
     'class' => 'sd-membership-form sd-layout-' . esc_attr( $layout ),
     'id'    => $form_id,
+    'style' => Helpers\accent_style( $attributes ),
     'data-wp-interactive' => '{"namespace":"shelter-donations/membership-form"}',
     'data-wp-context'     => $context,
     'data-wp-init'        => 'actions.initForm',

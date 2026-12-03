@@ -101,6 +101,6 @@
     };
 
     wp.blocks.registerBlockType( 'shelter-donations/membership-form', {
-        edit: Edit,
+        edit: window.skdonWithAccent( Edit ),
     } );
 } )( window.wp );

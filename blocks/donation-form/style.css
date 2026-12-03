@@ -29,6 +29,17 @@
     --sd-base-size: 1em;
 }
 
+/*
+ * Accent: a color chosen under Styles → Accent sets --sd-accent on the block.
+ * With none chosen it is unset, so these shades are invalid and every
+ * var(--sd-accent…, …) falls back to the block's own color.
+ */
+.sd-donation-form {
+    --sd-accent-dark: color-mix(in srgb, var(--sd-accent) 85%, #000);
+    --sd-accent-light: color-mix(in srgb, var(--sd-accent) 10%, #fff);
+    --sd-accent-ring: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+}
+
 .sd-donation-form {
     max-width: 500px;
     margin: 0 auto;
@@ -53,7 +64,7 @@
 
 .sd-campaign-badge {
     display: inline-block;
-    background: var(--wp--preset--color--primary, #28a745);
+    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
     color: #fff;
     padding: 0.5rem 1rem;
     border-radius: 4px;
@@ -93,13 +104,13 @@
 }
 
 .sd-amount-button:hover {
-    border-color: var(--wp--preset--color--primary, #28a745);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
     background: var(--wp--preset--color--contrast-4, #f8f9fa);
 }
 
 .sd-amount-button.selected {
-    border-color: var(--wp--preset--color--primary, #28a745);
-    background: var(--wp--preset--color--primary, #28a745);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
+    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
     color: #fff;
 }
 
@@ -143,7 +154,7 @@
 }
 
 .sd-input-wrapper:focus-within {
-    border-color: var(--wp--preset--color--primary, #28a745);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
 }
 
 /* Select & Text Inputs */
@@ -160,7 +171,7 @@
 .sd-select:focus,
 .sd-text-input:focus {
     outline: none;
-    border-color: var(--wp--preset--color--primary, #28a745);
+    border-color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
 }
 
 /* Checkbox */
@@ -201,14 +212,14 @@
 .sd-summary-amount {
     font-size: calc(1.5 * var(--sd-base-size));
     font-weight: 700;
-    color: var(--wp--preset--color--primary, #28a745);
+    color: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
 }
 
 /* Submit Button */
 .sd-submit-button {
     width: 100%;
     padding: 1rem 2rem;
-    background: var(--wp--preset--color--primary, #28a745);
+    background: var(--sd-accent, var(--wp--preset--color--primary, #28a745));
     color: #fff;
     border: none;
     border-radius: 4px;
@@ -219,7 +230,7 @@
 }
 
 .sd-submit-button:hover:not(:disabled) {
-    background: var(--wp--preset--color--primary-dark, #218838);
+    background: var(--sd-accent-dark, var(--wp--preset--color--primary-dark, #218838));
     transform: translateY(-1px);
 }
 
