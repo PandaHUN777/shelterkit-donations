@@ -97,24 +97,6 @@
         "maxAmount": {
             "type": "number",
             "default": 100000
-        },
-        "style": {
-            "type": "object",
-            "default": {
-                "border": {
-                    "width": "1px",
-                    "style": "solid",
-                    "radius": "8px"
-                },
-                "spacing": {
-                    "padding": {
-                        "top": "2rem",
-                        "right": "2rem",
-                        "bottom": "2rem",
-                        "left": "2rem"
-                    }
-                }
-            }
         }
     },
     "example": {
