@@ -41,8 +41,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Amounts are read as written, such as `$1,250.00`. A refund's negative
     amount is still refused.
   - The `shelter-donations/create` ability takes a `transaction_id`.
+- **Import Donations from Square** (#80), a card on Import / Export that
+  reads Square's Item Detail export as Square writes it, so nothing has to
+  be deleted or renamed in a spreadsheet first.
+  - A line is a donation when its item is in the donation category
+    ("Donations" unless changed), or when the item or its variation is
+    named after a fund, such as "Medical Care" or "Medical Care Donation",
+    which then gets the gift. A box makes custom amounts typed in at the
+    register donations too. The other donations go to the General Fund.
+  - Merchandise and other sales, and refunds, are left out, and the
+    preview says how many. The lines of one sale that go to the same fund
+    become one gift.
+  - Each gift takes the customer's name, the sale's date and time, and its
+    Transaction ID, so importing an export that overlaps one imported
+    before adds only the new sales. A campaign name on the card adds every
+    gift in the file to that campaign.
 
 ### Fixed
+- **A file the import refused showed nothing.** The card dropped the
+  server's reason, such as missing columns, and simply showed no preview.
+  It now shows it.
+- On PHP 8.4, reading a CSV printed a deprecation notice for `fgetcsv()`.
+  On a site that displays notices, that broke the import screen's
+  responses. Each call now passes its escape character.
 - **Importing from the Import / Export screen never skipped rows already
   imported** (#78). No card sent the option, so the import read it as off,
   and importing a file twice created every donation, membership and

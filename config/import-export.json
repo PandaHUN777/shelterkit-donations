@@ -925,5 +925,13 @@
     "default_amount": 0,
     "import_source": "legacy_memorial_csv",
     "donor_handling": "find_or_create_by_name"
+  },
+  "sources": {
+    "square": {
+      "description": "Square's Item Detail export (Reports, Item sales, Export, Item Detail CSV), read by Square_Export and imported as donations (#80)",
+      "entity_type": "donations",
+      "required": ["Date", "Category", "Item", "Net Sales", "Transaction ID"],
+      "optional": ["Time", "Price Point Name", "Itemization Type", "Event Type", "Customer Name", "Payment ID"]
+    }
   }
 }

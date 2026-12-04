@@ -149,7 +149,7 @@ class CSV_Importer {
 
 		$row_number = 1; // Row 1 was headers.
 		try {
-			while ( ( $data = fgetcsv( $handle ) ) !== false ) {
+			while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
 				++$row_number;
 
 				$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
@@ -240,7 +240,7 @@ class CSV_Importer {
 		$valid_count = 0;
 		$row_num     = 0;
 
-		while ( ( $data = fgetcsv( $handle ) ) !== false && $row_num < 100 ) {
+		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false && $row_num < 100 ) {
 			++$row_num;
 			$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
 			if ( false === $row ) {
@@ -264,7 +264,7 @@ class CSV_Importer {
 		}
 
 		// Count remaining rows (still validate, just don't collect preview data).
-		while ( ( $data = fgetcsv( $handle ) ) !== false ) {
+		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
 			++$row_num;
 			$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
 			if ( false === $row ) {
@@ -375,9 +375,9 @@ class CSV_Importer {
 
 		// Count total data rows.
 		$handle = fopen( $dest, 'r' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- reading an uploaded CSV for import.
-		fgetcsv( $handle ); // Skip header.
+		fgetcsv( $handle, null, ',', '"', '\\' ); // Skip header.
 		$total_rows = 0;
-		while ( fgetcsv( $handle ) !== false ) {
+		while ( fgetcsv( $handle, null, ',', '"', '\\' ) !== false ) {
 			++$total_rows;
 		}
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- reading an uploaded CSV for import.
@@ -468,7 +468,7 @@ class CSV_Importer {
 
 		// Skip already-processed rows.
 		for ( $i = 0; $i < $offset; $i++ ) {
-			if ( fgetcsv( $handle ) === false ) {
+			if ( fgetcsv( $handle, null, ',', '"', '\\' ) === false ) {
 				break;
 			}
 		}
@@ -480,7 +480,7 @@ class CSV_Importer {
 		try {
 			$batch_processed = 0;
 
-			while ( $batch_processed < self::BATCH_SIZE && ( $data = fgetcsv( $handle ) ) !== false ) {
+			while ( $batch_processed < self::BATCH_SIZE && ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
 				$row_number = $offset + $batch_processed + 2; // +2 for header + 1-indexed.
 				++$batch_processed;
 
@@ -963,7 +963,7 @@ class CSV_Importer {
 			return new \WP_Error( 'file_error', __( 'Could not open file.', 'shelterkit-donations' ) );
 		}
 
-		$raw_headers = fgetcsv( $handle );
+		$raw_headers = fgetcsv( $handle, null, ',', '"', '\\' );
 		if ( ! $raw_headers ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- reading an uploaded CSV for import.
 			return new \WP_Error( 'empty_file', __( 'Empty file or invalid CSV.', 'shelterkit-donations' ) );
