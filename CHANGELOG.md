@@ -5,6 +5,28 @@ All notable changes to Shelter Donations (formerly Starter Shelter Donations) wi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Quick Add for donations and memberships**, beside Add New on the
+  Donations and Memberships lists, as memorials already had (#75). Each
+  enters gifts received by mail, in person or at an event, one or several
+  at once, finding or creating each donor. Nothing is added unless every
+  row is valid, and no one is emailed unless staff tick it.
+  - A donation takes its fund, an optional dedication, a campaign and the
+    day it was received. A gift with no donor named, such as cash from a
+    donation jar, is filed under the shared Anonymous donor, as imports
+    file such gifts. The receipt goes only when ticked.
+  - A membership takes an individual or business level, the amount paid
+    (empty for the level's price), a campaign and the day it was paid; it
+    starts that day and runs a year. A business level needs the business's
+    name; the logo is added afterwards on the membership's own screen. The
+    welcome email goes only when ticked, and the screen says when a member
+    has no email address, because no renewal reminder can reach them.
+- The `shelter-memberships/create` ability declares its `date` input, the
+  day the membership was paid. The ability already read it; the schema
+  did not list it.
+
 ## [4.1.0] - 2026-12-02
 
 ### Added

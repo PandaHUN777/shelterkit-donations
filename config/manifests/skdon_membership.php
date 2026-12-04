@@ -271,6 +271,10 @@ return [
 						'type'        => 'integer',
 						'description' => 'Optional skdon_campaign term ID. When set, the new membership is attached to the campaign and counts toward its progress (membership_drive type).',
 					],
+					'date' => [
+						'type'        => 'string',
+						'description' => 'When the membership was paid, in the site\'s time zone ("Y-m-d H:i:s" or "Y-m-d"). It starts that day and ends a year later. Defaults to now.',
+					],
 				],
 			],
 			'output' => [
