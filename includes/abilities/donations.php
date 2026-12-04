@@ -49,20 +49,25 @@ function create( array $input ): array|WP_Error {
     // sync) may supply neither donor_name nor donor_email, so fall back
     // to the donor record's title for the label.
     $donor_label = $input['donor_name'] ?? $input['donor_email'] ?? get_the_title( $donor_id );
+    $meta        = [
+        '_skdon_donor_id'      => $donor_id,
+        '_skdon_amount'        => (float) $input['amount'],
+        '_skdon_wc_order_id'   => $input['order_id'] ?? 0,
+        '_skdon_allocation'    => $input['allocation'] ?? 'general-fund',
+        '_skdon_is_anonymous'  => $input['is_anonymous'] ?? false,
+        '_skdon_dedication'    => $input['dedication'] ?? '',
+        '_skdon_donation_date' => $donation_date,
+    ];
+    // The gift's reference in the system it came from (CSV import, #78).
+    if ( '' !== (string) ( $input['transaction_id'] ?? '' ) ) {
+        $meta['_skdon_transaction_id'] = (string) $input['transaction_id'];
+    }
     $donation_id = wp_insert_post( [
         'post_type'   => 'skdon_donation',
         'post_title'  => sprintf( '%s - %s', $donor_label, $display_date ),
         'post_status' => 'publish',
         'post_date'   => $donation_date,
-        'meta_input'  => [
-            '_skdon_donor_id'      => $donor_id,
-            '_skdon_amount'        => (float) $input['amount'],
-            '_skdon_wc_order_id'   => $input['order_id'] ?? 0,
-            '_skdon_allocation'    => $input['allocation'] ?? 'general-fund',
-            '_skdon_is_anonymous'  => $input['is_anonymous'] ?? false,
-            '_skdon_dedication'    => $input['dedication'] ?? '',
-            '_skdon_donation_date' => $donation_date,
-        ],
+        'meta_input'  => $meta,
     ], true );
 
     if ( is_wp_error( $donation_id ) ) {

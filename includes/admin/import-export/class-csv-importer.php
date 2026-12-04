@@ -166,26 +166,25 @@ class CSV_Importer {
 				}
 
 				// Check import hash for duplicate detection (non-donor entities only).
-				if ( $skip_duplicates && ! $is_donor && ! empty( $hash_columns ) ) {
-					$hash = self::compute_row_hash( $entity_type, $row, $hash_columns );
-					if ( isset( $existing_hashes[ $hash ] ) ) {
-						++$results['duplicates'];
-						++$results['skipped'];
-						continue;
-					}
+				$hash = ( ! $is_donor && ! empty( $hash_columns ) )
+					? self::compute_row_hash( $entity_type, $row, self::hash_columns_for( $config, $row ) )
+					: null;
+				if ( $skip_duplicates && null !== $hash && isset( $existing_hashes[ $hash ] ) ) {
+					++$results['duplicates'];
+					++$results['skipped'];
+					continue;
 				}
 
 				// Process the row.
 				$result = $is_donor
 					? self::upsert_donor( $row, $update_existing )
-					: self::import_entity_row( $row, $config, $create_donors, $entity_type, $hash_columns );
+					: self::import_entity_row( $row, $config, $create_donors, $hash );
 
 				self::tally_result( $results, $result, $row_number, $skip_errors );
 
 				// Track the hash of successfully created records so later rows
 				// in the same CSV don't duplicate each other.
-				if ( ! is_wp_error( $result ) && ( $result['created'] ?? false ) && ! empty( $hash_columns ) ) {
-					$hash = $hash ?? self::compute_row_hash( $entity_type, $row, $hash_columns );
+				if ( null !== $hash && ! is_wp_error( $result ) && ( $result['created'] ?? false ) ) {
 					$existing_hashes[ $hash ] = true;
 				}
 			}
@@ -499,18 +498,18 @@ class CSV_Importer {
 					continue;
 				}
 
-				if ( $skip_duplicates && ! $is_donor && ! empty( $hash_columns ) ) {
-					$hash = self::compute_row_hash( $entity_type, $row, $hash_columns );
-					if ( isset( $existing_hashes[ $hash ] ) ) {
-						++$results['duplicates'];
-						++$results['skipped'];
-						continue;
-					}
+				$hash = ( ! $is_donor && ! empty( $hash_columns ) )
+					? self::compute_row_hash( $entity_type, $row, self::hash_columns_for( $config, $row ) )
+					: null;
+				if ( $skip_duplicates && null !== $hash && isset( $existing_hashes[ $hash ] ) ) {
+					++$results['duplicates'];
+					++$results['skipped'];
+					continue;
 				}
 
 				$result = $is_donor
 					? self::upsert_donor( $row, $update_existing )
-					: self::import_entity_row( $row, $config, $create_donors, $entity_type, $hash_columns );
+					: self::import_entity_row( $row, $config, $create_donors, $hash );
 
 				if ( is_wp_error( $result ) ) {
 					self::record_error( $results, $row_number, $result->get_error_message(), $skip_errors );
@@ -518,8 +517,7 @@ class CSV_Importer {
 				} else {
 					self::tally_result( $results, $result, $row_number, $skip_errors );
 
-					if ( ( $result['created'] ?? false ) && ! empty( $hash_columns ) ) {
-						$hash = $hash ?? self::compute_row_hash( $entity_type, $row, $hash_columns );
+					if ( null !== $hash && ( $result['created'] ?? false ) ) {
 						$existing_hashes[ $hash ] = true;
 					}
 				}
@@ -625,25 +623,39 @@ class CSV_Importer {
 	 *
 	 * @since 2.0.0
 	 *
-	 * @param array $row           CSV row as associative array.
-	 * @param array $config        Import config from import-export.json.
-	 * @param bool  $create_donors Whether to create donors if not found.
+	 * The donor is found by email, or, for a row without one, by name: the
+	 * first_name and last_name columns, or the full name in donor_name (the
+	 * export's "Donor Name"). A row with neither, such as cash taken at an
+	 * event, is filed under the shared Anonymous donor, and the gift is
+	 * anonymous (#78). Only donations make the email optional.
+	 *
+	 * @param array       $row           CSV row as associative array.
+	 * @param array       $config        Import config from import-export.json.
+	 * @param bool        $create_donors Whether to create donors if not found.
+	 * @param string|null $hash          The row's import hash, stored on the record it creates.
 	 * @return array|\WP_Error Import result.
 	 */
 	private static function import_entity_row(
 		array $row,
 		array $config,
 		bool $create_donors,
-		string $entity_type = '',
-		array $hash_columns = []
+		?string $hash = null
 	): array|\WP_Error {
 		// 1. Resolve donor once here — pass donor_id to ability.
+		$email = trim( (string) ( $row['email'] ?? '' ) );
+		$name  = trim( ( $row['first_name'] ?? '' ) . ' ' . ( $row['last_name'] ?? '' ) );
+		if ( '' === $name ) {
+			$name = Donor_Lookup::sanitize_display_name( (string) ( $row['donor_name'] ?? '' ) );
+		}
+		$no_donor = '' === $email && '' === $name;
+
 		$donor = Donor_Lookup::find_or_create(
 			[
-				'email'         => $row['email'] ?? '',
+				'email'         => $email,
 				'first_name'    => $row['first_name'] ?? '',
 				'last_name'     => $row['last_name'] ?? '',
-				'display_name'  => trim( ( $row['first_name'] ?? '' ) . ' ' . ( $row['last_name'] ?? '' ) ),
+				'display_name'  => $name,
+				'is_anonymous'  => $no_donor,
 				'import_source' => 'csv_import',
 			],
 			$create_donors
@@ -659,6 +671,11 @@ class CSV_Importer {
 
 		// 3. Pass donor_id directly so the ability skips its own donor lookup.
 		$input['donor_id'] = $donor['id'];
+
+		// A gift with no donor named is anonymous whatever its column says.
+		if ( $no_donor ) {
+			$input['is_anonymous'] = true;
+		}
 
 		// Re-link the campaign by name (find-or-create the term): post IDs and
 		// term IDs change on restore, so the exported campaign *name* is the
@@ -687,8 +704,7 @@ class CSV_Importer {
 			? ( $result['memorial_id'] ?? $result['donation_id'] ?? $result['membership_id'] ?? 0 )
 			: (int) $result;
 
-		if ( $created_id && ! empty( $hash_columns ) ) {
-			$hash = self::compute_row_hash( $entity_type, $row, $hash_columns );
+		if ( $created_id && null !== $hash ) {
 			update_post_meta( $created_id, self::HASH_META_KEY, $hash );
 		}
 
@@ -826,7 +842,7 @@ class CSV_Importer {
 	 */
 	private static function cast_value( string $value, string $validate ): mixed {
 		return match ( $validate ) {
-			'positive_number' => (float) $value,
+			'positive_number' => (float) Helpers\parse_amount( $value ),
 			'boolean_string'  => in_array( strtolower( trim( $value ) ), [ 'yes', '1', 'true' ], true ),
 			'email'           => sanitize_email( $value ),
 			'email_optional'  => ! empty( $value ) ? sanitize_email( $value ) : '',
@@ -902,7 +918,6 @@ class CSV_Importer {
 		// Shared aliases (export name → import column key).
 		static $shared = [
 			'donor_email'     => 'email',
-			'donor_name'      => '_donor_name',   // Display-only, not imported.
 			'member_name'     => '_member_name',
 			'order_id'        => '_order_id',
 			'family_notified' => '_family_notified',
@@ -1024,6 +1039,27 @@ class CSV_Importer {
 	// -------------------------------------------------------------------------
 
 	/**
+	 * The columns a row's import hash is made of.
+	 *
+	 * A row that carries its reference in the system it came from, such as a
+	 * point-of-sale transaction ID, is matched on that reference with its
+	 * amount and fund: one payment can carry gifts to several funds. Other
+	 * rows are matched on hash_columns, as they always were, so a file
+	 * imported before keeps being recognised (#78).
+	 *
+	 * @param array $config Import config from import-export.json.
+	 * @param array $row    The CSV row as associative array.
+	 * @return string[] Column names.
+	 */
+	private static function hash_columns_for( array $config, array $row ): array {
+		$reference = (string) ( $config['reference_column'] ?? '' );
+		if ( '' !== $reference && ! empty( $config['reference_hash_columns'] ) && '' !== trim( (string) ( $row[ $reference ] ?? '' ) ) ) {
+			return $config['reference_hash_columns'];
+		}
+		return $config['hash_columns'] ?? [];
+	}
+
+	/**
 	 * Compute a deterministic hash from a CSV row.
 	 *
 	 * The hash is: md5( entity_type + sorted "col=normalized_value" pairs ).
@@ -1079,6 +1115,16 @@ class CSV_Importer {
 		// what meta key or relation each one maps to.
 		$config = Config::get_path( 'import-export', "entity_types.{$entity_type}.import" );
 		$field_map = $config['field_map'] ?? [];
+
+		// A record with a reference from another system is matched on it,
+		// as the import matches the row it came from (#78).
+		$reference = (string) ( $config['reference_column'] ?? '' );
+		if ( '' !== $reference && ! empty( $config['reference_hash_columns'] ) ) {
+			$target = $field_map[ $reference ]['target'] ?? $reference;
+			if ( '' !== (string) get_post_meta( $post_id, '_skdon_' . $target, true ) ) {
+				$hash_columns = $config['reference_hash_columns'];
+			}
+		}
 
 		$row = [];
 		foreach ( $hash_columns as $col ) {
@@ -1155,9 +1201,14 @@ class CSV_Importer {
 			return strtolower( trim( $value ) );
 		}
 
-		// Amount columns: normalize to 2 decimal places.
+		// Amount columns: read as written ("$1,250.00"), to 2 decimal places.
 		if ( 'amount' === $column ) {
-			return number_format( (float) $value, 2, '.', '' );
+			return number_format( (float) Helpers\parse_amount( $value ), 2, '.', '' );
+		}
+
+		// A reference from another system: its case can matter.
+		if ( 'transaction_id' === $column ) {
+			return trim( $value );
 		}
 
 		// Date columns: normalize to Y-m-d.

@@ -63,6 +63,16 @@ No. It was originally built for the Venango County Humane Society (vcpahumane.or
 
 Everything is stored locally as private custom post types (donations, donors, memberships; memorials are public). Donors can give anonymously, and members can opt out of the public Members Wall from their own account.
 
+= Can I add gifts taken at an event, or sales from Square or another point-of-sale system? =
+
+Yes. For a few, use Quick Add on the Donations list. For many, use ShelterKit Donations → Import / Export → Import Donations with a CSV file. Only the amount and the date are required:
+
+* A row without an email address is matched to a donor by name.
+* A row with no name either, such as cash from a donation jar, is filed under the shared Anonymous donor.
+* Put each sale's ID from the point-of-sale system (Square calls it the Payment ID) in a `transaction_id` column. Importing the same export again then skips the gifts already imported.
+
+Rename the export's columns to the template's (`date`, `amount`, `donor_name`, `allocation`, `transaction_id`), and remove refund rows first.
+
 = Does uninstalling delete my data? =
 
 No — uninstall preserves all data by default. Deletion is an explicit opt-in, and the admin tools include a full-backup CSV ZIP export you can take first.

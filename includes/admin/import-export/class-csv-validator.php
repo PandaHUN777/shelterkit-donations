@@ -16,6 +16,7 @@ declare( strict_types = 1 );
 namespace Starter_Shelter\Admin\Import_Export;
 
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Helpers;
 
 /**
  * Validates CSV import rows against config-defined rules.
@@ -177,7 +178,10 @@ class CSV_Validator {
 	 * @return string|null Error or null.
 	 */
 	private function validate_positive_number( string $col, string $value ): ?string {
-		if ( ! is_numeric( $value ) || (float) $value <= 0 ) {
+		// Read as written, so "$1,250.00" from a spreadsheet or a
+		// point-of-sale export is 1250. A refund's "-$20.00" is not positive.
+		$amount = Helpers\parse_amount( $value );
+		if ( null === $amount || $amount <= 0 ) {
 			return sprintf(
 				/* translators: %s: column name */
 				__( 'Invalid amount in %s (must be a positive number)', 'shelterkit-donations' ),

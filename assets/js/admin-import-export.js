@@ -510,6 +510,7 @@
                         return el( CheckboxControl, {
                             key: opt.key,
                             label: opt.label,
+                            help: opt.help,
                             checked: importOptions[ opt.key ],
                             onChange: function( val ) { handleOptionChange( opt.key, val ); },
                             __nextHasNoMarginBottom: true
@@ -981,13 +982,20 @@
                                 icon: '💰',
                                 title: __( 'Import Donations', 'shelterkit-donations' ),
                                 description: __( 'Import donation records.', 'shelterkit-donations' ),
-                                requiredColumns: [ 'email', 'amount', 'date' ],
-                                optionalColumns: [ 'first_name', 'last_name', 'allocation' ],
+                                // As config/import-export.json lists them (#78).
+                                requiredColumns: [ 'amount', 'date' ],
+                                optionalColumns: [ 'email', 'donor_name', 'first_name', 'last_name', 'allocation', 'campaign', 'is_anonymous', 'dedication', 'transaction_id' ],
                                 templateUrl: skdonImportExport.templateUrls.donations,
                                 importAction: 'donations',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true }
+                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
+                                    {
+                                        key: 'skip_duplicates',
+                                        label: __( 'Skip rows already imported', 'shelterkit-donations' ),
+                                        help: __( 'A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once.', 'shelterkit-donations' ),
+                                        default: true
+                                    }
                                 ]
                             }),
                             el( ImportCard, {

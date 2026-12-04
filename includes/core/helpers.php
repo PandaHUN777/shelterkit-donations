@@ -51,6 +51,28 @@ function format_currency( float $amount, ?string $currency = null ): string {
 }
 
 /**
+ * Read an amount as people write it: "25", "25.00", "$1,250" or, in a
+ * store that writes decimals with a comma, "25,00".
+ *
+ * Quick Add and the CSV import read amounts this way, so a figure copied
+ * from a spreadsheet or a point-of-sale export needs no cleaning. A minus
+ * sign is kept: callers that need a positive amount check for it.
+ *
+ * @param string $raw As written.
+ * @return float|null The amount to two decimals, or null if there is none.
+ */
+function parse_amount( string $raw ): ?float {
+    $clean = preg_replace( '/[^\d.,\-]/u', '', $raw );
+    if ( null === $clean || '' === $clean ) {
+        return null;
+    }
+    $clean = function_exists( 'wc_format_decimal' )
+        ? (string) wc_format_decimal( $clean )
+        : str_replace( ',', '', $clean );
+    return is_numeric( $clean ) ? round( (float) $clean, 2 ) : null;
+}
+
+/**
  * IDs of the WooCommerce orders that have a meta key, under either order
  * storage.
  *

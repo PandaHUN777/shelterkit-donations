@@ -53,6 +53,10 @@
           {
             "header": "Order ID",
             "field": "wc_order_id"
+          },
+          {
+            "header": "Transaction ID",
+            "field": "transaction_id"
           }
         ],
         "filters": {
@@ -81,21 +85,24 @@
       },
       "import": {
         "required": [
-          "email",
           "amount",
           "date"
         ],
         "optional": [
+          "email",
+          "donor_name",
           "first_name",
           "last_name",
           "allocation",
+          "campaign",
           "is_anonymous",
-          "dedication"
+          "dedication",
+          "transaction_id"
         ],
         "field_map": {
           "email": {
             "target": "donor_email",
-            "validate": "email"
+            "validate": "email_optional"
           },
           "amount": {
             "target": "amount",
@@ -126,10 +133,14 @@
           "dedication": {
             "target": "dedication",
             "validate": "text"
+          },
+          "transaction_id": {
+            "target": "transaction_id",
+            "validate": "text"
           }
         },
         "ability": "shelter-donations/create",
-        "donor_handling": "find_or_create_by_email",
+        "donor_handling": "find_or_create_by_email_then_name_else_anonymous",
         "options": [
           {
             "key": "create_donors",
@@ -186,6 +197,12 @@
           "email",
           "amount",
           "date",
+          "allocation"
+        ],
+        "reference_column": "transaction_id",
+        "reference_hash_columns": [
+          "transaction_id",
+          "amount",
           "allocation"
         ]
       }
