@@ -611,16 +611,83 @@ function send_memorial_confirmation( int $memorial_id ): bool|\WP_Error {
  * @return bool|\WP_Error
  */
 function send_memorial_email( string $email_id, int $memorial_id, int $donor_id ): bool|\WP_Error {
+    return send_record_email( $email_id, [
+        'memorial_id' => $memorial_id,
+        'donor_id'    => $donor_id,
+    ] );
+}
+
+/**
+ * Email the donor the receipt for a donation, now.
+ *
+ * The receipt goes out by itself when a donation is made at checkout. This
+ * sends it on request, for a donation staff entered (Quick Add).
+ *
+ * @param int $donation_id Donation post ID.
+ * @return bool|\WP_Error True when sent, or why it wasn't.
+ */
+function send_donation_receipt( int $donation_id ): bool|\WP_Error {
+    $donor_id = (int) get_post_meta( $donation_id, '_skdon_donor_id', true );
+    if ( ! donor_can_be_emailed( $donor_id ) ) {
+        return new \WP_Error( 'no_donor_email', __( 'The donor has no email address.', 'shelterkit-donations' ) );
+    }
+    return send_record_email( 'donation-receipt', [
+        'donation_id' => $donation_id,
+        'donor_id'    => $donor_id,
+    ] );
+}
+
+/**
+ * Email a new member the welcome, now.
+ *
+ * The welcome goes out by itself when a membership is bought at checkout.
+ * This sends it on request, for a membership staff entered (Quick Add).
+ *
+ * @param int $membership_id Membership post ID.
+ * @return bool|\WP_Error True when sent, or why it wasn't.
+ */
+function send_membership_welcome( int $membership_id ): bool|\WP_Error {
+    $donor_id = (int) get_post_meta( $membership_id, '_skdon_donor_id', true );
+    if ( ! donor_can_be_emailed( $donor_id ) ) {
+        return new \WP_Error( 'no_donor_email', __( 'The member has no email address.', 'shelterkit-donations' ) );
+    }
+    return send_record_email( 'membership-welcome', [
+        'membership_id' => $membership_id,
+        'donor_id'      => $donor_id,
+    ] );
+}
+
+/**
+ * Whether a donor has an address an email can go to.
+ *
+ * The shared Anonymous donor carries a placeholder address, which is not one.
+ *
+ * @param int $donor_id Donor post ID.
+ * @return bool
+ */
+function donor_can_be_emailed( int $donor_id ): bool {
+    if ( $donor_id <= 0 || get_post_meta( $donor_id, '_skdon_is_anonymous', true ) ) {
+        return false;
+    }
+    return (bool) is_email( (string) get_post_meta( $donor_id, '_skdon_email', true ) );
+}
+
+/**
+ * Send one of the plugin's emails for a record, through its WooCommerce email.
+ *
+ * @param string $email_id The email's id, e.g. donation-receipt.
+ * @param array  $args     What the email is about, as its trigger receives it,
+ *                         e.g. donation_id and donor_id.
+ * @return bool|\WP_Error
+ */
+function send_record_email( string $email_id, array $args ): bool|\WP_Error {
     if ( ! class_exists( \Starter_Shelter\Emails\Email_Factory::class ) || ! function_exists( 'WC' ) ) {
         return new \WP_Error( 'no_mailer', __( 'WooCommerce\'s emails aren\'t available.', 'shelterkit-donations' ) );
     }
     if ( ! \Starter_Shelter\Emails\Email_Factory::is_email_enabled( $email_id ) ) {
         return new \WP_Error( 'email_disabled', __( 'This email is turned off under WooCommerce → Settings → Emails.', 'shelterkit-donations' ) );
     }
-    $sent = \Starter_Shelter\Emails\Email_Factory::trigger_email( $email_id, [
-        'memorial_id' => $memorial_id,
-        'donor_id'    => $donor_id,
-    ] );
+    $sent = \Starter_Shelter\Emails\Email_Factory::trigger_email( $email_id, $args );
     return $sent ? true : new \WP_Error( 'not_sent', __( 'The email could not be sent.', 'shelterkit-donations' ) );
 }
 

@@ -19,6 +19,7 @@ ShelterKit Donations gives an animal shelter (or any small nonprofit with simila
 * **Memorials** — a public memorial wall honoring people and pets, "in memory of" and "in honor of" dedications, visitor candle-lighting, and family notification emails.
 * **Campaigns** — time-boxed donation or membership drives with goals, live progress bars, and campaign-filterable reporting.
 * **Donor accounts** — donors see their giving history in My Account, manage contact details and memberships, control their public recognition, and print an itemized annual contribution statement for tax time.
+* **Gifts received offline** — Quick Add enters donations, memberships and memorials that arrive by mail, in person or at an event, one or several at once, finding or creating each donor. No one is emailed unless you tick it.
 * **Reporting & data tools** — an admin dashboard with campaign- and type-aware reports, CSV import/export, and a full-backup ZIP export for pre-uninstall safety.
 
 = Blocks =

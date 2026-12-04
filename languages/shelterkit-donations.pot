@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T04:32:54+00:00\n"
+"POT-Creation-Date: 2026-12-04T04:15:15+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: shelterkit-donations.php:3
 #: shelterkit-donations.php:150
-#: shelterkit-donations.php:390
+#: shelterkit-donations.php:392
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-menu.php:55
 #: includes/admin/class-menu.php:93
@@ -189,14 +189,14 @@ msgstr ""
 
 #: blocks/donation-form/render.php:50
 #: includes/blocks/register-editor.php:106
-#: includes/core/helpers.php:1151
+#: includes/core/helpers.php:1218
 #: includes/rest/class-rest-controller.php:575
 msgid "General Fund"
 msgstr ""
 
 #: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:107
-#: includes/core/helpers.php:1152
+#: includes/core/helpers.php:1219
 #: includes/rest/class-rest-controller.php:576
 msgid "Medical Care"
 msgstr ""
@@ -328,8 +328,8 @@ msgstr ""
 #: includes/admin/class-activity-log.php:1602
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-list-columns.php:153
-#: includes/admin/class-memorial-quick-add.php:661
 #: includes/admin/class-quick-actions.php:344
+#: includes/admin/class-quick-add.php:185
 #: includes/admin/class-reports.php:400
 #: includes/admin/class-reports.php:684
 #: includes/admin/class-reports.php:1099
@@ -363,6 +363,7 @@ msgstr ""
 #: includes/admin/class-activity-log.php:1600
 #: includes/admin/class-list-columns.php:126
 #: includes/admin/class-list-columns.php:157
+#: includes/admin/class-membership-quick-add.php:280
 #: includes/admin/class-reports.php:805
 msgid "Membership"
 msgstr ""
@@ -435,6 +436,7 @@ msgstr ""
 
 #: blocks/membership-form/render.php:126
 #: includes/admin/class-list-columns.php:327
+#: includes/admin/class-membership-quick-add.php:275
 #: includes/admin/class-quick-actions.php:640
 #: includes/admin/legacy-sync/class-order-scanner.php:441
 #: blocks/membership-form/edit.js:38
@@ -443,6 +445,7 @@ msgstr ""
 
 #: blocks/membership-form/render.php:132
 #: includes/admin/class-list-columns.php:329
+#: includes/admin/class-membership-quick-add.php:276
 #: includes/admin/class-quick-actions.php:642
 #: includes/admin/legacy-sync/class-order-scanner.php:440
 msgid "Business"
@@ -579,7 +582,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
 #: includes/admin/class-list-columns.php:422
-#: includes/admin/class-memorial-quick-add.php:880
+#: includes/admin/class-memorial-quick-add.php:347
 #: includes/admin/class-quick-actions.php:657
 #: includes/blocks/register-stores.php:114
 #: includes/core/helpers.php:496
@@ -593,7 +596,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
 #: includes/admin/class-list-columns.php:423
-#: includes/admin/class-memorial-quick-add.php:880
+#: includes/admin/class-memorial-quick-add.php:347
 #: includes/admin/class-quick-actions.php:658
 #: includes/blocks/register-stores.php:113
 #: includes/blocks/register-stores.php:115
@@ -614,14 +617,14 @@ msgid "Enter their name..."
 msgstr ""
 
 #: blocks/memorial-form/render.php:145
-#: includes/admin/class-memorial-quick-add.php:708
+#: includes/admin/class-memorial-quick-add.php:297
 #: includes/woocommerce/class-cart-handler.php:560
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
 
 #: blocks/memorial-form/render.php:150
-#: includes/admin/class-memorial-quick-add.php:710
+#: includes/admin/class-memorial-quick-add.php:299
 msgid "—"
 msgstr ""
 
@@ -1499,7 +1502,7 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1601
 #: includes/admin/class-list-columns.php:140
-#: includes/admin/class-memorial-quick-add.php:689
+#: includes/admin/class-memorial-quick-add.php:278
 msgid "Memorial"
 msgstr ""
 
@@ -1879,6 +1882,7 @@ msgid "View Reports"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:203
+#: includes/admin/class-donation-quick-add.php:50
 msgid "All Donations"
 msgstr ""
 
@@ -2225,7 +2229,7 @@ msgid "%1$s #%2$d: %3$s"
 msgstr ""
 
 #: includes/admin/class-data-integrity.php:581
-#: includes/admin/class-memorial-quick-add.php:691
+#: includes/admin/class-memorial-quick-add.php:280
 msgid "Gift"
 msgstr ""
 
@@ -2237,6 +2241,142 @@ msgstr ""
 
 #: includes/admin/class-data-integrity.php:1260
 msgid "Confirmation does not match. Type the exact post type slug."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:46
+msgid "Quick Add Donations"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:54
+msgid "For donations received by mail, in person or at an event. Each one counts toward the donor's lifetime giving, its fund and its campaign, as a gift made online does. No one is emailed unless you tick it."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:58
+msgid "+ Add another donation"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:62
+msgid "Add donations"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:66
+msgid "Enter at least one donation."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:70
+msgid "You do not have permission to add donations."
+msgstr ""
+
+#. translators: %s: the donation's number on this screen.
+#: includes/admin/class-donation-quick-add.php:75
+#, php-format
+msgid "Donation %s"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:79
+msgid "The donor asked to give anonymously"
+msgstr ""
+
+#. translators: %d: number of donations added.
+#: includes/admin/class-donation-quick-add.php:84
+#, php-format
+msgid "Added %d donation."
+msgid_plural "Added %d donations."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: amount; 2: why it failed.
+#: includes/admin/class-donation-quick-add.php:90
+#, php-format
+msgid "The donation of %1$s wasn't added: %2$s"
+msgstr ""
+
+#. translators: 1: amount; 2: the fund's name.
+#: includes/admin/class-donation-quick-add.php:106
+#, php-format
+msgid "%1$s to %2$s, with no donor named"
+msgstr ""
+
+#. translators: 1: amount; 2: the fund's name; 3: donor's name.
+#: includes/admin/class-donation-quick-add.php:113
+#, php-format
+msgid "%1$s to %2$s, from %3$s"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:121
+#: includes/admin/class-membership-quick-add.php:134
+#: includes/admin/class-memorial-quick-add.php:114
+msgid "(new donor)"
+msgstr ""
+
+#. translators: %s: why it wasn't sent.
+#: includes/admin/class-donation-quick-add.php:126
+#, php-format
+msgid "Receipt not sent: %s"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:129
+msgid "Receipt emailed."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:161
+#: includes/admin/class-memorial-quick-add.php:185
+msgid "Enter an amount greater than zero."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:165
+msgid "Choose a fund from the list."
+msgstr ""
+
+#. translators: %d: the most characters a dedication can have.
+#: includes/admin/class-donation-quick-add.php:171
+#, php-format
+msgid "Keep the dedication to %d characters."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:178
+msgid "A gift with no donor named has no one to send a receipt to. Untick “Email the donor a receipt”."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:180
+msgid "This donor has no email address. Add one, or untick “Email the donor a receipt”."
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:248
+#: includes/admin/class-list-columns.php:114
+#: includes/admin/class-memorial-quick-add.php:312
+#: includes/admin/class-privacy.php:156
+#: includes/admin/class-reports.php:401
+#: includes/admin/class-reports.php:686
+#: includes/admin/class-reports.php:1101
+#: includes/admin/class-reports.php:1193
+#: includes/admin/class-reports.php:1248
+#: includes/admin/class-reports.php:1347
+#: includes/admin/class-reports.php:1378
+#: includes/woocommerce/class-my-account.php:246
+#: templates/emails/donation-receipt.php:45
+#: templates/emails/donor-annual-summary.php:94
+#: templates/myaccount/giving-history.php:54
+#: assets/js/memorial-panel.js:375
+msgid "Amount"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:249
+#: includes/admin/class-memorial-quick-add.php:312
+msgid "Date received"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:252
+#: includes/admin/class-privacy.php:157
+msgid "Fund"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:265
+msgid "Dedication (optional)"
+msgstr ""
+
+#: includes/admin/class-donation-quick-add.php:271
+msgid "Email the donor a receipt"
 msgstr ""
 
 #: includes/admin/class-import-export-page.php:74
@@ -2331,24 +2471,6 @@ msgstr ""
 msgid "No orders specified."
 msgstr ""
 
-#: includes/admin/class-list-columns.php:114
-#: includes/admin/class-memorial-quick-add.php:726
-#: includes/admin/class-privacy.php:156
-#: includes/admin/class-reports.php:401
-#: includes/admin/class-reports.php:686
-#: includes/admin/class-reports.php:1101
-#: includes/admin/class-reports.php:1193
-#: includes/admin/class-reports.php:1248
-#: includes/admin/class-reports.php:1347
-#: includes/admin/class-reports.php:1378
-#: includes/woocommerce/class-my-account.php:246
-#: templates/emails/donation-receipt.php:45
-#: templates/emails/donor-annual-summary.php:94
-#: templates/myaccount/giving-history.php:54
-#: assets/js/memorial-panel.js:375
-msgid "Amount"
-msgstr ""
-
 #: includes/admin/class-list-columns.php:116
 #: includes/admin/class-quick-actions.php:356
 #: includes/admin/class-reports.php:342
@@ -2374,6 +2496,7 @@ msgid "Campaign"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:127
+#: includes/admin/class-membership-quick-add.php:77
 #: includes/admin/class-reports.php:558
 #: includes/admin/class-reports.php:1186
 #: includes/admin/class-reports.php:1371
@@ -2453,6 +2576,7 @@ msgid "Email"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:156
+#: includes/admin/class-membership-quick-add.php:282
 msgid "Level"
 msgstr ""
 
@@ -2535,7 +2659,7 @@ msgid "New"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:551
-#: includes/admin/class-memorial-quick-add.php:737
+#: includes/admin/class-quick-add.php:879
 msgid "None"
 msgstr ""
 
@@ -2718,232 +2842,168 @@ msgstr ""
 msgid "Bulk rejection"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:66
-#: includes/admin/class-memorial-quick-add.php:67
-#: includes/admin/class-memorial-quick-add.php:116
-#: includes/admin/class-memorial-quick-add.php:563
+#: includes/admin/class-membership-quick-add.php:44
+msgid "Quick Add Memberships"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:48
+msgid "All Memberships"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:52
+msgid "For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and runs a year, and counts toward the member's lifetime giving, as a membership bought online does. No one is emailed unless you tick it."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:56
+msgid "+ Add another membership"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:60
+msgid "Add memberships"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:64
+msgid "Enter at least one membership."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:68
+msgid "You do not have permission to add memberships."
+msgstr ""
+
+#. translators: %s: the membership's number on this screen.
+#: includes/admin/class-membership-quick-add.php:73
+#, php-format
+msgid "Membership %s"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:81
+msgid "Without an email address, neither the welcome email nor the renewal reminder can reach them."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:85
+msgid "Keep them off the Members Wall"
+msgstr ""
+
+#. translators: %d: number of memberships added.
+#: includes/admin/class-membership-quick-add.php:90
+#, php-format
+msgid "Added %d membership."
+msgid_plural "Added %d memberships."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: membership level; 2: amount; 3: why it failed.
+#: includes/admin/class-membership-quick-add.php:96
+#, php-format
+msgid "The membership (%1$s, %2$s) wasn't added: %3$s"
+msgstr ""
+
+#. translators: 1: membership level; 2: business's name; 3: member's name; 4: amount; 5: the day it ends.
+#: includes/admin/class-membership-quick-add.php:116
+#, php-format
+msgid "%1$s for %2$s (%3$s), %4$s, until %5$s"
+msgstr ""
+
+#. translators: 1: membership level; 2: member's name; 3: amount; 4: the day it ends.
+#: includes/admin/class-membership-quick-add.php:126
+#, php-format
+msgid "%1$s for %2$s, %3$s, until %4$s"
+msgstr ""
+
+#. translators: %s: why it wasn't sent.
+#: includes/admin/class-membership-quick-add.php:138
+#, php-format
+msgid "Welcome not sent: %s"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:141
+msgid "Welcome emailed."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:144
+msgid "No email address, so no renewal reminder can reach them."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:179
+msgid "Choose a membership level from the list."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:181
+msgid "Enter the business's name."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:188
+msgid "Enter an amount greater than zero, or leave it empty for the level's price."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:191
+msgid "This level has no price. Enter the amount paid."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:195
+msgid "This member has no email address. Add one, or untick “Email the welcome”."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:300
+msgid "Business name"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:305
+msgid "Add the business's logo afterwards, on the membership's own screen."
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:308
+msgid "Amount (empty for the level's price)"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:308
+msgid "Date paid"
+msgstr ""
+
+#: includes/admin/class-membership-quick-add.php:309
+msgid "Email the welcome"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:43
 msgid "Quick Add Memorials"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:106
-msgid "Quick Add"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:126
-msgid "You do not have permission to add memorials."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:167
-msgid "Type 2 or more letters of a name or email"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:168
-msgid "No donor found. Enter a new donor below."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:169
-msgid "Searching…"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:196
-msgid "Enter at least one memorial."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:211
-msgid "Nothing was added. Fix the highlighted fields, then add them again."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:283
-msgid "That donor no longer exists. Choose another, or enter a new donor."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:287
-msgid "Choose a donor in the search, or enter a new donor's name."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:290
-#: includes/admin/class-memorial-quick-add.php:331
-msgid "Enter a valid email address, or leave it empty."
-msgstr ""
-
-#. translators: %s: donor's name.
-#: includes/admin/class-memorial-quick-add.php:298
-#, php-format
-msgid "A donor named “%s” is already on file. Choose them in the search, or tick “This is a different person”."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:305
-msgid "Enter the name of the person or pet the gift remembers."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:308
-msgid "Choose person or pet."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:311
-msgid "Choose a species from the list."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:316
-msgid "Enter an amount greater than zero."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:321
-msgid "Enter the date the gift was received."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:323
-msgid "The date can't be in the future."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:327
-msgid "That campaign no longer exists."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:333
-msgid "Enter the family's email address to email them, or untick “Email the family now”."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:337
-msgid "This donor has no email address. Add one, or untick “Email the donor a confirmation”."
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:443
-msgid "The memorial ability could not be loaded."
-msgstr ""
-
-#. translators: 1: donor's name; 2: donor's email address.
-#. translators: 1: membership start date, 2: membership end date
-#: includes/admin/class-memorial-quick-add.php:543
-#: templates/myaccount/my-memberships.php:108
-#, php-format
-msgid "%1$s — %2$s"
-msgstr ""
-
-#. translators: %s: donor's name.
-#: includes/admin/class-memorial-quick-add.php:546
-#, php-format
-msgid "%s (no email)"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:564
+#: includes/admin/class-memorial-quick-add.php:47
 msgid "All Memorials"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:574
+#: includes/admin/class-memorial-quick-add.php:51
 msgid "For memorial gifts received by mail or in person. Each one counts toward the donor's lifetime giving and appears on the memorial wall, as a gift made online does. No one is emailed unless you tick it."
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:587
+#: includes/admin/class-memorial-quick-add.php:55
 msgid "+ Add another memorial"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:588
+#: includes/admin/class-memorial-quick-add.php:59
 msgid "Add memorials"
 msgstr ""
 
+#: includes/admin/class-memorial-quick-add.php:63
+msgid "Enter at least one memorial."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:67
+msgid "You do not have permission to add memorials."
+msgstr ""
+
 #. translators: %s: the memorial's number on this screen.
-#: includes/admin/class-memorial-quick-add.php:655
+#: includes/admin/class-memorial-quick-add.php:72
 #, php-format
 msgid "Memorial %s"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:658
-#: includes/admin/class-meta-boxes.php:252
-#: assets/js/admin-import-export.js:142
-msgid "Remove"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:663
-msgid "Donor on file"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:664
-msgid "Search by name or email"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:672
-msgid "Or a new donor: name"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:677
-msgid "Email (optional)"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:683
-msgid "This is a different person: add a new donor"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:685
+#: includes/admin/class-memorial-quick-add.php:76
 msgid "Keep the donor's name off the memorial"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:693
-#: includes/admin/class-memorial-quick-add.php:843
-#: includes/admin/class-privacy.php:159
-msgid "In memory of"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:694
-#: includes/admin/class-memorial-quick-add.php:843
-msgid "In honor of"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:697
-#: includes/admin/class-privacy.php:125
-msgid "Name"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:702
-msgid "Who"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:718
-msgid "Tribute message (optional)"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:724
-msgid "Gift received"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:730
-msgid "Date received"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:735
-msgid "Campaign (optional)"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:749
-msgid "The donor asked for the family to be told"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:752
-msgid "Family member's name"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:755
-msgid "Their email"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:759
-msgid "Their mailing address"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:763
-msgid "Mail them a card"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:764
-msgid "Email the family now"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:769
-msgid "Email the donor a confirmation"
-msgstr ""
-
 #. translators: %d: number of memorials added.
-#: includes/admin/class-memorial-quick-add.php:800
+#: includes/admin/class-memorial-quick-add.php:81
 #, php-format
 msgid "Added %d memorial."
 msgid_plural "Added %d memorials."
@@ -2951,44 +3011,112 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: honoree's name; 2: why it failed.
-#: includes/admin/class-memorial-quick-add.php:818
+#: includes/admin/class-memorial-quick-add.php:87
 #, php-format
 msgid "The memorial for %1$s wasn't added: %2$s"
 msgstr ""
 
+#: includes/admin/class-memorial-quick-add.php:101
+#: includes/admin/class-memorial-quick-add.php:283
+msgid "In honor of"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:103
+#: includes/admin/class-memorial-quick-add.php:282
+#: includes/admin/class-privacy.php:159
+msgid "In memory of"
+msgstr ""
+
 #. translators: 1: "In memory of" or "In honor of"; 2: honoree's name; 3: amount; 4: donor's name.
-#: includes/admin/class-memorial-quick-add.php:842
+#: includes/admin/class-memorial-quick-add.php:107
 #, php-format
 msgid "%1$s %2$s, %3$s, from %4$s"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:847
-msgid "(new donor)"
-msgstr ""
-
-#: includes/admin/class-memorial-quick-add.php:851
-msgid "Confirmation emailed."
-msgstr ""
-
 #. translators: %s: why it wasn't sent.
-#: includes/admin/class-memorial-quick-add.php:854
+#: includes/admin/class-memorial-quick-add.php:119
 #, php-format
 msgid "Confirmation not sent: %s"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:859
-msgid "Family emailed."
+#: includes/admin/class-memorial-quick-add.php:120
+msgid "Confirmation emailed."
 msgstr ""
 
 #. translators: %s: why it wasn't sent.
-#: includes/admin/class-memorial-quick-add.php:862
+#: includes/admin/class-memorial-quick-add.php:123
 #, php-format
 msgid "Family not emailed: %s"
 msgstr ""
 
-#: includes/admin/class-memorial-quick-add.php:868
-#: includes/admin/class-settings.php:1009
-msgid "Edit"
+#: includes/admin/class-memorial-quick-add.php:124
+msgid "Family emailed."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:174
+msgid "Enter the name of the person or pet the gift remembers."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:177
+msgid "Choose person or pet."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:180
+msgid "Choose a species from the list."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:189
+#: includes/admin/class-quick-add.php:490
+msgid "Enter a valid email address, or leave it empty."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:191
+msgid "Enter the family's email address to email them, or untick “Email the family now”."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:195
+msgid "This donor has no email address. Add one, or untick “Email the donor a confirmation”."
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:286
+#: includes/admin/class-privacy.php:125
+msgid "Name"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:291
+msgid "Who"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:307
+msgid "Tribute message (optional)"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:315
+msgid "The donor asked for the family to be told"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:318
+msgid "Family member's name"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:321
+msgid "Their email"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:325
+msgid "Their mailing address"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:329
+msgid "Mail them a card"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:330
+msgid "Email the family now"
+msgstr ""
+
+#: includes/admin/class-memorial-quick-add.php:335
+msgid "Email the donor a confirmation"
 msgstr ""
 
 #: includes/admin/class-menu.php:66
@@ -3056,6 +3184,12 @@ msgstr ""
 msgid "Select Image"
 msgstr ""
 
+#: includes/admin/class-meta-boxes.php:252
+#: includes/admin/class-quick-add.php:803
+#: assets/js/admin-import-export.js:142
+msgid "Remove"
+msgstr ""
+
 #: includes/admin/class-meta-boxes.php:265
 msgid "— No User —"
 msgstr ""
@@ -3108,10 +3242,6 @@ msgstr ""
 
 #: includes/admin/class-privacy.php:151
 msgid "Gifts"
-msgstr ""
-
-#: includes/admin/class-privacy.php:157
-msgid "Fund"
 msgstr ""
 
 #: includes/admin/class-privacy.php:160
@@ -3330,6 +3460,108 @@ msgstr ""
 
 #: includes/admin/class-quick-actions.php:711
 msgid "Without Membership"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:256
+msgid "Quick Add"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:325
+msgid "Type 2 or more letters of a name or email"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:326
+msgid "No donor found. Enter a new donor below."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:327
+msgid "Searching…"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:369
+msgid "Nothing was added. Fix the highlighted fields, then add them again."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:458
+msgid "Enter the date the gift was received."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:460
+msgid "The date can't be in the future."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:464
+msgid "That campaign no longer exists."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:481
+msgid "That donor no longer exists. Choose another, or enter a new donor."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:487
+msgid "Choose a donor in the search, or enter a new donor's name."
+msgstr ""
+
+#. translators: %s: donor's name.
+#: includes/admin/class-quick-add.php:498
+#, php-format
+msgid "A donor named “%s” is already on file. Choose them in the search, or tick “This is a different person”."
+msgstr ""
+
+#: includes/admin/class-quick-add.php:582
+#: includes/admin/legacy-sync/class-merge-repair.php:132
+msgid "The ability that creates this record could not be loaded."
+msgstr ""
+
+#. translators: 1: donor's name; 2: donor's email address.
+#. translators: 1: membership start date, 2: membership end date
+#: includes/admin/class-quick-add.php:686
+#: templates/myaccount/my-memberships.php:108
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#. translators: %s: donor's name.
+#: includes/admin/class-quick-add.php:689
+#, php-format
+msgid "%s (no email)"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:808
+msgid "No name: an anonymous gift, such as cash from a donation jar"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:812
+msgid "Donor on file"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:813
+msgid "Search by name or email"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:821
+msgid "Or a new donor: name"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:826
+msgid "Email (optional)"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:835
+msgid "This is a different person: add a new donor"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:861
+msgid "Gift received"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:877
+msgid "Campaign (optional)"
+msgstr ""
+
+#: includes/admin/class-quick-add.php:943
+#: includes/admin/class-settings.php:1009
+msgid "Edit"
 msgstr ""
 
 #: includes/admin/class-reports.php:63
@@ -4012,7 +4244,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1205
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:531
+#: shelterkit-donations.php:533
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4186,10 +4418,6 @@ msgstr ""
 msgid "One of the order lines no longer exists or is no longer recognised."
 msgstr ""
 
-#: includes/admin/legacy-sync/class-merge-repair.php:132
-msgid "The ability that creates this record could not be loaded."
-msgstr ""
-
 #. translators: 1: order line name; 2: the record it had overwritten; 3: its new record.
 #: includes/admin/legacy-sync/class-merge-repair.php:170
 #, php-format
@@ -4296,19 +4524,19 @@ msgid "— Select Campaign —"
 msgstr ""
 
 #: includes/blocks/register-editor.php:108
-#: includes/core/helpers.php:1153
+#: includes/core/helpers.php:1220
 #: includes/rest/class-rest-controller.php:577
 msgid "Food & Supplies"
 msgstr ""
 
 #: includes/blocks/register-editor.php:109
-#: includes/core/helpers.php:1154
+#: includes/core/helpers.php:1221
 #: includes/rest/class-rest-controller.php:578
 msgid "Facility Improvements"
 msgstr ""
 
 #: includes/blocks/register-editor.php:110
-#: includes/core/helpers.php:1155
+#: includes/core/helpers.php:1222
 #: includes/rest/class-rest-controller.php:579
 msgid "Rescue Operations"
 msgstr ""
@@ -4408,22 +4636,27 @@ msgid "See memorials waiting to notify the family"
 msgstr ""
 
 #: includes/core/helpers.php:600
+#: includes/core/helpers.php:632
 msgid "The donor has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:615
+#: includes/core/helpers.php:652
+msgid "The member has no email address."
+msgstr ""
+
+#: includes/core/helpers.php:685
 msgid "WooCommerce's emails aren't available."
 msgstr ""
 
-#: includes/core/helpers.php:618
+#: includes/core/helpers.php:688
 msgid "This email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/core/helpers.php:624
+#: includes/core/helpers.php:691
 msgid "The email could not be sent."
 msgstr ""
 
-#: includes/core/helpers.php:825
+#: includes/core/helpers.php:892
 msgid "A valid email address is required."
 msgstr ""
 
@@ -4931,11 +5164,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:532
+#: shelterkit-donations.php:534
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:533
+#: shelterkit-donations.php:535
 msgid "Set up products"
 msgstr ""
 

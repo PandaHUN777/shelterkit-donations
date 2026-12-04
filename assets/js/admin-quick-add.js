@@ -1,8 +1,8 @@
 /**
- * Memorial Quick Add: add and remove memorial rows, search donors on file,
- * and show each row's fields only when they apply.
+ * Quick Add (donations, memberships, memorials): add and remove rows, search
+ * donors on file, and show each row's fields only when they apply.
  *
- * Without this script the screen still works: every field shows, and a new
+ * Without this script the screens still work: every field shows, and a new
  * donor can be entered by name and email.
  */
 ( function ( $ ) {
@@ -44,6 +44,10 @@
 
 	// Show a row's fields only when they apply.
 	function sync( $row ) {
+		// A donation with no donor named needs none of the donor's fields.
+		const noDonor = $row.find( '.sd-qa-no-donor-toggle' ).is( ':checked' );
+		$row.find( '.sd-qa-donor-fields' ).toggleClass( 'sd-qa-hidden', noDonor );
+
 		const onFile = !! $row.find( '.sd-qa-donor' ).val();
 		$row.find( '.sd-qa-new-donor' ).toggleClass( 'sd-qa-hidden', onFile ).find( 'input' ).prop( 'disabled', onFile );
 
@@ -52,6 +56,16 @@
 
 		const family = $row.find( '.sd-qa-family-toggle' ).is( ':checked' );
 		$row.find( '.sd-qa-family' ).toggleClass( 'sd-qa-hidden', ! family );
+
+		// A membership level: a business's name only for a business level,
+		// and the level's price as the amount when none is typed.
+		const $level = $row.find( '.sd-qa-level option:selected' );
+		if ( $level.length ) {
+			const business = $level.data( 'type' ) === 'business';
+			$row.find( '.sd-qa-business' ).toggleClass( 'sd-qa-hidden', ! business );
+			$row.find( '.sd-qa-business input' ).prop( 'disabled', ! business );
+			$row.find( '.sd-qa-amount' ).attr( 'placeholder', String( $level.data( 'price' ) || '' ) );
+		}
 	}
 
 	function renumber() {

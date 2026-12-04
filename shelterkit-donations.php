@@ -328,7 +328,9 @@ function starter_shelter_admin_init(): void {
     // Initialize quick actions and bulk operations.
     Starter_Shelter\Admin\Quick_Actions::init();
 
-    // Memorial Quick Add: memorials received by mail or in person.
+    // Quick Add: gifts received by mail, in person or at an event.
+    Starter_Shelter\Admin\Donation_Quick_Add::init();
+    Starter_Shelter\Admin\Membership_Quick_Add::init();
     Starter_Shelter\Admin\Memorial_Quick_Add::init();
 
     // Initialize import/export tools.
