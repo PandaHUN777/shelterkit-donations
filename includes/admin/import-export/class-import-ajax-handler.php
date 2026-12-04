@@ -432,7 +432,18 @@ class Import_Ajax_Handler {
 
 			switch ( $col ) {
 				case 'email':
-					$instructions[] = $prefix . 'Valid email address.';
+					$instructions[] = $is_required
+						? $prefix . 'Valid email address.'
+						: $prefix . 'Valid email address. Without one, the donor is found by name; with no name either, the gift goes to the shared Anonymous donor.';
+					break;
+				case 'donor_name':
+					$instructions[] = 'Optional. The donor\'s full name, used when there are no first_name and last_name.';
+					break;
+				case 'campaign':
+					$instructions[] = 'Optional. Campaign name. A campaign not yet on file is created.';
+					break;
+				case 'transaction_id':
+					$instructions[] = 'Optional. The sale\'s ID in the system it came from, such as the Transaction ID column of Square\'s Item Detail export. A row whose ID, amount and fund match a gift already imported is skipped.';
 					break;
 				case 'amount':
 					$instructions[] = $prefix . 'Number (e.g. 50.00). Minimum $10.';
@@ -452,7 +463,7 @@ class Import_Ajax_Handler {
 					$instructions[] = $prefix . 'One of: individual, business.';
 					break;
 				case 'memorial_type':
-					$instructions[] = $prefix . 'One of: pet, human, honor. (Matches memorial dashboard types.)';
+					$instructions[] = $prefix . 'One of: ' . implode( ', ', $memorial_types ?: [ 'person', 'pet' ] ) . '. (Older values human, honor and memory are read as person.)';
 					break;
 				case 'pet_species':
 					$instructions[] = 'Optional. One of: ' . implode( ', ', $species ) . '. Only for pet memorials.';
@@ -554,6 +565,18 @@ class Import_Ajax_Handler {
 						'email' => 'anonymous@example.com', 'amount' => '500.00', 'date' => '2025-04-01',
 						'first_name' => '', 'last_name' => '',
 						'allocation' => $first_allocation, 'is_anonymous' => 'yes', 'dedication' => '',
+					] ),
+					// From a point-of-sale export: a named customer with no
+					// email, then cash with no name.
+					self::map_example( $headers, [
+						'donor_name' => 'Dana Lopez', 'amount' => '$25.00', 'date' => '2025-06-14',
+						'allocation' => $first_allocation, 'campaign' => 'Summer Festival',
+						'transaction_id' => 'pos-payment-1001',
+					] ),
+					self::map_example( $headers, [
+						'amount' => '$20.00', 'date' => '2025-06-14',
+						'allocation' => $first_allocation, 'campaign' => 'Summer Festival',
+						'transaction_id' => 'pos-payment-1002',
 					] ),
 				];
 

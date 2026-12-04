@@ -91,6 +91,20 @@ return [
 				'readonly'   => true,
 			],
 		],
+		// The gift's reference in the system it came from, such as a
+		// point-of-sale payment ID, set by the CSV import (#78). It ties the
+		// gift back to that system, and the import matches on it to
+		// recognise a row it has already imported.
+		'transaction_id' => [
+			'type'        => 'string',
+			'maxLength'   => 191,
+			'description' => 'Payment reference from another system, such as a point-of-sale transaction ID',
+			'form'        => [
+				'label'      => 'Transaction ID',
+				'input_type' => 'text',
+				'readonly'   => true,
+			],
+		],
 	],
 	'computed' => [
 		'amount_formatted' => [
@@ -163,6 +177,7 @@ return [
 					'allocation'   => [ '$entity' => 'allocation' ],
 					'is_anonymous' => [ '$entity' => 'is_anonymous' ],
 					'dedication'   => [ '$entity' => 'dedication' ],
+					'transaction_id' => [ '$entity' => 'transaction_id' ],
 					'campaign_id' => [
 						'type'        => 'integer',
 						'description' => 'Campaign term ID',
@@ -398,7 +413,7 @@ return [
 		'order_info' => [
 			'title'   => 'Order Information',
 			'context' => 'side',
-			'fields'  => [ 'wc_order_id' ],
+			'fields'  => [ 'wc_order_id', 'transaction_id' ],
 		],
 	],
 

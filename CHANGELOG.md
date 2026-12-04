@@ -26,6 +26,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `shelter-memberships/create` ability declares its `date` input, the
   day the membership was paid. The ability already read it; the schema
   did not list it.
+- **The donation CSV import takes a point-of-sale export**, such as gifts
+  taken through Square at an event (#78).
+  - Only `amount` and `date` are required. A row without an email is
+    matched to a donor by name, from `donor_name` or `first_name` +
+    `last_name`. A row with no name either is filed under the shared
+    Anonymous donor, as Quick Add files such gifts.
+  - A new optional `transaction_id` column holds the sale's ID in the
+    system it came from. It is stored on the donation, shown under Order
+    Information, and exported. A row is matched to one already imported by
+    transaction ID, amount and fund, so importing an export again adds
+    nothing, while gifts from one payment to two funds both count. Rows
+    without one are matched as before.
+  - Amounts are read as written, such as `$1,250.00`. A refund's negative
+    amount is still refused.
+  - The `shelter-donations/create` ability takes a `transaction_id`.
+
+### Fixed
+- **Importing from the Import / Export screen never skipped rows already
+  imported** (#78). No card sent the option, so the import read it as off,
+  and importing a file twice created every donation, membership and
+  memorial twice. The Donations, Memberships and Memorials cards now have
+  **Skip rows already imported**, on by default, with a line on how rows
+  are matched. A new test fails when a card's columns or options differ
+  from `config/import-export.json`.
+- **Memorials typed "human", "honor" or "memory" in a CSV were refused.** The
+  import accepted these older types, and the template suggested them, but
+  the memorial ability takes only `person` or `pet`. The import now reads
+  them as `person`, and the template lists the types the site uses.
+- **A donations export re-imports the gifts of donors who have no email
+  address**, under the donor's name. They failed before, because the import
+  required an email and ignored the export's "Donor Name" column.
+- The import cards' column lists match what each import takes. The
+  Donations card listed `email` as required, and the Donations,
+  Memberships, Memorials and Donors cards each left optional columns out.
+  `campaign` is now listed for memberships and memorials, which already
+  read it.
 
 ## [4.1.0] - 2026-12-02
 

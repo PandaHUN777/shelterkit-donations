@@ -510,6 +510,7 @@
                         return el( CheckboxControl, {
                             key: opt.key,
                             label: opt.label,
+                            help: opt.help,
                             checked: importOptions[ opt.key ],
                             onChange: function( val ) { handleOptionChange( opt.key, val ); },
                             __nextHasNoMarginBottom: true
@@ -969,7 +970,8 @@
                                 title: __( 'Import Donors', 'shelterkit-donations' ),
                                 description: __( 'Import donor records.', 'shelterkit-donations' ),
                                 requiredColumns: [ 'email', 'first_name', 'last_name' ],
-                                optionalColumns: [ 'phone', 'address_line_1', 'city', 'state' ],
+                                // As config/import-export.json lists them (ImportCardsTest).
+                                optionalColumns: [ 'phone', 'address_line_1', 'address_line_2', 'city', 'state', 'postal_code', 'country' ],
                                 templateUrl: skdonImportExport.templateUrls.donors,
                                 importAction: 'donors',
                                 options: [
@@ -981,39 +983,60 @@
                                 icon: '💰',
                                 title: __( 'Import Donations', 'shelterkit-donations' ),
                                 description: __( 'Import donation records.', 'shelterkit-donations' ),
-                                requiredColumns: [ 'email', 'amount', 'date' ],
-                                optionalColumns: [ 'first_name', 'last_name', 'allocation' ],
+                                // As config/import-export.json lists them (ImportCardsTest).
+                                requiredColumns: [ 'amount', 'date' ],
+                                optionalColumns: [ 'email', 'donor_name', 'first_name', 'last_name', 'allocation', 'campaign', 'is_anonymous', 'dedication', 'transaction_id' ],
                                 templateUrl: skdonImportExport.templateUrls.donations,
                                 importAction: 'donations',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true }
+                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
+                                    {
+                                        key: 'skip_duplicates',
+                                        label: __( 'Skip rows already imported', 'shelterkit-donations' ),
+                                        help: __( 'A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once.', 'shelterkit-donations' ),
+                                        default: true
+                                    }
                                 ]
                             }),
                             el( ImportCard, {
                                 icon: '❤️',
                                 title: __( 'Import Memorials', 'shelterkit-donations' ),
                                 description: __( 'Import memorial donations (in memory/honor).', 'shelterkit-donations' ),
+                                // As config/import-export.json lists them (ImportCardsTest).
                                 requiredColumns: [ 'email', 'honoree_name', 'amount', 'date' ],
-                                optionalColumns: [ 'memorial_type', 'tribute_message', 'pet_species', 'notify_family_email' ],
+                                optionalColumns: [ 'first_name', 'last_name', 'memorial_type', 'tribute_message', 'pet_species', 'is_anonymous', 'donor_display_name', 'campaign', 'notify_family_name', 'notify_family_email', 'notify_family_address' ],
                                 templateUrl: skdonImportExport.templateUrls.memorials,
                                 importAction: 'memorials',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true }
+                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
+                                    {
+                                        key: 'skip_duplicates',
+                                        label: __( 'Skip rows already imported', 'shelterkit-donations' ),
+                                        help: __( 'A row is matched by email, honoree, amount and date, so two gifts that match on all four count once.', 'shelterkit-donations' ),
+                                        default: true
+                                    }
                                 ]
                             }),
                             el( ImportCard, {
                                 icon: '🏅',
                                 title: __( 'Import Memberships', 'shelterkit-donations' ),
                                 description: __( 'Import membership records (individual, family, business).', 'shelterkit-donations' ),
+                                // As config/import-export.json lists them (ImportCardsTest).
                                 requiredColumns: [ 'email', 'membership_type', 'tier', 'amount', 'start_date', 'end_date' ],
-                                optionalColumns: [ 'business_name', 'business_website', 'business_description' ],
+                                optionalColumns: [ 'first_name', 'last_name', 'business_name', 'business_website', 'business_description', 'campaign' ],
                                 templateUrl: skdonImportExport.templateUrls.memberships,
                                 importAction: 'memberships',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true }
+                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
+                                    {
+                                        key: 'skip_duplicates',
+                                        label: __( 'Skip rows already imported', 'shelterkit-donations' ),
+                                        help: __( 'A row is matched by email, membership type, tier, amount and start date, so two memberships that match on all five count once.', 'shelterkit-donations' ),
+                                        default: true
+                                    }
                                 ]
                             }),
                             el( LegacyMemorialImport )

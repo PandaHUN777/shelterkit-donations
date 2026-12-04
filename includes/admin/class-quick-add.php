@@ -604,14 +604,7 @@ abstract class Quick_Add {
 	 * @return float|null
 	 */
 	public static function parse_amount( string $raw ): ?float {
-		$clean = preg_replace( '/[^\d.,\-]/u', '', $raw );
-		if ( null === $clean || '' === $clean ) {
-			return null;
-		}
-		$clean = function_exists( 'wc_format_decimal' )
-			? (string) wc_format_decimal( $clean )
-			: str_replace( ',', '', $clean );
-		return is_numeric( $clean ) ? round( (float) $clean, 2 ) : null;
+		return Helpers\parse_amount( $raw );
 	}
 
 	/**
