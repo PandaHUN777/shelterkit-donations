@@ -69,9 +69,16 @@ Yes. For a few, use Quick Add on the Donations list. For many, use ShelterKit Do
 
 * A row without an email address is matched to a donor by name.
 * A row with no name either, such as cash from a donation jar, is filed under the shared Anonymous donor.
-* Put each sale's ID from the point-of-sale system (Square calls it the Payment ID) in a `transaction_id` column. Importing the same export again then skips the gifts already imported.
+* Each sale's ID from the point-of-sale system goes in a `transaction_id` column. Importing the same export again then skips the gifts already imported. Square's Item Detail export already has this column, as "Transaction ID".
 
-Rename the export's columns to the template's (`date`, `amount`, `donor_name`, `allocation`, `transaction_id`), and remove refund rows first.
+To prepare a Square Item Detail export:
+
+* Keep only the donation rows, for example by giving donations their own Square category.
+* Remove refund rows.
+* Rename "Net Sales" to `amount` and "Customer Name" to `donor_name`.
+* Add an `allocation` column with each gift's fund, such as `general-fund`.
+
+"Date" and "Transaction ID" are read as they are, and the other columns are ignored.
 
 = Does uninstalling delete my data? =
 

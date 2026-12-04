@@ -443,7 +443,7 @@ class Import_Ajax_Handler {
 					$instructions[] = 'Optional. Campaign name. A campaign not yet on file is created.';
 					break;
 				case 'transaction_id':
-					$instructions[] = 'Optional. The payment\'s ID in the system it came from, such as Square\'s Payment ID. A row whose ID, amount and fund match a gift already imported is skipped.';
+					$instructions[] = 'Optional. The sale\'s ID in the system it came from, such as the Transaction ID column of Square\'s Item Detail export. A row whose ID, amount and fund match a gift already imported is skipped.';
 					break;
 				case 'amount':
 					$instructions[] = $prefix . 'Number (e.g. 50.00). Minimum $10.';
@@ -463,7 +463,7 @@ class Import_Ajax_Handler {
 					$instructions[] = $prefix . 'One of: individual, business.';
 					break;
 				case 'memorial_type':
-					$instructions[] = $prefix . 'One of: pet, human, honor. (Matches memorial dashboard types.)';
+					$instructions[] = $prefix . 'One of: ' . implode( ', ', $memorial_types ?: [ 'person', 'pet' ] ) . '. (Older values human, honor and memory are read as person.)';
 					break;
 				case 'pet_species':
 					$instructions[] = 'Optional. One of: ' . implode( ', ', $species ) . '. Only for pet memorials.';

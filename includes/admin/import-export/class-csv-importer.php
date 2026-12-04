@@ -748,6 +748,14 @@ class CSV_Importer {
 			}
 
 			$input[ $target ] = self::cast_value( $value, $mapping['validate'] ?? 'text' );
+
+			// A value the import accepts in an older form, such as memorial
+			// type "human", is put in the form the ability's schema takes
+			// before the ability validates it.
+			$normalize = 'Starter_Shelter\\Helpers\\' . ( $mapping['normalize'] ?? '' );
+			if ( isset( $mapping['normalize'] ) && function_exists( $normalize ) ) {
+				$input[ $target ] = $normalize( (string) $input[ $target ] );
+			}
 		}
 
 		return $input;

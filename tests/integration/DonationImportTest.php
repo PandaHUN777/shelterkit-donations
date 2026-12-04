@@ -212,6 +212,31 @@ final class DonationImportTest extends WP_UnitTestCase {
 		$this->assertCount( 3, $this->donation_ids() );
 	}
 
+	public function test_a_square_item_detail_export_prepared_as_the_readme_says_imports(): void {
+		// Square's Item Detail header, with "Net Sales" renamed to amount and
+		// "Customer Name" to donor_name, and an allocation column added.
+		$headers = [ 'Date', 'Time', 'Time Zone', 'Category', 'Item', 'Qty', 'Price Point Name', 'SKU', 'Modifiers Applied', 'Gross Sales', 'Discounts', 'amount', 'Tax', 'Transaction ID', 'Payment ID', 'Device Name', 'Notes', 'Details', 'Event Type', 'Location', 'Dining Option', 'Customer ID', 'donor_name', 'Customer Reference ID', 'Unit', 'Count', 'Itemization Type', 'Fulfillment Note', 'Channel', 'Token', 'Card Brand', 'PAN Suffix', 'allocation' ];
+		$sale    = static fn( string $item, string $net, string $transaction, string $customer, string $fund ): array => [
+			'2026-06-14', '10:15:00', 'Eastern Time (US & Canada)', 'Donations', $item, '1', 'Regular', '', '', $net, '$0.00', $net, '$0.00',
+			$transaction, $transaction . '-payment', 'Booth iPad', 'Thank you!', '', 'Payment', 'Summer Festival', '', '', $customer, '', 'ea', '1', 'Custom Amount', '', 'Point of Sale', '', 'Visa', '4242', $fund,
+		];
+
+		$result = $this->import( $headers, [
+			$sale( 'General Fund', '$20.00', 'txn-1', '', 'general-fund' ),
+			$sale( 'General Fund', '$20.00', 'txn-2', '', 'general-fund' ),
+			$sale( 'Medical Care', '$45.00', 'txn-3', 'Dana Lopez', 'medical-care' ),
+		] );
+
+		$this->assertSame( 3, $result['created'], wp_json_encode( $result ) );
+		[ $first, , $third ] = $this->donation_ids();
+		$this->assertSame( 'txn-1', get_post_meta( $first, '_skdon_transaction_id', true ), 'Square\'s Transaction ID, read as it is.' );
+		$this->assertTrue( (bool) get_post_meta( $this->donor_of( $first ), '_skdon_is_anonymous', true ) );
+		$this->assertSame( 'Dana Lopez', get_post_meta( $this->donor_of( $third ), '_skdon_display_name', true ) );
+		$this->assertEquals( 45, (float) get_post_meta( $third, '_skdon_amount', true ) );
+		$this->assertSame( 'medical-care', get_post_meta( $third, '_skdon_allocation', true ) );
+		$this->assertSame( '', get_post_meta( $third, '_skdon_dedication', true ), 'Square\'s Notes are not a dedication.' );
+	}
+
 	public function test_without_the_option_a_second_import_adds_the_gifts_again(): void {
 		$headers = [ 'date', 'amount', 'transaction_id' ];
 		$rows    = [ [ '2026-06-14', '20', 'pay-1' ] ];

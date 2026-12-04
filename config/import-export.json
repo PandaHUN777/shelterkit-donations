@@ -154,7 +154,7 @@
           },
           {
             "key": "skip_duplicates",
-            "label": "Skip duplicate rows (matched by import hash)",
+            "label": "Skip rows already imported",
             "default": true
           }
         ],
@@ -321,7 +321,8 @@
           "last_name",
           "business_name",
           "business_website",
-          "business_description"
+          "business_description",
+          "campaign"
         ],
         "field_map": {
           "email": {
@@ -399,7 +400,7 @@
           },
           {
             "key": "skip_duplicates",
-            "label": "Skip duplicate rows (matched by import hash)",
+            "label": "Skip rows already imported",
             "default": true
           }
         ],
@@ -579,6 +580,7 @@
           "pet_species",
           "is_anonymous",
           "donor_display_name",
+          "campaign",
           "notify_family_name",
           "notify_family_email",
           "notify_family_address"
@@ -618,7 +620,8 @@
               "honor",
               "memory"
             ],
-            "description": "Canonical values: person, pet. Legacy values (human, honor, memory) accepted at import and normalized to 'person' by the memorial create ability."
+            "normalize": "normalize_memorial_type",
+            "description": "Canonical values: person, pet. Legacy values (human, honor, memory) are accepted and normalized to 'person' by the importer before the memorial create ability, whose schema takes only the canonical values."
           },
           "tribute_message": {
             "target": "tribute_message",
@@ -668,7 +671,7 @@
           },
           {
             "key": "skip_duplicates",
-            "label": "Skip duplicate rows (matched by import hash)",
+            "label": "Skip rows already imported",
             "default": true
           }
         ],

@@ -43,16 +43,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The `shelter-donations/create` ability takes a `transaction_id`.
 
 ### Fixed
-- **Importing donations from the Import / Export screen never skipped rows
-  already imported** (#78). The screen didn't send the option, so the
-  import read it as off, and importing a file twice created every gift
-  twice. The Donations card now has **Skip rows already imported**, on by
-  default. The Memberships and Memorials cards still don't.
+- **Importing from the Import / Export screen never skipped rows already
+  imported** (#78). No card sent the option, so the import read it as off,
+  and importing a file twice created every donation, membership and
+  memorial twice. The Donations, Memberships and Memorials cards now have
+  **Skip rows already imported**, on by default, with a line on how rows
+  are matched. A new test fails when a card's columns or options differ
+  from `config/import-export.json`.
+- **Memorials typed "human", "honor" or "memory" in a CSV were refused.** The
+  import accepted these older types, and the template suggested them, but
+  the memorial ability takes only `person` or `pet`. The import now reads
+  them as `person`, and the template lists the types the site uses.
 - **A donations export re-imports the gifts of donors who have no email
   address**, under the donor's name. They failed before, because the import
   required an email and ignored the export's "Donor Name" column.
-- The Donations import card listed `email` as required, and left
-  `is_anonymous` and `dedication` out of its optional columns.
+- The import cards' column lists match what each import takes. The
+  Donations card listed `email` as required, and the Donations,
+  Memberships, Memorials and Donors cards each left optional columns out.
+  `campaign` is now listed for memberships and memorials, which already
+  read it.
 
 ## [4.1.0] - 2026-12-02
 

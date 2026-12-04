@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T04:47:22+00:00\n"
+"POT-Creation-Date: 2026-12-04T05:00:30+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -4322,17 +4322,17 @@ msgstr ""
 msgid "Ability \"%s\" could not be loaded."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:955
+#: includes/admin/import-export/class-csv-importer.php:963
 #: includes/admin/import-export/class-legacy-memorial-parser.php:88
 msgid "Could not open file."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:961
+#: includes/admin/import-export/class-csv-importer.php:969
 msgid "Empty file or invalid CSV."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing column names.
-#: includes/admin/import-export/class-csv-importer.php:988
+#: includes/admin/import-export/class-csv-importer.php:996
 #, php-format
 msgid "Missing required columns: %s"
 msgstr ""
@@ -6188,53 +6188,63 @@ msgstr ""
 msgid "Import donor records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:977
+#: assets/js/admin-import-export.js:978
 msgid "Update existing donors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:978
-#: assets/js/admin-import-export.js:992
-#: assets/js/admin-import-export.js:1011
-#: assets/js/admin-import-export.js:1024
+#: assets/js/admin-import-export.js:979
+#: assets/js/admin-import-export.js:993
+#: assets/js/admin-import-export.js:1013
+#: assets/js/admin-import-export.js:1033
 msgid "Skip rows with errors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:983
+#: assets/js/admin-import-export.js:984
 msgid "Import Donations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:984
+#: assets/js/admin-import-export.js:985
 msgid "Import donation records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:991
-#: assets/js/admin-import-export.js:1010
-#: assets/js/admin-import-export.js:1023
+#: assets/js/admin-import-export.js:992
+#: assets/js/admin-import-export.js:1012
+#: assets/js/admin-import-export.js:1032
 msgid "Create donors if not found"
 msgstr ""
 
-#: assets/js/admin-import-export.js:995
+#: assets/js/admin-import-export.js:996
+#: assets/js/admin-import-export.js:1016
+#: assets/js/admin-import-export.js:1036
 msgid "Skip rows already imported"
 msgstr ""
 
-#: assets/js/admin-import-export.js:996
+#: assets/js/admin-import-export.js:997
 msgid "A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1003
+#: assets/js/admin-import-export.js:1004
 msgid "Import Memorials"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1004
+#: assets/js/admin-import-export.js:1005
 msgid "Import memorial donations (in memory/honor)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1016
+#: assets/js/admin-import-export.js:1017
+msgid "A row is matched by email, honoree, amount and date, so two gifts that match on all four count once."
+msgstr ""
+
+#: assets/js/admin-import-export.js:1024
 msgid "Import Memberships"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1017
+#: assets/js/admin-import-export.js:1025
 msgid "Import membership records (individual, family, business)."
+msgstr ""
+
+#: assets/js/admin-import-export.js:1037
+msgid "A row is matched by email, membership type, tier, amount and start date, so two memberships that match on all five count once."
 msgstr ""
 
 #: assets/js/admin-legacy-sync.js:57
