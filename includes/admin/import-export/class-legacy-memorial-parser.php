@@ -96,7 +96,7 @@ class Legacy_Memorial_Parser {
 		$person_count  = 0;
 		$line_number   = 0;
 
-		while ( ( $data = fgetcsv( $handle ) ) !== false ) {
+		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
 			++$line_number;
 
 			// Skip completely empty rows.

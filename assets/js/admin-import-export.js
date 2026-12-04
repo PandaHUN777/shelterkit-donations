@@ -30,6 +30,7 @@
     var FlexItem = wp.components.FlexItem;
     var SelectControl = wp.components.SelectControl;
     var CheckboxControl = wp.components.CheckboxControl;
+    var TextControl = wp.components.TextControl;
     var Notice = wp.components.Notice;
     var Spinner = wp.components.Spinner;
     var TabPanel = wp.components.TabPanel;
@@ -235,6 +236,10 @@
         var templateUrl = props.templateUrl;
         var importAction = props.importAction;
         var options = props.options;
+        // Another system's export the server converts before reading, such
+        // as 'square' (#80), and the settings that card asks for.
+        var source = props.source || '';
+        var fields = props.fields || [];
 
         var fileState = useState( null );
         var file = fileState[0];
@@ -275,38 +280,100 @@
         var importOptions = optionsState[0];
         var setImportOptions = optionsState[1];
 
+        var defaultFields = {};
+        fields.forEach( function( field ) {
+            defaultFields[ field.key ] = field.default;
+        });
+        var fieldsState = useState( defaultFields );
+        var fieldValues = fieldsState[0];
+        var setFieldValues = fieldsState[1];
+
+        // The settings the shown preview was made with.
+        var previewedState = useState( null );
+        var previewedWith = previewedState[0];
+        var setPreviewedWith = previewedState[1];
+
+        var previewErrorState = useState( null );
+        var previewError = previewErrorState[0];
+        var setPreviewError = previewErrorState[1];
+
+        function appendSource( formData, values ) {
+            if ( ! source ) {
+                return;
+            }
+            formData.append( 'source', source );
+            fields.forEach( function( field ) {
+                var value = values[ field.key ];
+                if ( 'checkbox' === field.type ) {
+                    value = value ? '1' : '0';
+                }
+                formData.append( 'source_settings[' + field.key + ']', value );
+            });
+        }
+
+        function loadPreview( selectedFile, values ) {
+            setPreview( null );
+            setPreviewError( null );
+
+            if ( ! selectedFile ) {
+                return;
+            }
+
+            setIsLoading( true );
+            setPreviewedWith( values );
+
+            var formData = new FormData();
+            formData.append( 'action', 'skdon_preview_import' );
+            formData.append( 'import_type', importAction );
+            formData.append( 'file', selectedFile );
+            formData.append( 'nonce', skdonImportExport.previewNonce );
+            appendSource( formData, values );
+
+            fetch( skdonImportExport.ajaxUrl, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin'
+            })
+            .then( function( response ) { return response.json(); } )
+            .then( function( data ) {
+                if ( data.success && data.data ) {
+                    setPreview( data.data );
+                } else {
+                    setPreviewError( typeof data.data === 'string' ? data.data : __( 'The file could not be read.', 'shelterkit-donations' ) );
+                }
+                setIsLoading( false );
+            })
+            .catch( function( error ) {
+                console.error( 'Preview error:', error );
+                setPreviewError( __( 'The file could not be read.', 'shelterkit-donations' ) );
+                setIsLoading( false );
+            });
+        }
+
         function handleFileSelect( selectedFile ) {
             setFile( selectedFile );
-            setPreview( null );
             setResults( null );
             setProgress( null );
             setImportKey( null );
+            loadPreview( selectedFile, fieldValues );
+        }
 
-            if ( selectedFile ) {
-                setIsLoading( true );
+        // A setting changes what the file imports, so the preview is made again.
+        function handleFieldChange( key, value, reload ) {
+            var values = Object.assign( {}, fieldValues );
+            values[ key ] = value;
+            setFieldValues( values );
+            if ( reload && file ) {
+                loadPreview( file, values );
+            }
+        }
 
-                var formData = new FormData();
-                formData.append( 'action', 'skdon_preview_import' );
-                formData.append( 'import_type', importAction );
-                formData.append( 'file', selectedFile );
-                formData.append( 'nonce', skdonImportExport.previewNonce );
-
-                fetch( skdonImportExport.ajaxUrl, {
-                    method: 'POST',
-                    body: formData,
-                    credentials: 'same-origin'
-                })
-                .then( function( response ) { return response.json(); } )
-                .then( function( data ) {
-                    if ( data.success && data.data ) {
-                        setPreview( data.data );
-                    }
-                    setIsLoading( false );
-                })
-                .catch( function( error ) {
-                    console.error( 'Preview error:', error );
-                    setIsLoading( false );
-                });
+        function handleFieldBlur() {
+            var changed = previewedWith && Object.keys( fieldValues ).some( function( key ) {
+                return fieldValues[ key ] !== previewedWith[ key ];
+            });
+            if ( changed && file ) {
+                loadPreview( file, fieldValues );
             }
         }
 
@@ -361,6 +428,7 @@
             formData.append( 'import_type', importAction );
             formData.append( 'file', file );
             formData.append( 'nonce', skdonImportExport.importNonce );
+            appendSource( formData, fieldValues );
 
             Object.keys( importOptions ).forEach( function( key ) {
                 formData.append( key, importOptions[ key ] ? '1' : '0' );
@@ -476,6 +544,32 @@
                     ) : null
                 ),
 
+                // Settings for another system's export, set before the file is read.
+                fields.length > 0 ? el( 'div', { style: { marginBottom: '16px', display: 'grid', gap: '12px' } },
+                    fields.map( function( field ) {
+                        if ( 'checkbox' === field.type ) {
+                            return el( CheckboxControl, {
+                                key: field.key,
+                                label: field.label,
+                                help: field.help,
+                                checked: !! fieldValues[ field.key ],
+                                onChange: function( val ) { handleFieldChange( field.key, val, true ); },
+                                __nextHasNoMarginBottom: true
+                            });
+                        }
+                        return el( TextControl, {
+                            key: field.key,
+                            label: field.label,
+                            help: field.help,
+                            value: fieldValues[ field.key ],
+                            onChange: function( val ) { handleFieldChange( field.key, val, false ); },
+                            onBlur: handleFieldBlur,
+                            __nextHasNoMarginBottom: true,
+                            __next40pxDefaultSize: true
+                        });
+                    })
+                ) : null,
+
                 // File upload
                 el( FileUploadArea, { 
                     onFileSelect: handleFileSelect,
@@ -488,8 +582,11 @@
                     el( 'span', { style: { marginLeft: '8px' } }, __( 'Analyzing file...', 'shelterkit-donations' ) )
                 ) : null,
 
+                previewError ? el( Notice, { status: 'error', isDismissible: false }, previewError ) : null,
+
                 // Preview
                 preview ? el( 'div', { style: { marginTop: '16px' } },
+                    preview.note ? el( Notice, { status: 'info', isDismissible: false }, preview.note ) : null,
                     el( 'p', { style: { fontWeight: '500', marginBottom: '8px' } }, 
                         sprintf(
                             // translators: %1$d: total number of rows found; %2$d: number of valid rows.
@@ -520,13 +617,13 @@
             ),
             el( CardFooter, {},
                 el( Flex, { justify: 'space-between' },
-                    el( Button, {
+                    templateUrl ? el( Button, {
                         variant: 'secondary',
                         href: templateUrl
-                    }, __( 'Download Template', 'shelterkit-donations' ) ),
+                    }, __( 'Download Template', 'shelterkit-donations' ) ) : el( 'span' ),
                     el( Button, {
                         variant: 'primary',
-                        disabled: validRows === 0 || isImporting,
+                        disabled: validRows === 0 || isImporting || isLoading,
                         isBusy: isImporting,
                         onClick: handleImport
                     }, isImporting
@@ -995,6 +1092,49 @@
                                         key: 'skip_duplicates',
                                         label: __( 'Skip rows already imported', 'shelterkit-donations' ),
                                         help: __( 'A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once.', 'shelterkit-donations' ),
+                                        default: true
+                                    }
+                                ]
+                            }),
+                            el( ImportCard, {
+                                icon: '🟦',
+                                title: __( 'Import Donations from Square', 'shelterkit-donations' ),
+                                description: __( 'Square\'s Item Detail export, from Reports → Item sales → Export. Its donations are imported; other sales are left out.', 'shelterkit-donations' ),
+                                // Square's column names, as config/import-export.json lists them under sources.square (ImportCardsTest).
+                                requiredColumns: [ 'Date', 'Category', 'Item', 'Net Sales', 'Transaction ID' ],
+                                optionalColumns: [ 'Time', 'Price Point Name', 'Itemization Type', 'Event Type', 'Customer Name', 'Payment ID' ],
+                                importAction: 'donations',
+                                source: 'square',
+                                fields: [
+                                    {
+                                        key: 'square_category',
+                                        type: 'text',
+                                        label: __( 'Donation category in Square', 'shelterkit-donations' ),
+                                        help: __( 'Items in this category are donations, and so are items or variations named after one of your funds, which go to that fund. Leave it empty if donations have no category of their own.', 'shelterkit-donations' ),
+                                        default: 'Donations'
+                                    },
+                                    {
+                                        key: 'square_custom_amounts',
+                                        type: 'checkbox',
+                                        label: __( 'Custom amounts are donations', 'shelterkit-donations' ),
+                                        help: __( 'Check this when amounts typed in at the register, not rung up as an item, were all donations.', 'shelterkit-donations' ),
+                                        default: false
+                                    },
+                                    {
+                                        key: 'square_campaign',
+                                        type: 'text',
+                                        label: __( 'Campaign', 'shelterkit-donations' ),
+                                        help: __( 'Adds every gift in the file to this campaign, such as the event it was taken at. A new name creates the campaign.', 'shelterkit-donations' ),
+                                        default: ''
+                                    }
+                                ],
+                                options: [
+                                    { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
+                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
+                                    {
+                                        key: 'skip_duplicates',
+                                        label: __( 'Skip rows already imported', 'shelterkit-donations' ),
+                                        help: __( 'A gift is matched by its Square Transaction ID, amount and fund, so exporting the same days again adds nothing.', 'shelterkit-donations' ),
                                         default: true
                                     }
                                 ]

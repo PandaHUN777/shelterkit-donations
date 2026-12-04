@@ -93,12 +93,24 @@ class Import_Ajax_Handler {
 			wp_send_json_error( __( 'Invalid import type.', 'shelterkit-donations' ) );
 		}
 
-		$preview = CSV_Importer::preview( $import_type, $file['tmp_name'] );
+		$upload = self::import_file(
+			$file,
+			$import_type,
+			sanitize_key( wp_unslash( $_POST['source'] ?? '' ) ),
+			map_deep( wp_unslash( $_POST['source_settings'] ?? [] ), 'sanitize_text_field' )
+		);
+		if ( is_wp_error( $upload ) ) {
+			wp_send_json_error( $upload->get_error_message() );
+		}
+
+		$preview = CSV_Importer::preview( $import_type, $upload['path'] );
+		self::done_with( $upload );
 
 		if ( isset( $preview['error'] ) ) {
 			wp_send_json_error( $preview['error'] );
 		}
 
+		$preview['note'] = $upload['note'];
 		wp_send_json_success( $preview );
 	}
 
@@ -148,7 +160,18 @@ class Import_Ajax_Handler {
 			'file_name'       => sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
 		];
 
-		$results = CSV_Importer::process( $entity_type, $file['tmp_name'], $options );
+		$upload = self::import_file(
+			$file,
+			$entity_type,
+			sanitize_key( wp_unslash( $_POST['source'] ?? '' ) ),
+			map_deep( wp_unslash( $_POST['source_settings'] ?? [] ), 'sanitize_text_field' )
+		);
+		if ( is_wp_error( $upload ) ) {
+			wp_send_json_error( $upload->get_error_message() );
+		}
+
+		$results = CSV_Importer::process( $entity_type, $upload['path'], $options );
+		self::done_with( $upload );
 
 		wp_send_json_success( $results );
 	}
@@ -267,13 +290,69 @@ class Import_Ajax_Handler {
 			'file_name'       => sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
 		];
 
-		$result = CSV_Importer::start_import( $entity_type, $file['tmp_name'], $options );
+		$upload = self::import_file(
+			$file,
+			$entity_type,
+			sanitize_key( wp_unslash( $_POST['source'] ?? '' ) ),
+			map_deep( wp_unslash( $_POST['source_settings'] ?? [] ), 'sanitize_text_field' )
+		);
+		if ( is_wp_error( $upload ) ) {
+			wp_send_json_error( $upload->get_error_message() );
+		}
+
+		// start_import() copies the file it reads for the batches that follow.
+		$result = CSV_Importer::start_import( $entity_type, $upload['path'], $options );
+		self::done_with( $upload );
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( $result->get_error_message() );
 		}
 
 		wp_send_json_success( $result );
+	}
+
+	/**
+	 * The file an import reads: the upload, or the upload converted to the
+	 * import's columns when it is another system's export (#80).
+	 *
+	 * @param array  $file        The upload, from $_FILES.
+	 * @param string $entity_type The import type.
+	 * @param string $source      '' for a file in the import's own columns;
+	 *                            'square' for Square's Item Detail export.
+	 * @param mixed  $settings    The card's settings for the source, sanitized.
+	 * @return array{path: string, note: string, temporary: bool}|\WP_Error
+	 */
+	private static function import_file( array $file, string $entity_type, string $source, mixed $settings ): array|\WP_Error {
+		if ( '' === $source ) {
+			return [ 'path' => (string) $file['tmp_name'], 'note' => '', 'temporary' => false ];
+		}
+
+		$config = Config::get_path( 'import-export', "sources.{$source}" );
+		if ( ! $config || 'square' !== $source || ( $config['entity_type'] ?? '' ) !== $entity_type ) {
+			return new \WP_Error( 'invalid_source', __( 'Invalid import type.', 'shelterkit-donations' ) );
+		}
+
+		$settings = Square_Export::settings_from_request( is_array( $settings ) ? $settings : [] );
+		$path     = wp_tempnam( 'square-import.csv' );
+		$counts   = Square_Export::convert( (string) $file['tmp_name'], $path, $settings );
+
+		if ( is_wp_error( $counts ) ) {
+			wp_delete_file( $path );
+			return $counts;
+		}
+
+		return [ 'path' => $path, 'note' => Square_Export::summary( $counts, $settings ), 'temporary' => true ];
+	}
+
+	/**
+	 * Delete a converted file once the import has read it.
+	 *
+	 * @param array{path: string, temporary: bool} $upload As import_file() returns it.
+	 */
+	private static function done_with( array $upload ): void {
+		if ( $upload['temporary'] ) {
+			wp_delete_file( $upload['path'] );
+		}
 	}
 
 	/**
