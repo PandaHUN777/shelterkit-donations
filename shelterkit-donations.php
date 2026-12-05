@@ -378,6 +378,9 @@ function starter_shelter_cron_init(): void {
     // Initialize renewal reminder cron.
     Starter_Shelter\Cron\Renewal_Reminder::init();
 
+    // The page a reminder's "stop these reminders" link opens (#93).
+    Starter_Shelter\Emails\Reminder_Opt_Out::init();
+
     // Year-end giving statements, sent in the background (#94).
     Starter_Shelter\Cron\Statement_Run::init();
 }

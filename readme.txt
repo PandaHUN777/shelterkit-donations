@@ -85,6 +85,12 @@ Use Send Year-End Statements on the Donors list. Choose the year, and the screen
 
 Each donor is sent one statement for a year, so sending again later reaches only donors who don't have theirs yet, such as a new donor whose gift was entered late. To send a donor theirs again, for example after adding a gift they made that year, use Send Statement on that donor's row. Donors can also print their own from My Account.
 
+= When are membership renewal reminders sent? =
+
+Each member gets one reminder, 30 days before their membership ends unless you change it under Settings. If a day is missed because no one visited the site, the next day's run catches up. Members who have already renewed, cancelled or turned reminders off aren't sent one.
+
+Members turn reminders off in My Account → My Memberships, or with the link at the end of each reminder, which works without an account. You can send one yourself with Send Renewal Reminder on the Memberships list.
+
 = Does uninstalling delete my data? =
 
 No — uninstall preserves all data by default. Deletion is an explicit opt-in, and the admin tools include a full-backup CSV ZIP export you can take first.

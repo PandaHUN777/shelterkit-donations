@@ -1748,6 +1748,7 @@ class Validate_Command {
 		'starter_shelter_donor_profile_updated',
 		'starter_shelter_renewal_reminders_processed',
 		'starter_shelter_renewal_reminder_sent',
+		'starter_shelter_membership_expiring',
 	];
 
 	/**

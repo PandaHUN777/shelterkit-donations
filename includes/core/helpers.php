@@ -314,24 +314,54 @@ function get_tier_label( string $tier_slug ): string {
 }
 
 /**
- * Check if a membership is currently active.
+ * Today's date in the site's time zone, as Y-m-d.
+ *
+ * Stored dates are the site's local days, so this is what they compare
+ * against. strtotime( 'today' ) and time() are UTC: on a site in New York,
+ * the UTC day starts at 7 or 8 pm (#93).
+ *
+ * @return string
+ */
+function site_today(): string {
+    return wp_date( 'Y-m-d' );
+}
+
+/**
+ * Whether an end date has passed (#93).
+ *
+ * An end date is the last day a membership or campaign is active, in the
+ * site's time zone: a membership "valid until 5 December" is active all of
+ * 5 December and has ended from 6 December. The plugin's queries already
+ * read end dates this way (end_date >= today).
+ *
+ * @param string $end_date A stored end date.
+ * @return bool False when empty or unreadable.
+ */
+function end_date_has_passed( string $end_date ): bool {
+    $end = local_date( $end_date );
+    return $end && $end->format( 'Y-m-d' ) < site_today();
+}
+
+/**
+ * Check if a membership is currently active: through its end date (#93).
  *
  * @since 1.0.0
  *
  * @param string $expiration_date The expiration date (Y-m-d).
- * @return bool Whether the membership is active.
+ * @return bool Whether the membership is active. False with no end date.
  */
 function is_membership_active( string $expiration_date ): bool {
-    if ( empty( $expiration_date ) ) {
-        return false;
-    }
+    return null !== local_date( $expiration_date ) && ! end_date_has_passed( $expiration_date );
+}
 
-    $expiration = strtotime( $expiration_date );
-    if ( false === $expiration ) {
-        return false;
-    }
-
-    return $expiration >= strtotime( 'today' );
+/**
+ * Whether a campaign is running: through its end date, or always with none.
+ *
+ * @param string $end_date The campaign's end date (Y-m-d), or ''.
+ * @return bool
+ */
+function is_campaign_active( string $end_date ): bool {
+    return '' === trim( $end_date ) || ! end_date_has_passed( $end_date );
 }
 
 /**
@@ -344,23 +374,13 @@ function is_membership_active( string $expiration_date ): bool {
  * @return bool Whether the membership is expiring soon.
  */
 function is_membership_expiring_soon( string $expiration_date, int $days_threshold = 30 ): bool {
-    if ( empty( $expiration_date ) ) {
-        return false;
-    }
-
-    $expiration = strtotime( $expiration_date );
-    if ( false === $expiration ) {
-        return false;
-    }
-
-    $today    = strtotime( 'today' );
-    $soon     = strtotime( "+{$days_threshold} days" );
-
-    return $expiration >= $today && $expiration <= $soon;
+    return is_membership_active( $expiration_date ) && get_days_until( $expiration_date ) <= $days_threshold;
 }
 
 /**
- * Get days until a date.
+ * Days from today to a date, in the site's time zone (#93).
+ *
+ * 0 on the date itself, 1 the day before, negative once it has passed.
  *
  * @since 1.0.0
  *
@@ -368,19 +388,13 @@ function is_membership_expiring_soon( string $expiration_date, int $days_thresho
  * @return int Days until the date (negative if past).
  */
 function get_days_until( string $target_date ): int {
-    if ( empty( $target_date ) ) {
+    $target = local_date( $target_date );
+    if ( ! $target ) {
         return 0;
     }
 
-    $target = strtotime( $target_date );
-    if ( false === $target ) {
-        return 0;
-    }
-
-    $today = strtotime( 'today' );
-    $diff  = $target - $today;
-
-    return (int) floor( $diff / DAY_IN_SECONDS );
+    $today = new \DateTimeImmutable( site_today(), wp_timezone() );
+    return (int) $today->diff( $target->setTime( 0, 0 ) )->format( '%r%a' );
 }
 
 /**
@@ -841,6 +855,40 @@ function donor_can_be_emailed( int $donor_id ): bool {
         return false;
     }
     return (bool) is_email( (string) get_post_meta( $donor_id, '_skdon_email', true ) );
+}
+
+/**
+ * Whether a donor wants renewal reminders. They do until they turn them off.
+ *
+ * The canonical key is `_skdon_communication_preferences`;
+ * `_skdon_email_preferences` is read for older rows.
+ *
+ * @param int $donor_id Donor post ID.
+ * @return bool
+ */
+function donor_wants_renewal_reminders( int $donor_id ): bool {
+    $prefs = get_post_meta( $donor_id, '_skdon_communication_preferences', true );
+    if ( ! is_array( $prefs ) ) {
+        $prefs = get_post_meta( $donor_id, '_skdon_email_preferences', true );
+    }
+    return ! ( is_array( $prefs ) && isset( $prefs['renewal_reminders'] ) && ! $prefs['renewal_reminders'] );
+}
+
+/**
+ * Turn a donor's renewal reminders on or off (#93), keeping their other
+ * communication preferences.
+ *
+ * @param int  $donor_id Donor post ID.
+ * @param bool $on       Whether to send them.
+ */
+function set_donor_renewal_reminders( int $donor_id, bool $on ): void {
+    $prefs = get_post_meta( $donor_id, '_skdon_communication_preferences', true );
+    if ( ! is_array( $prefs ) ) {
+        $legacy = get_post_meta( $donor_id, '_skdon_email_preferences', true );
+        $prefs  = is_array( $legacy ) ? $legacy : [];
+    }
+    $prefs['renewal_reminders'] = $on;
+    update_post_meta( $donor_id, '_skdon_communication_preferences', $prefs );
 }
 
 /**
@@ -1526,18 +1574,22 @@ function get_donation_page_url(): string {
 /**
  * Resolve the permalink of the admin-selected membership page.
  *
- * Same empty-string contract as {@see get_donation_page_url()}.
+ * With no page chosen, the membership product's own page, which shows the
+ * same membership form. The renewal reminder links here (#90).
  *
  * @since 1.1.2
+ * @since 4.2.0 Falls back to the membership product's page.
  *
- * @return string Permalink, or empty string when unset.
+ * @return string Permalink, or empty string when there is neither.
  */
 function get_membership_page_url(): string {
     $page_id = (int) Settings::get( 'membership_page', 0 );
-    if ( $page_id <= 0 ) {
-        return '';
+    $url     = $page_id > 0 ? get_permalink( $page_id ) : false;
+    if ( ! $url ) {
+        $product_id = (int) get_option( 'skdon_membership_product_id', 0 );
+        $url        = $product_id > 0 && 'publish' === get_post_status( $product_id ) ? get_permalink( $product_id ) : false;
     }
-    return (string) ( get_permalink( $page_id ) ?: '' );
+    return (string) ( $url ?: '' );
 }
 
 /**

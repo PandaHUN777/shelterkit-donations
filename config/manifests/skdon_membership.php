@@ -676,7 +676,10 @@ return [
 		'membership-renewal' => [
 			'title'         => 'Membership Renewal Reminder',
 			'description'   => 'Sent when membership is expiring soon',
-			'trigger_hook'  => 'starter_shelter_membership_expiring',
+			// No trigger_hook: Cron\Renewal_Reminder::send() sends it, for the
+			// daily reminders and the Memberships list alike, so it can say
+			// whether it went (#90). It still fires
+			// starter_shelter_membership_expiring afterwards, for other code.
 			'trigger_args'  => [
 				'membership_id' => [ 'type' => 'integer' ],
 				'donor_id'      => [ 'type' => 'integer' ],

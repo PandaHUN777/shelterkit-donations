@@ -334,11 +334,8 @@ class List_Columns {
 
             case 'status':
                 $end_date = $membership['end_date'] ?? '';
-                $is_active = ! empty( $end_date ) && strtotime( $end_date ) >= time();
-
-                if ( $is_active ) {
-                    $days_left = ceil( ( strtotime( $end_date ) - time() ) / DAY_IN_SECONDS );
-                    if ( $days_left <= 30 ) {
+                if ( Helpers\is_membership_active( (string) $end_date ) ) {
+                    if ( Helpers\get_days_until( (string) $end_date ) <= 30 ) {
                         echo '<span class="sd-badge sd-badge--warning">' . esc_html__( 'Expiring Soon', 'shelterkit-donations' ) . '</span>';
                     } else {
                         echo '<span class="sd-badge sd-badge--success">' . esc_html__( 'Active', 'shelterkit-donations' ) . '</span>';
@@ -352,8 +349,7 @@ class List_Columns {
                 $end_date = $membership['end_date'] ?? '';
                 if ( $end_date ) {
                     $formatted = Helpers\format_date( $end_date );
-                    $is_past = strtotime( $end_date ) < time();
-                    $class = $is_past ? 'sd-date--expired' : '';
+                    $class     = Helpers\end_date_has_passed( (string) $end_date ) ? 'sd-date--expired' : '';
                     echo '<span class="' . esc_attr( $class ) . '">' . esc_html( $formatted ) . '</span>';
                 } else {
                     echo '—';

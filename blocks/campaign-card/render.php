@@ -98,7 +98,7 @@ if ( ! $prog_data || is_wp_error( $prog_data ) ) {
         'remaining'           => $goal,
         'remaining_formatted' => Helpers\format_currency( $goal ),
         'end_date'            => $end_date,
-        'is_active'           => ! $end_date || strtotime( $end_date ) >= time(),
+        'is_active'           => Helpers\is_campaign_active( (string) $end_date ),
     ];
 }
 

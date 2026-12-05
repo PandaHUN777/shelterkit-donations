@@ -245,7 +245,7 @@ class CSV_Exporter {
 			// Special: active_status for memberships.
 			if ( 'active_status' === $computed_key ) {
 				$end_date = $entity['end_date'] ?? '';
-				return ( ! empty( $end_date ) && strtotime( $end_date ) >= time() )
+				return \Starter_Shelter\Helpers\is_membership_active( (string) $end_date )
 					? 'Active'
 					: 'Expired';
 			}

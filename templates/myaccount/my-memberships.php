@@ -11,6 +11,7 @@
  * @var array $active_memberships  Hydrated active memberships.
  * @var array $expired_memberships Hydrated past memberships.
  * @var bool  $list_publicly       Whether the member is currently listed on the public wall.
+ * @var bool  $renewal_reminders   Whether the member gets renewal reminders (#93).
  */
 
 namespace Starter_Shelter\WooCommerce;
@@ -37,10 +38,27 @@ defined( 'ABSPATH' ) || exit;
         </form>
     </div>
 
+    <div class="sd-reminders-pref">
+        <h3><?php esc_html_e( 'Renewal Reminders', 'shelterkit-donations' ); ?></h3>
+        <form method="post" class="sd-reminders-form">
+            <?php wp_nonce_field( 'skdon_account_reminders', 'skdon_reminders_nonce' ); ?>
+            <input type="hidden" name="sd_account_action" value="renewal_reminders">
+            <label class="sd-recognition-toggle">
+                <input type="checkbox" name="skdon_renewal_reminders" value="1" <?php checked( $renewal_reminders ?? true ); ?>>
+                <?php esc_html_e( 'Email me before my membership ends', 'shelterkit-donations' ); ?>
+            </label>
+            <p class="sd-recognition-help">
+                <?php esc_html_e( 'A reminder comes a few weeks before your membership ends, so you can renew in time.', 'shelterkit-donations' ); ?>
+            </p>
+            <button type="submit" class="button"><?php esc_html_e( 'Save preference', 'shelterkit-donations' ); ?></button>
+        </form>
+    </div>
+
     <h3><?php esc_html_e( 'Active Memberships', 'shelterkit-donations' ); ?></h3>
 		<?php
 		foreach ( $active_memberships as $m ) :
-			$m_days = (int) ( ( strtotime( $m['end_date'] ) - time() ) / DAY_IN_SECONDS );
+			// Days to the end date, its last day, in the site's time zone (#93).
+			$m_days     = Helpers\get_days_until( (string) ( $m['end_date'] ?? '' ) );
 			$m_expiring = $m_days >= 0 && $m_days <= 30;
 			?>
     <div class="sd-membership-card sd-active <?php echo $m_expiring ? 'sd-expiring' : ''; ?>">
@@ -50,11 +68,15 @@ defined( 'ABSPATH' ) || exit;
                 <?php if ( $m_expiring ) : ?>
                     <span class="sd-expiry-warning">
                         <?php
-                        echo esc_html( sprintf(
-                            /* translators: %d: number of days remaining */
-                            _n( 'Expires in %d day', 'Expires in %d days', $m_days, 'shelterkit-donations' ),
-                            $m_days
-                        ) );
+                        if ( 0 === $m_days ) {
+                            esc_html_e( 'Expires today', 'shelterkit-donations' );
+                        } else {
+                            echo esc_html( sprintf(
+                                /* translators: %d: number of days remaining */
+                                _n( 'Expires in %d day', 'Expires in %d days', $m_days, 'shelterkit-donations' ),
+                                $m_days
+                            ) );
+                        }
                         ?>
                     </span>
                 <?php else : ?>
@@ -72,17 +94,6 @@ defined( 'ABSPATH' ) || exit;
 					?>
             <a href="<?php echo esc_url( $renew_url ); ?>" class="button"><?php esc_html_e( 'Renew', 'shelterkit-donations' ); ?></a>
 				<?php endif; ?>
-
-            <form method="post" class="sd-auto-renew-form">
-                <?php wp_nonce_field( 'sd_membership_action', 'sd_membership_nonce' ); ?>
-                <input type="hidden" name="sd_account_action" value="toggle_auto_renew">
-                <input type="hidden" name="membership_id" value="<?php echo esc_attr( (string) ( $m['id'] ?? 0 ) ); ?>">
-                <label class="sd-auto-renew-toggle">
-                    <input type="checkbox" name="auto_renew" value="1" <?php checked( ! empty( $m['auto_renew'] ) ); ?> onchange="this.form.submit()">
-                    <?php esc_html_e( 'Automatic renewal', 'shelterkit-donations' ); ?>
-                </label>
-                <noscript><button type="submit" class="button button-small"><?php esc_html_e( 'Save', 'shelterkit-donations' ); ?></button></noscript>
-            </form>
 
             <form method="post" class="sd-cancel-form" onsubmit="return confirm('<?php echo esc_js( __( 'Cancel this membership? This cannot be undone.', 'shelterkit-donations' ) ); ?>');">
                 <?php wp_nonce_field( 'sd_membership_action', 'sd_membership_nonce' ); ?>

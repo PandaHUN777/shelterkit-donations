@@ -306,8 +306,8 @@ class My_Account {
             case 'cancel_membership':
                 self::handle_cancel_membership( $donor_id );
                 break;
-            case 'toggle_auto_renew':
-                self::handle_toggle_auto_renew( $donor_id );
+            case 'renewal_reminders':
+                self::handle_renewal_reminders( $donor_id );
                 break;
             case 'update_profile':
                 self::handle_update_profile( $donor_id );
@@ -441,33 +441,26 @@ class My_Account {
     }
 
     /**
-     * Toggle auto-renew on one of the current user's own memberships.
+     * Turn the current member's renewal reminders on or off (#93), then
+     * redirect (PRG).
      *
      * @param int $donor_id Current user's donor ID.
      */
-    private static function handle_toggle_auto_renew( int $donor_id ): void {
-        if ( ! self::verify_action_nonce( 'sd_membership_nonce', 'sd_membership_action' ) ) {
+    private static function handle_renewal_reminders( int $donor_id ): void {
+        if ( ! self::verify_action_nonce( 'skdon_reminders_nonce', 'skdon_account_reminders' ) ) {
             return;
         }
 
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce verified by verify_action_nonce(), and current_user_owns_membership() is checked before any mutation.
-        $membership_id = isset( $_POST['membership_id'] ) ? absint( wp_unslash( $_POST['membership_id'] ) ) : 0;
-
-        if ( ! self::current_user_owns_membership( $membership_id, $donor_id ) ) {
-            wc_add_notice( __( 'That membership could not be found on your account.', 'shelterkit-donations' ), 'error' );
-            self::redirect_to_memberships();
-            return;
-        }
-
-        $on = ! empty( $_POST['auto_renew'] );
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce verified by verify_action_nonce() on the first line of this handler.
+        $on = ! empty( $_POST['skdon_renewal_reminders'] );
         // phpcs:enable WordPress.Security.NonceVerification.Missing
-        update_post_meta( $membership_id, '_skdon_auto_renew', $on );
+        Helpers\set_donor_renewal_reminders( $donor_id, $on );
 
-        wc_add_notice(
-            $on
-                ? __( 'Automatic renewal is now on for this membership.', 'shelterkit-donations' )
-                : __( 'Automatic renewal is now off for this membership.', 'shelterkit-donations' )
-        );
+        if ( $on ) {
+            wc_add_notice( __( 'Saved. We\'ll email you before your membership ends.', 'shelterkit-donations' ) );
+        } else {
+            wc_add_notice( __( 'Saved. We won\'t send you renewal reminders.', 'shelterkit-donations' ) );
+        }
 
         self::redirect_to_memberships();
     }
@@ -837,6 +830,7 @@ class My_Account {
             'active_memberships'  => $active,
             'expired_memberships' => $expired,
             'list_publicly'       => self::is_listed_publicly( $donor_id ),
+            'renewal_reminders'   => Helpers\donor_wants_renewal_reminders( $donor_id ),
         ] );
     }
 
@@ -1133,16 +1127,15 @@ class My_Account {
 .sd-stat-value { display: block; font-size: 1.8em; font-weight: bold; color: #1e1e1e; }
 .sd-stat-label { display: block; color: #666; margin-top: 5px; }
 
-/* Public recognition preference */
-.sd-recognition-pref { background: #f8f8f8; padding: 20px; margin: 0 0 24px; border-radius: 4px; }
-.sd-recognition-pref h3 { margin-top: 0; }
+/* Public recognition and renewal reminder preferences */
+.sd-recognition-pref, .sd-reminders-pref { background: #f8f8f8; padding: 20px; margin: 0 0 24px; border-radius: 4px; }
+.sd-recognition-pref h3, .sd-reminders-pref h3 { margin-top: 0; }
 .sd-recognition-toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
 .sd-recognition-help { color: #666; margin: 6px 0 12px; font-size: 0.9em; }
 
-/* Membership self-service actions (renew / auto-renew / cancel) */
+/* Membership self-service actions (renew / cancel) */
 .sd-membership-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
 .sd-membership-actions form { margin: 0; }
-.sd-auto-renew-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9em; cursor: pointer; }
 .sd-cancel-btn { color: #b32d2e; }
 
 /* Contact details edit form */

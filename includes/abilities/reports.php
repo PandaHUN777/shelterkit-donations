@@ -841,7 +841,7 @@ function campaign_progress( array $input ): array|WP_Error {
         'progress'            => $progress,
         'remaining'           => $remaining,
         'remaining_formatted' => $remaining_formatted,
-        'is_active'           => ! $end_date || strtotime( $end_date ) >= time(),
+        'is_active'           => Helpers\is_campaign_active( (string) $end_date ),
     ];
 }
 
@@ -953,7 +953,6 @@ function campaigns_progress( array $input = [] ): array {
         $members_by_id[ (int) $r->term_id ] = (int) $r->member_count;
     }
 
-    $now       = time();
     $campaigns = [];
 
     foreach ( $campaign_ids as $cid ) {
@@ -983,7 +982,7 @@ function campaigns_progress( array $input = [] ): array {
         $primary   = 'donation_drive' === $type ? $raised : (float) $member_count;
         $progress  = $goal > 0 ? min( 100.0, round( ( $primary / $goal ) * 100, 1 ) ) : 0.0;
         $remaining = max( 0.0, $goal - $primary );
-        $is_active = ! $end_date || strtotime( $end_date ) >= $now;
+        $is_active = Helpers\is_campaign_active( (string) $end_date );
 
         if ( ! $include_ended && ! $is_active ) {
             continue;

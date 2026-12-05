@@ -307,7 +307,7 @@ function format_campaign( \WP_Term $term ): array {
     ", $term->term_id ) );
 
     $progress = $goal > 0 ? min( 100, ( $raised / $goal ) * 100 ) : 0;
-    $is_active = ! $end_date || strtotime( $end_date ) >= time();
+    $is_active = Helpers\is_campaign_active( (string) $end_date );
 
     return [
         'id'                  => $term->term_id,
@@ -325,7 +325,7 @@ function format_campaign( \WP_Term $term ): array {
         'donor_count'         => $donors,
         'end_date'            => $end_date ?: null,
         'end_date_formatted'  => $end_date ? Helpers\format_date( $end_date ) : null,
-        'days_remaining'      => $end_date && $is_active ? max( 0, (int) ( ( strtotime( $end_date ) - time() ) / DAY_IN_SECONDS ) ) : null,
+        'days_remaining'      => $end_date && $is_active ? max( 0, Helpers\get_days_until( (string) $end_date ) ) : null,
         'is_active'           => $is_active,
     ];
 }
