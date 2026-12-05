@@ -48,10 +48,11 @@ echo "----------------------------------------\n";
 echo esc_html__( 'TOTAL TAX-DEDUCTIBLE AMOUNT:', 'shelterkit-donations' ) . ' ' . esc_html( $summary['grand_formatted'] ?? '$0.00' ) . "\n";
 echo "----------------------------------------\n\n";
 
-if ( ! empty( $summary['donations']['by_allocation'] ) ) {
+// One row per fund, as shelter-reports/annual-summary gives them (#94).
+if ( ! empty( $summary['by_allocation'] ) ) {
     echo '= ' . esc_html__( 'Donations by Purpose', 'shelterkit-donations' ) . " =\n\n";
-    foreach ( $summary['donations']['by_allocation'] as $allocation => $amount ) {
-        echo esc_html( Helpers\get_allocation_label( $allocation ) ) . ': ' . esc_html( Helpers\format_currency( $amount ) ) . "\n";
+    foreach ( $summary['by_allocation'] as $row ) {
+        echo esc_html( (string) ( $row['label'] ?? '' ) ) . ': ' . esc_html( Helpers\format_currency( (float) ( $row['amount'] ?? 0 ) ) ) . "\n";
     }
     echo "\n";
 }

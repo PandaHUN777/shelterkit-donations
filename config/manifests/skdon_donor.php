@@ -333,10 +333,11 @@ return [
 		'donor-annual-summary' => [
 			'title'         => 'Annual Giving Summary',
 			'description'   => 'Annual summary of donations for tax purposes',
-			'trigger_hook'  => 'starter_shelter_annual_summary',
-			// trigger_args shape matches what the producer at
-			// Quick_Actions::handle_send_statement now fires, which is
-			// the output of `wp_get_ability('shelter-reports/annual-summary')`.
+			// No trigger_hook: the statement is sent only on request, through
+			// Helpers\send_annual_statement(), which can then say why it
+			// wasn't sent (#94). trigger_args is the shape that helper
+			// passes, the output of the shelter-reports/annual-summary
+			// ability.
 			// Properties declared here are only those the placeholders
 			// reference; the template reads additional paths
 			// (memorials, memberships, by_allocation, etc.) directly

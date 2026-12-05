@@ -204,48 +204,79 @@ class Quick_Actions {
     }
 
     /**
-     * Handle sending annual statement to donor.
+     * Send Statement, on one donor: email their giving statement.
+     *
+     * Sends the year the link names, or else the last completed one. Until
+     * #94 it always sent the current year, so a statement sent in January
+     * covered a year that had barely begun, and it reported "sent" whether
+     * or not an email went.
      */
     public static function handle_send_statement(): void {
-        $donor_id = absint( $_GET['id'] ?? 0 );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the ID names the nonce checked next.
+        $donor_id = isset( $_GET['id'] ) ? max( 0, (int) $_GET['id'] ) : 0;
 
         check_admin_referer( 'sd_send_statement_' . $donor_id );
 
-        if ( ! current_user_can( 'manage_options' ) || ! $donor_id ) {
+        if ( ! current_user_can( 'manage_options' ) || ! $donor_id || 'skdon_donor' !== get_post_type( $donor_id ) ) {
             wp_die( esc_html__( 'Invalid request.', 'shelterkit-donations' ) );
         }
 
-        $donor = Entity_Hydrator::get( 'skdon_donor', $donor_id );
-        if ( ! $donor ) {
-            wp_die( esc_html__( 'Donor not found.', 'shelterkit-donations' ) );
-        }
+        // A year that has begun, if the link names one. The row action
+        // always does, so the year its label shows is the year that goes
+        // out, even when the list was loaded before midnight on 31 December.
+        $asked = isset( $_GET['year'] ) ? (int) $_GET['year'] : 0;
+        $year  = $asked >= 1900 && $asked <= (int) wp_date( 'Y' ) ? $asked : Helpers\statement_year();
 
-        // Compute the annual giving summary via the shelter-reports ability.
-        // The email's `donor-annual-summary` declares this shape in its
-        // trigger_args; firing with a matching summary lets placeholders
-        // resolve cleanly at runtime.
-        $year     = (int) wp_date( 'Y' );
-        $summary  = [
-            'grand_formatted' => Helpers\format_currency( 0 ),
-            'donations'       => [ 'count' => 0, 'formatted' => Helpers\format_currency( 0 ) ],
+        $sent = Helpers\send_annual_statement( $donor_id, $year );
+
+        $args = [
+            'post_type'   => 'skdon_donor',
+            'sd_count'    => 1,
+            'skdon_year'  => $year,
+            'skdon_donor' => $donor_id,
         ];
+        $args += is_wp_error( $sent )
+            ? [ 'sd_action' => 'statement_not_sent', 'skdon_reason' => $sent->get_error_code() ]
+            : [ 'sd_action' => 'statement_sent' ];
 
-        $ability = wp_get_ability( 'shelter-reports/annual-summary' );
-        if ( $ability ) {
-            $result = $ability->execute( [ 'donor_id' => $donor_id, 'year' => $year ] );
-            if ( is_array( $result ) ) {
-                $summary = $result;
-            }
+        wp_safe_redirect( add_query_arg( $args, admin_url( 'edit.php' ) ) );
+        exit;
+    }
+
+    /**
+     * The notice after Send Statement: which year went to whom, or why
+     * nothing did.
+     *
+     * @param string $action statement_sent or statement_not_sent.
+     */
+    private static function statement_notice( string $action ): void {
+        $year  = (int) Helpers\query_param( 'skdon_year' );
+        $donor = (string) get_post_field( 'post_title', (int) Helpers\query_param( 'skdon_donor' ), 'raw' );
+        if ( '' === $donor ) {
+            $donor = __( 'The donor', 'shelterkit-donations' );
         }
 
-        do_action( 'starter_shelter_annual_summary', $donor_id, $year, $summary );
+        if ( 'statement_sent' === $action ) {
+            printf(
+                '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+                /* translators: 1: a year, 2: donor name. */
+                esc_html( sprintf( __( 'The %1$d giving statement was sent to %2$s.', 'shelterkit-donations' ), $year, $donor ) )
+            );
+            return;
+        }
 
-        wp_safe_redirect( add_query_arg( [
-            'post_type' => 'skdon_donor',
-            'sd_action' => 'statement_sent',
-            'sd_count'  => 1,
-        ], admin_url( 'edit.php' ) ) );
-        exit;
+        $reasons = [
+            /* translators: 1: donor name, 2: a year. */
+            'no_gifts'       => sprintf( __( '%1$s has no gifts recorded in %2$d, so no statement was sent.', 'shelterkit-donations' ), $donor, $year ),
+            /* translators: %s: donor name. */
+            'no_donor_email' => sprintf( __( '%s has no email address, so no statement was sent.', 'shelterkit-donations' ), $donor ),
+            'email_disabled' => __( 'No statement was sent: the Annual Giving Summary email is turned off under WooCommerce → Settings → Emails.', 'shelterkit-donations' ),
+        ];
+        /* translators: %d: a year. */
+        $unknown = sprintf( __( 'The %d giving statement could not be sent. Check that the Annual Giving Summary email is turned on under WooCommerce → Settings → Emails, and that the site can send email.', 'shelterkit-donations' ), $year );
+        $message = $reasons[ sanitize_key( Helpers\query_param( 'skdon_reason' ) ) ] ?? $unknown;
+
+        printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( $message ) );
     }
 
     /**
@@ -572,6 +603,11 @@ class Quick_Actions {
             return;
         }
 
+        if ( in_array( $action, [ 'statement_sent', 'statement_not_sent' ], true ) ) {
+            self::statement_notice( $action );
+            return;
+        }
+
         $messages = [
             /* translators: %d: number of renewal reminders sent. */
             'reminder_sent'       => _n( '%d renewal reminder sent.', '%d renewal reminders sent.', $count, 'shelterkit-donations' ),
@@ -584,7 +620,6 @@ class Quick_Actions {
             'family_notified'     => __( 'Family notification sent.', 'shelterkit-donations' ),
             /* translators: %d: number of family notifications sent. */
             'families_notified'   => _n( '%d family notification sent.', '%d family notifications sent.', $count, 'shelterkit-donations' ),
-            'statement_sent'      => __( 'Annual statement sent.', 'shelterkit-donations' ),
             'receipt_sent'        => __( 'Donation receipt sent.', 'shelterkit-donations' ),
             /* translators: %d: number of receipts sent. */
             'receipts_sent'       => _n( '%d receipt sent.', '%d receipts sent.', $count, 'shelterkit-donations' ),

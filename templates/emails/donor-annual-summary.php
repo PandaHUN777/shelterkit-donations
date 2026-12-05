@@ -95,10 +95,11 @@ do_action( 'woocommerce_email_header', $heading, $email );
         </tr>
     </thead>
     <tbody>
-        <?php foreach ( $summary['by_allocation'] as $allocation => $amount ) : ?>
+        <?php // One row per fund, as shelter-reports/annual-summary gives them (#94). ?>
+        <?php foreach ( $summary['by_allocation'] as $row ) : ?>
         <tr>
-            <td style="padding: 10px;"><?php echo esc_html( Helpers\get_allocation_label( $allocation ) ); ?></td>
-            <td style="padding: 10px; text-align: right;"><?php echo esc_html( Helpers\format_currency( $amount ) ); ?></td>
+            <td style="padding: 10px;"><?php echo esc_html( (string) ( $row['label'] ?? '' ) ); ?></td>
+            <td style="padding: 10px; text-align: right;"><?php echo esc_html( Helpers\format_currency( (float) ( $row['amount'] ?? 0 ) ) ); ?></td>
         </tr>
         <?php endforeach; ?>
     </tbody>
