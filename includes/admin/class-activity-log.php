@@ -51,7 +51,7 @@ class Activity_Log {
      *
      * @var string
      */
-    private const PAGE_SLUG = 'shelterkit-donations-activity';
+    public const PAGE_SLUG = 'shelterkit-donations-activity';
 
     /**
      * Closed enumeration of category keys emitted by log_X methods.
@@ -1643,6 +1643,7 @@ class Activity_Log {
             'product_repair'    => __( 'Product Sync repair', 'shelterkit-donations' ),
             'reprocess_order'   => __( 'Reprocess order', 'shelterkit-donations' ),
             'renewal_reminders' => __( 'Renewal reminders', 'shelterkit-donations' ),
+            'annual_statements' => __( 'Year-end giving statements', 'shelterkit-donations' ),
         ];
         $name = $names[ $kind ] ?? $kind;
 
@@ -1690,6 +1691,9 @@ class Activity_Log {
             case 'renewal_reminders':
                 /* translators: 1: reminders sent; 2: memberships skipped; 3: the end date they share. */
                 return sprintf( __( 'Renewal reminders: %1$d sent, %2$d skipped (memberships ending %3$s)', 'shelterkit-donations' ), $n( 'sent' ), $n( 'skipped' ), (string) ( $d['end_date'] ?? '' ) );
+            case 'annual_statements':
+                /* translators: 1: a year; 2: statements sent; 3: donors skipped; 4: statements that failed. */
+                return sprintf( __( 'Year-end giving statements for %1$d: %2$d sent, %3$d skipped, %4$d failed', 'shelterkit-donations' ), (int) ( $d['year'] ?? 0 ), $n( 'sent' ), $n( 'skipped' ), $n( 'failed' ) );
         }
 
         /* translators: %s: tool name. */

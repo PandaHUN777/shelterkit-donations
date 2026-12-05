@@ -736,11 +736,96 @@ function send_annual_statement( int $donor_id, int $year ): bool|\WP_Error {
         );
     }
 
-    return send_record_email( 'donor-annual-summary', [
+    $sent = send_record_email( 'donor-annual-summary', [
         'donor_id' => $donor_id,
         'year'     => $year,
         'summary'  => $summary,
     ] );
+
+    if ( true === $sent ) {
+        $years          = get_post_meta( $donor_id, '_skdon_statements_sent', true );
+        $years          = is_array( $years ) ? $years : [];
+        $years[ $year ] = current_time( 'mysql' );
+        update_post_meta( $donor_id, '_skdon_statements_sent', $years );
+    }
+
+    return $sent;
+}
+
+/**
+ * When a donor's giving statement for a year was sent, by any path.
+ *
+ * Sending everyone's statements skips a donor who already has theirs.
+ *
+ * @param int $donor_id Donor post ID.
+ * @param int $year     The year the statement covers.
+ * @return string The local date and time it was sent, or '' if it hasn't been.
+ */
+function statement_sent_on( int $donor_id, int $year ): string {
+    $years = get_post_meta( $donor_id, '_skdon_statements_sent', true );
+    return is_array( $years ) ? (string) ( $years[ $year ] ?? '' ) : '';
+}
+
+/**
+ * The gifts a giving statement counts for one year, by kind: donations and
+ * memorials by the day they were given, memberships by the day they began.
+ *
+ * The statement itself (shelter-reports/annual-summary) and sending
+ * everyone's statements both read these, so they agree on who gave.
+ *
+ * @param int $year     A calendar year.
+ * @param int $donor_id One donor's gifts, or 0 for everyone's.
+ * @return array{donations: \Starter_Shelter\Core\Query, memorials: \Starter_Shelter\Core\Query, memberships: \Starter_Shelter\Core\Query}
+ */
+function statement_gift_queries( int $year, int $donor_id = 0 ): array {
+    $from    = sprintf( '%04d-01-01', $year );
+    $to      = sprintf( '%04d-12-31', $year );
+    $queries = [
+        'donations'   => \Starter_Shelter\Core\Query::for( 'skdon_donation' )->whereDateBetween( 'donation_date', $from, $to ),
+        'memorials'   => \Starter_Shelter\Core\Query::for( 'skdon_memorial' )->whereDateBetween( 'donation_date', $from, $to ),
+        'memberships' => \Starter_Shelter\Core\Query::for( 'skdon_membership' )->whereDateBetween( 'start_date', $from, $to ),
+    ];
+    if ( $donor_id > 0 ) {
+        foreach ( $queries as $query ) {
+            $query->where( 'donor_id', $donor_id );
+        }
+    }
+    return $queries;
+}
+
+/**
+ * Every donor who gave in a year: each one a giving statement for that year
+ * would list gifts for.
+ *
+ * @param int $year A calendar year.
+ * @return int[] Published donor post IDs, ascending.
+ */
+function statement_donor_ids( int $year ): array {
+    $gift_ids = [];
+    foreach ( statement_gift_queries( $year ) as $query ) {
+        $gift_ids = array_merge( $gift_ids, array_map( 'intval', $query->pluckIds() ) );
+    }
+    if ( ! $gift_ids ) {
+        return [];
+    }
+
+    update_meta_cache( 'post', $gift_ids );
+    $donor_ids = [];
+    foreach ( $gift_ids as $gift_id ) {
+        $donor_id = (int) get_post_meta( $gift_id, '_skdon_donor_id', true );
+        if ( $donor_id > 0 ) {
+            $donor_ids[ $donor_id ] = true;
+        }
+    }
+
+    $donor_ids = array_keys( $donor_ids );
+    _prime_post_caches( $donor_ids, false, true );
+    $donor_ids = array_values( array_filter(
+        $donor_ids,
+        static fn ( int $id ): bool => 'skdon_donor' === get_post_type( $id ) && 'publish' === get_post_status( $id )
+    ) );
+    sort( $donor_ids );
+    return $donor_ids;
 }
 
 /**

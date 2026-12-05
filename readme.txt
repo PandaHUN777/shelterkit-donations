@@ -79,6 +79,12 @@ For Square, use Import Donations from Square with Square's Item Detail export (R
 * Each gift gets the customer's name, or the shared Anonymous donor, and Square's Transaction ID, so importing overlapping exports adds each sale once.
 * A campaign name adds every gift in the file to that campaign, such as the event they were taken at.
 
+= How do I send donors their year-end giving statements? =
+
+Use Send Year-End Statements on the Donors list. Choose the year, and the screen says how many donors gave that year, how many already have their statement and how many have no email address. Then send. The statements go out in the background through WooCommerce's scheduler, a few at a time, so you can leave the page.
+
+Each donor is sent one statement for a year, so sending again later reaches only donors who don't have theirs yet, such as a new donor whose gift was entered late. To send a donor theirs again, for example after adding a gift they made that year, use Send Statement on that donor's row. Donors can also print their own from My Account.
+
 = Does uninstalling delete my data? =
 
 No — uninstall preserves all data by default. Deletion is an explicit opt-in, and the admin tools include a full-backup CSV ZIP export you can take first.

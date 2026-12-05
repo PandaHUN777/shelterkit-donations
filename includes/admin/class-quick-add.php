@@ -57,6 +57,7 @@ abstract class Quick_Add {
 
 	public static function init(): void {
 		add_action( 'admin_menu', [ static::class, 'register_page' ] );
+		add_action( 'admin_head', [ static::class, 'hide_menu_entry' ] );
 		add_action( 'load-edit.php', [ static::class, 'add_list_button' ] );
 		add_filter( 'parent_file', [ static::class, 'parent_file' ] );
 		add_filter( 'submenu_file', [ static::class, 'submenu_file' ] );
@@ -197,10 +198,16 @@ abstract class Quick_Add {
 
 	/**
 	 * A page with no menu entry of its own: the record type's list links to it.
+	 *
+	 * It is registered under ShelterKit Donations, and hide_menu_entry() takes
+	 * its entry out before the menu is drawn. A page registered with no parent
+	 * sits in the menu under '', and as the menu is drawn WordPress finds it
+	 * there and sets the parent to '', undoing the parent_file filter, so the
+	 * ShelterKit Donations menu showed closed on the screen.
 	 */
 	public static function register_page(): void {
 		$hook = add_submenu_page(
-			'',
+			Menu::MENU_SLUG,
 			static::title(),
 			static::title(),
 			self::CAP,
@@ -210,6 +217,14 @@ abstract class Quick_Add {
 		if ( $hook ) {
 			add_action( 'load-' . $hook, [ static::class, 'load' ] );
 		}
+	}
+
+	/**
+	 * Take the screen's entry out of the menu before the menu is drawn. The
+	 * request has already found the screen through it.
+	 */
+	public static function hide_menu_entry(): void {
+		remove_submenu_page( Menu::MENU_SLUG, static::PAGE );
 	}
 
 	private static function on_page(): bool {

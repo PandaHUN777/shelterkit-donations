@@ -49,6 +49,13 @@ function starter_shelter_maybe_purge_current_site(): void {
     foreach ( \Starter_Shelter\Core\Stored_Names::CRON_HOOKS as $hook ) {
         wp_clear_scheduled_hook( $hook );
     }
+    // Work queued with WooCommerce's Action Scheduler, such as statements
+    // still being sent, when WooCommerce is here to clear it.
+    if ( function_exists( 'as_unschedule_all_actions' ) ) {
+        foreach ( \Starter_Shelter\Core\Stored_Names::QUEUED_HOOKS as $hook ) {
+            as_unschedule_all_actions( $hook );
+        }
+    }
 
     $options = get_option( 'starter_shelter_options', [] );
 
