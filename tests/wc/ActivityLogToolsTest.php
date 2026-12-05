@@ -13,6 +13,7 @@ namespace Starter_Shelter\Tests\WC;
 use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Admin\Record_Edit_Tracker;
 use Starter_Shelter\Cron\Renewal_Reminder;
+use Starter_Shelter\Helpers;
 use Starter_Shelter\WooCommerce\Order_Handler;
 use WP_Ajax_UnitTestCase;
 use WPAjaxDieContinueException;
@@ -76,14 +77,20 @@ final class ActivityLogToolsTest extends WP_Ajax_UnitTestCase {
 	}
 
 	public function test_the_days_renewal_reminders_are_one_entry(): void {
-		$donor = self::factory()->post->create( [ 'post_type' => 'skdon_donor', 'post_status' => 'publish' ] );
-		update_post_meta( $donor, '_skdon_email', 'member@example.test' );
-		$ends = wp_date( 'Y-m-d', strtotime( '+30 days' ) );
-		foreach ( [ 1, 2 ] as $i ) {
-			$membership = self::factory()->post->create( [ 'post_type' => 'skdon_membership', 'post_status' => 'publish' ] );
-			update_post_meta( $membership, '_skdon_donor_id', $donor );
-			update_post_meta( $membership, '_skdon_end_date', $ends );
-			update_post_meta( $membership, '_skdon_status', 'active' );
+		// Two members whose memberships end in 30 days, created as checkout
+		// creates them: through the ability, with no status saved. Setting
+		// a status by hand here hid #90.
+		delete_option( Renewal_Reminder::START_OPTION );
+		$ends = ( new \DateTimeImmutable( Helpers\site_today(), wp_timezone() ) )->modify( '+30 days' )->format( 'Y-m-d' );
+		$paid = ( new \DateTimeImmutable( $ends, wp_timezone() ) )->modify( '-1 year' )->format( 'Y-m-d' );
+		foreach ( [ 'one@example.test', 'two@example.test' ] as $email ) {
+			$result = wp_get_ability( 'shelter-memberships/create' )->execute( [
+				'donor_id' => Helpers\get_or_create_donor( $email, 'A Member' ),
+				'tier'     => 'single',
+				'amount'   => 45,
+				'date'     => $paid,
+			] );
+			$this->assertIsArray( $result );
 		}
 		$this->clear_log();
 
@@ -93,7 +100,7 @@ final class ActivityLogToolsTest extends WP_Ajax_UnitTestCase {
 		$visible = array_values( array_filter( $rows, static fn ( $r ) => null === $r->run_id || str_starts_with( $r->event_type, 'tool_' ) ) );
 		$this->assertCount( 1, $visible );
 		$this->assertSame( 'cron', $visible[0]->source, 'A scheduled task.' );
-		$this->assertSame( "Renewal reminders: 2 sent, 0 skipped (memberships ending {$ends})", Activity_Log::render_message( $visible[0] ) );
+		$this->assertSame( "Renewal reminders: 2 sent, 0 skipped, 0 failed (memberships ending {$ends})", Activity_Log::render_message( $visible[0] ) );
 		$this->assertCount( 2, array_filter( $rows, static fn ( $r ) => 'renewal_reminder_sent' === $r->event_type && $r->run_id === $visible[0]->run_id ) );
 
 		// A day with nothing to send writes nothing.

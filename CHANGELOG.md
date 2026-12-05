@@ -72,8 +72,61 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Donors list counts, so donors who already have theirs are skipped, and
     a send that stopped part-way can be started again to finish it. Send
     Statement on the Donors list still sends one again on request.
+- **Members can turn renewal reminders off** (#93). The daily reminders
+  already skipped a member who had, but nothing could save the setting.
+  - My Account → My Memberships has a Renewal Reminders checkbox.
+  - Each reminder ends with a "Stop renewal reminders" link, which works
+    without signing in, for members who checked out as guests and have no
+    account. It opens a page with a button; opening the link changes
+    nothing, so mail filters that check the links in a message can't turn
+    anyone's reminders off. The same page turns them back on.
+
+### Changed
+- **The "Automatic renewal" switch is gone from My Memberships** (#87).
+  Nothing renews a membership automatically: turning the switch on saved a
+  setting nothing read, and told the member renewal was on. It comes back
+  when renewal does.
 
 ### Fixed
+- **Renewal reminders are sent** (#90). No membership bought at checkout
+  ever got one. The daily job looked for memberships "not cancelled" in a
+  way that matched only memberships with a status saved, and only
+  cancelling saves one. Now:
+  - The job covers every membership ending between today and the reminder
+    period (30 days unless changed) that hasn't had a reminder, not one
+    day, so a day WP-Cron doesn't run loses no one.
+  - **The first run after updating starts from the update.** It reminds
+    members whose memberships end 30 days later, not everyone ending
+    sooner, who would otherwise all be emailed at once. Members ending
+    sooner aren't reminded, as before.
+  - A member who has already renewed, or bought another membership that
+    ends later, isn't reminded (#87). Nor is a cancelled or ended
+    membership, a member who turned reminders off, or one with no email
+    address.
+  - Send Renewal Reminder on the Memberships list, and its bulk action,
+    send through the same path as the daily job, so the job doesn't remind
+    those members a second time, and they say why a reminder wasn't sent.
+    Reminders sent from the list by earlier releases count too.
+  - A day's reminders are one Activity Log entry, which counts failures as
+    well. Reminders sent from the list are logged now too.
+  - The Renew button in the reminder goes to the Membership Page setting,
+    or the membership product's page when none is chosen. It linked to
+    `/membership/`, which a site may not have. My Account's Renew and Join
+    links use the product's page the same way.
+- **Membership and campaign end dates are read in the site's time zone**
+  (#93). An end date is the last day a membership or campaign is active,
+  as My Account's "Valid until" says. Most checks read it as midnight UTC,
+  so in US time zones a membership showed as Expired, and a campaign as
+  ended, from the evening before its last day, while east of UTC they ran
+  on into the next. My Account, the donor dashboard, the Memberships list,
+  the campaign blocks, the REST API, the reports and the CSV export now
+  agree. On a campaign's last day, Campaign Progress says "Last day", and
+  the day before, "1 day left" rather than "1 days left". My Account says
+  "Expires today".
+- For developers: `starter_shelter_membership_expiring` no longer sends the
+  reminder email; it fires after the email is sent. Send one with
+  `Cron\Renewal_Reminder::send()`, which says why when it doesn't.
+  `send_manual_reminder()` is deprecated.
 - **Send Statement on the Donors list sends the year that has ended** (#94).
   It sent the current calendar year, so a statement sent in January, when
   shelters send them, covered a year that had barely begun and showed

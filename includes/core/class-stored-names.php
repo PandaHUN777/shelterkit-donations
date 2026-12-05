@@ -72,6 +72,7 @@ final class Stored_Names {
 		'skdon_prefix_migration_report',
 		'skdon_prefix_version',
 		'skdon_products_created',
+		'skdon_reminders_start',
 		'skdon_settings_turned_on',
 		'skdon_settings_version',
 		'skdon_statement_run',

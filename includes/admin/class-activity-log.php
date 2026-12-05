@@ -1689,6 +1689,15 @@ class Activity_Log {
                 /* translators: 1: order number; 2: lines recorded now; 3: lines already recorded; 4: lines not recorded. */
                 return sprintf( __( 'Reprocessed order #%1$d: %2$d recorded, %3$d already recorded, %4$d not recorded', 'shelterkit-donations' ), (int) ( $d['order_id'] ?? 0 ), $n( 'recorded' ), $n( 'already' ), $n( 'failed' ) );
             case 'renewal_reminders':
+                // Since 4.2.0 a day's run covers a range of end dates (#90).
+                if ( isset( $d['from'], $d['to'] ) ) {
+                    if ( $d['from'] === $d['to'] ) {
+                        /* translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: the end date. */
+                        return sprintf( __( 'Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s)', 'shelterkit-donations' ), $n( 'sent' ), $n( 'skipped' ), $n( 'failed' ), (string) $d['to'] );
+                    }
+                    /* translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: first end date; 5: last end date. */
+                    return sprintf( __( 'Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s to %5$s)', 'shelterkit-donations' ), $n( 'sent' ), $n( 'skipped' ), $n( 'failed' ), (string) $d['from'], (string) $d['to'] );
+                }
                 /* translators: 1: reminders sent; 2: memberships skipped; 3: the end date they share. */
                 return sprintf( __( 'Renewal reminders: %1$d sent, %2$d skipped (memberships ending %3$s)', 'shelterkit-donations' ), $n( 'sent' ), $n( 'skipped' ), (string) ( $d['end_date'] ?? '' ) );
             case 'annual_statements':

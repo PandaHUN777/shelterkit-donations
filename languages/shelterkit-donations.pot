@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T18:07:29+00:00\n"
+"POT-Creation-Date: 2026-12-05T22:01:13+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: shelterkit-donations.php:3
 #: shelterkit-donations.php:150
-#: shelterkit-donations.php:398
+#: shelterkit-donations.php:401
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-menu.php:55
 #: includes/admin/class-menu.php:93
@@ -134,7 +134,7 @@ msgid "Join Now"
 msgstr ""
 
 #: blocks/campaign-card/render.php:277
-#: includes/woocommerce/class-my-account.php:1094
+#: includes/woocommerce/class-my-account.php:1088
 msgid "Donate Now"
 msgstr ""
 
@@ -158,15 +158,21 @@ msgstr ""
 msgid "donors"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:169
-msgid "days left"
+#: blocks/campaign-progress/render.php:166
+msgid "Last day"
 msgstr ""
 
 #: blocks/campaign-progress/render.php:173
+msgid "day left"
+msgid_plural "days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/campaign-progress/render.php:177
 msgid "Campaign ended"
 msgstr ""
 
-#: blocks/campaign-progress/render.php:183
+#: blocks/campaign-progress/render.php:187
 msgid "Goal reached! Thank you!"
 msgstr ""
 
@@ -189,14 +195,14 @@ msgstr ""
 
 #: blocks/donation-form/render.php:50
 #: includes/blocks/register-editor.php:106
-#: includes/core/helpers.php:1389
+#: includes/core/helpers.php:1437
 #: includes/rest/class-rest-controller.php:575
 msgid "General Fund"
 msgstr ""
 
 #: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:107
-#: includes/core/helpers.php:1390
+#: includes/core/helpers.php:1438
 #: includes/rest/class-rest-controller.php:576
 msgid "Medical Care"
 msgstr ""
@@ -222,7 +228,7 @@ msgid "Direct Your Gift"
 msgstr ""
 
 #: blocks/donation-form/render.php:147
-#: includes/admin/class-quick-actions.php:392
+#: includes/admin/class-quick-actions.php:380
 #: includes/woocommerce/class-cart-handler.php:542
 #: includes/woocommerce/class-cart-handler.php:576
 #: templates/emails/donation-receipt.php:58
@@ -279,15 +285,15 @@ msgstr ""
 #: templates/emails/donation-receipt.php:31
 #: templates/emails/donor-annual-summary-plain.php:23
 #: templates/emails/donor-annual-summary.php:34
-#: templates/emails/membership-renewal-plain.php:22
-#: templates/emails/membership-renewal.php:33
+#: templates/emails/membership-renewal-plain.php:23
+#: templates/emails/membership-renewal.php:34
 #: templates/emails/membership-welcome-plain.php:22
 #: templates/emails/membership-welcome.php:33
 #: templates/emails/memorial-confirmation-plain.php:23
 #: templates/emails/memorial-confirmation.php:34
 #: templates/emails/memorial-family-notification-plain.php:20
 #: templates/emails/memorial-family-notification.php:31
-#: templates/myaccount/donor-dashboard.php:40
+#: templates/myaccount/donor-dashboard.php:41
 msgid "Friend"
 msgstr ""
 
@@ -297,29 +303,29 @@ msgid "New Donor"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:172
-#: includes/admin/class-list-columns.php:515
-#: includes/admin/class-quick-actions.php:737
+#: includes/admin/class-list-columns.php:511
+#: includes/admin/class-quick-actions.php:766
 #: includes/blocks/register-stores.php:121
 msgid "Bronze"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:173
-#: includes/admin/class-list-columns.php:516
-#: includes/admin/class-quick-actions.php:738
+#: includes/admin/class-list-columns.php:512
+#: includes/admin/class-quick-actions.php:767
 #: includes/blocks/register-stores.php:122
 msgid "Silver"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:174
-#: includes/admin/class-list-columns.php:517
-#: includes/admin/class-quick-actions.php:739
+#: includes/admin/class-list-columns.php:513
+#: includes/admin/class-quick-actions.php:768
 #: includes/blocks/register-stores.php:123
 msgid "Gold"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:175
-#: includes/admin/class-list-columns.php:518
-#: includes/admin/class-quick-actions.php:740
+#: includes/admin/class-list-columns.php:514
+#: includes/admin/class-quick-actions.php:769
 #: includes/blocks/register-stores.php:124
 msgid "Platinum"
 msgstr ""
@@ -328,7 +334,7 @@ msgstr ""
 #: includes/admin/class-activity-log.php:1602
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-list-columns.php:153
-#: includes/admin/class-quick-actions.php:375
+#: includes/admin/class-quick-actions.php:363
 #: includes/admin/class-quick-add.php:186
 #: includes/admin/class-reports.php:400
 #: includes/admin/class-reports.php:684
@@ -347,7 +353,7 @@ msgstr ""
 
 #: blocks/donor-dashboard/render.php:194
 #: includes/admin/class-list-columns.php:155
-#: templates/myaccount/donor-dashboard.php:47
+#: templates/myaccount/donor-dashboard.php:48
 msgid "Lifetime Giving"
 msgstr ""
 
@@ -384,7 +390,7 @@ msgstr ""
 
 #: blocks/donor-dashboard/render.php:248
 #: blocks/membership-form/render.php:25
-#: templates/myaccount/my-memberships.php:131
+#: templates/myaccount/my-memberships.php:142
 msgid "Become a Member"
 msgstr ""
 
@@ -437,7 +443,7 @@ msgstr ""
 #: blocks/membership-form/render.php:126
 #: includes/admin/class-list-columns.php:327
 #: includes/admin/class-membership-quick-add.php:275
-#: includes/admin/class-quick-actions.php:675
+#: includes/admin/class-quick-actions.php:704
 #: includes/admin/legacy-sync/class-order-scanner.php:441
 #: blocks/membership-form/edit.js:38
 msgid "Individual"
@@ -446,7 +452,7 @@ msgstr ""
 #: blocks/membership-form/render.php:132
 #: includes/admin/class-list-columns.php:329
 #: includes/admin/class-membership-quick-add.php:276
-#: includes/admin/class-quick-actions.php:677
+#: includes/admin/class-quick-actions.php:706
 #: includes/admin/legacy-sync/class-order-scanner.php:440
 msgid "Business"
 msgstr ""
@@ -465,7 +471,7 @@ msgstr ""
 
 #: blocks/membership-form/render.php:207
 #: blocks/membership-form/render.php:290
-#: templates/myaccount/my-memberships.php:65
+#: templates/myaccount/my-memberships.php:87
 msgid "year"
 msgstr ""
 
@@ -551,7 +557,7 @@ msgstr ""
 #: blocks/memorial-form/render.php:92
 #: blocks/memorial-wall/render.php:302
 #: includes/blocks/register-stores.php:110
-#: includes/core/helpers.php:574
+#: includes/core/helpers.php:588
 #: includes/woocommerce/class-cart-handler.php:537
 #: templates/emails/memorial-confirmation.php:62
 #: assets/js/admin-import-export.js:863
@@ -562,9 +568,9 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:100
 #: blocks/memorial-wall/render.php:303
-#: includes/admin/class-quick-actions.php:694
+#: includes/admin/class-quick-actions.php:723
 #: includes/blocks/register-stores.php:109
-#: includes/core/helpers.php:573
+#: includes/core/helpers.php:587
 #: includes/woocommerce/class-cart-handler.php:536
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
@@ -581,11 +587,11 @@ msgstr ""
 #: blocks/memorial-form/render.php:115
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
-#: includes/admin/class-list-columns.php:422
+#: includes/admin/class-list-columns.php:418
 #: includes/admin/class-memorial-quick-add.php:347
-#: includes/admin/class-quick-actions.php:692
+#: includes/admin/class-quick-actions.php:721
 #: includes/blocks/register-stores.php:114
-#: includes/core/helpers.php:518
+#: includes/core/helpers.php:532
 #: includes/woocommerce/class-cart-handler.php:549
 #: assets/js/memorial-panel.js:141
 #: blocks/memorial-form/edit.js:71
@@ -595,12 +601,12 @@ msgstr ""
 #: blocks/memorial-form/render.php:123
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
-#: includes/admin/class-list-columns.php:423
+#: includes/admin/class-list-columns.php:419
 #: includes/admin/class-memorial-quick-add.php:347
-#: includes/admin/class-quick-actions.php:693
+#: includes/admin/class-quick-actions.php:722
 #: includes/blocks/register-stores.php:113
 #: includes/blocks/register-stores.php:115
-#: includes/core/helpers.php:517
+#: includes/core/helpers.php:531
 #: includes/woocommerce/class-cart-handler.php:550
 #: assets/js/memorial-panel.js:142
 #: blocks/memorial-form/edit.js:72
@@ -696,8 +702,8 @@ msgid "Search"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:288
-#: includes/admin/class-quick-actions.php:674
-#: includes/admin/class-quick-actions.php:691
+#: includes/admin/class-quick-actions.php:703
+#: includes/admin/class-quick-actions.php:720
 #: assets/js/admin-legacy-sync.js:101
 msgid "All Types"
 msgstr ""
@@ -743,9 +749,9 @@ msgstr[1] ""
 #: blocks/memorial-wall/render.php:356
 #: includes/admin/class-dashboard-widget.php:453
 #: includes/admin/class-reports.php:159
-#: includes/woocommerce/class-my-account.php:1038
+#: includes/woocommerce/class-my-account.php:1032
 #: templates/myaccount/annual-statement.php:46
-#: templates/myaccount/donor-dashboard.php:55
+#: templates/myaccount/donor-dashboard.php:56
 #: assets/js/admin-import-export.js:1044
 #: assets/js/admin-legacy-sync.js:104
 #: assets/js/admin-legacy-sync.js:370
@@ -830,8 +836,8 @@ msgid "Proceed to Checkout"
 msgstr ""
 
 #: includes/abilities/donations.php:108
-#: includes/admin/class-quick-actions.php:296
-#: includes/admin/class-quick-actions.php:332
+#: includes/admin/class-quick-actions.php:284
+#: includes/admin/class-quick-actions.php:320
 msgid "Donation not found."
 msgstr ""
 
@@ -856,7 +862,6 @@ msgstr ""
 #: includes/abilities/memberships.php:139
 #: includes/abilities/memberships.php:209
 #: includes/abilities/memberships.php:420
-#: includes/admin/class-quick-actions.php:87
 msgid "Membership not found."
 msgstr ""
 
@@ -921,20 +926,20 @@ msgid "orders with a refund to match to a gift"
 msgstr ""
 
 #: includes/abilities/reports.php:772
-#: includes/abilities/reports.php:1039
+#: includes/abilities/reports.php:1038
 msgid "Valid campaign ID is required."
 msgstr ""
 
 #: includes/abilities/reports.php:781
-#: includes/abilities/reports.php:1048
+#: includes/abilities/reports.php:1047
 #: includes/rest/class-rest-controller.php:267
 msgid "Campaign not found."
 msgstr ""
 
 #. translators: %d: number of members goal.
 #: includes/abilities/reports.php:824
-#: includes/abilities/reports.php:998
-#: includes/abilities/reports.php:1070
+#: includes/abilities/reports.php:997
+#: includes/abilities/reports.php:1069
 #, php-format
 msgid "%d member"
 msgid_plural "%d members"
@@ -943,7 +948,7 @@ msgstr[1] ""
 
 #. translators: %d: number of members remaining to reach the goal.
 #: includes/abilities/reports.php:826
-#: includes/abilities/reports.php:1000
+#: includes/abilities/reports.php:999
 #, php-format
 msgid "%d to go"
 msgid_plural "%d to go"
@@ -1179,7 +1184,7 @@ msgid "Legacy Order Sync"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1190
-#: includes/admin/class-activity-log.php:2064
+#: includes/admin/class-activity-log.php:2073
 msgid "Import"
 msgstr ""
 
@@ -1390,30 +1395,30 @@ msgid "Time"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1437
-#: includes/admin/class-activity-log.php:2012
+#: includes/admin/class-activity-log.php:2021
 msgid "Category"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1438
-#: includes/admin/class-activity-log.php:2014
+#: includes/admin/class-activity-log.php:2023
 #: includes/admin/class-privacy.php:190
 msgid "Activity"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1439
-#: includes/admin/class-activity-log.php:2013
+#: includes/admin/class-activity-log.php:2022
 #: includes/admin/class-privacy.php:191
 msgid "Source"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1440
-#: includes/admin/class-activity-log.php:2017
+#: includes/admin/class-activity-log.php:2026
 msgid "User"
 msgstr ""
 
 #. translators: %s: the import or tool run the entry belongs to.
 #: includes/admin/class-activity-log.php:1471
-#: includes/admin/class-activity-log.php:1951
+#: includes/admin/class-activity-log.php:1960
 #, php-format
 msgid "Part of: %s"
 msgstr ""
@@ -1427,8 +1432,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/class-activity-log.php:1492
-#: includes/admin/class-activity-log.php:1975
-#: includes/admin/class-list-columns.php:446
+#: includes/admin/class-activity-log.php:1984
+#: includes/admin/class-list-columns.php:442
 #: includes/admin/class-reports.php:414
 #: includes/admin/class-reports.php:575
 #: includes/admin/class-reports.php:698
@@ -1437,7 +1442,7 @@ msgid "Unknown"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1494
-#: includes/admin/class-activity-log.php:1972
+#: includes/admin/class-activity-log.php:1981
 msgid "System"
 msgstr ""
 
@@ -1556,6 +1561,7 @@ msgid "Reprocess order"
 msgstr ""
 
 #: includes/admin/class-activity-log.php:1645
+#: includes/emails/class-reminder-opt-out.php:96
 msgid "Renewal reminders"
 msgstr ""
 
@@ -1631,39 +1637,51 @@ msgstr ""
 msgid "Reprocessed order #%1$d: %2$d recorded, %3$d already recorded, %4$d not recorded"
 msgstr ""
 
+#. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: the end date.
+#: includes/admin/class-activity-log.php:1696
+#, php-format
+msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s)"
+msgstr ""
+
+#. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: first end date; 5: last end date.
+#: includes/admin/class-activity-log.php:1699
+#, php-format
+msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s to %5$s)"
+msgstr ""
+
 #. translators: 1: reminders sent; 2: memberships skipped; 3: the end date they share.
-#: includes/admin/class-activity-log.php:1693
+#: includes/admin/class-activity-log.php:1702
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped (memberships ending %3$s)"
 msgstr ""
 
 #. translators: 1: a year; 2: statements sent; 3: donors skipped; 4: statements that failed.
-#: includes/admin/class-activity-log.php:1696
+#: includes/admin/class-activity-log.php:1705
 #, php-format
 msgid "Year-end giving statements for %1$d: %2$d sent, %3$d skipped, %4$d failed"
 msgstr ""
 
 #. translators: %s: tool name.
-#: includes/admin/class-activity-log.php:1700
+#: includes/admin/class-activity-log.php:1709
 #, php-format
 msgid "%s finished"
 msgstr ""
 
 #. translators: %d: WooCommerce order number.
-#: includes/admin/class-activity-log.php:1846
+#: includes/admin/class-activity-log.php:1855
 #, php-format
 msgid "order #%d"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1915
+#: includes/admin/class-activity-log.php:1924
 msgid "History"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1937
+#: includes/admin/class-activity-log.php:1946
 msgid "No activity recorded for this record yet."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1951
+#: includes/admin/class-activity-log.php:1960
 #: includes/admin/class-reports.php:428
 #: includes/admin/class-reports.php:583
 #: includes/admin/class-reports.php:715
@@ -1671,15 +1689,15 @@ msgid "View"
 msgstr ""
 
 #. translators: %d: number of activity log entries.
-#: includes/admin/class-activity-log.php:1960
+#: includes/admin/class-activity-log.php:1969
 #, php-format
 msgid "View its %d entry in the Activity Log"
 msgid_plural "View all %d entries in the Activity Log"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1984
-#: includes/admin/class-activity-log.php:2259
+#: includes/admin/class-activity-log.php:1993
+#: includes/admin/class-activity-log.php:2268
 #: includes/admin/class-data-integrity.php:86
 #: includes/admin/class-data-integrity.php:113
 #: includes/admin/class-data-integrity.php:151
@@ -1710,12 +1728,12 @@ msgstr[1] ""
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2011
+#: includes/admin/class-activity-log.php:2020
 #: includes/admin/class-list-columns.php:118
 #: includes/admin/class-list-columns.php:145
 #: includes/admin/class-privacy.php:155
 #: includes/admin/class-privacy.php:189
-#: includes/admin/class-quick-actions.php:371
+#: includes/admin/class-quick-actions.php:359
 #: includes/admin/class-reports.php:399
 #: includes/admin/class-reports.php:685
 #: includes/admin/class-reports.php:1098
@@ -1730,12 +1748,12 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2015
+#: includes/admin/class-activity-log.php:2024
 #: includes/admin/class-data-integrity.php:492
 msgid "Record"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2016
+#: includes/admin/class-activity-log.php:2025
 #: includes/admin/class-data-integrity.php:464
 #: includes/admin/class-data-integrity.php:528
 #: includes/admin/class-privacy.php:161
@@ -1743,62 +1761,62 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2018
+#: includes/admin/class-activity-log.php:2027
 msgid "Part of"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2019
+#: includes/admin/class-activity-log.php:2028
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2020
+#: includes/admin/class-activity-log.php:2029
 msgid "Data"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2061
+#: includes/admin/class-activity-log.php:2070
 msgid "Checkout"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2062
+#: includes/admin/class-activity-log.php:2071
 msgid "Payment webhook"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2063
+#: includes/admin/class-activity-log.php:2072
 #: includes/admin/class-settings.php:559
 msgid "Admin"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2065
+#: includes/admin/class-activity-log.php:2074
 msgid "Admin tool"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2066
+#: includes/admin/class-activity-log.php:2075
 msgid "Scheduled task"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2067
+#: includes/admin/class-activity-log.php:2076
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2068
+#: includes/admin/class-activity-log.php:2077
 msgid "REST API"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2069
+#: includes/admin/class-activity-log.php:2078
 #: includes/shelterkit/class-shelterkit-profile.php:99
 msgid "Website"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2113
-#: includes/admin/class-activity-log.php:2116
+#: includes/admin/class-activity-log.php:2122
+#: includes/admin/class-activity-log.php:2125
 msgid "Unknown Donor"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2281
+#: includes/admin/class-activity-log.php:2290
 msgid "That import was not found in the activity log."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2284
+#: includes/admin/class-activity-log.php:2293
 msgid "Only an import's entries can be deleted. A tool's entries are the record of what an admin did."
 msgstr ""
 
@@ -1924,7 +1942,7 @@ msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:367
 #: includes/admin/class-list-columns.php:233
-#: includes/admin/class-quick-actions.php:379
+#: includes/admin/class-quick-actions.php:367
 #: includes/admin/class-reports.php:413
 #: includes/admin/class-reports.php:697
 #: includes/admin/class-reports.php:1104
@@ -1961,7 +1979,7 @@ msgstr ""
 #: includes/admin/class-reports.php:151
 #: templates/emails/donor-annual-summary.php:58
 #: templates/myaccount/annual-statement.php:45
-#: templates/myaccount/donor-dashboard.php:51
+#: templates/myaccount/donor-dashboard.php:52
 #: assets/js/admin-import-export.js:1009
 #: assets/js/admin-legacy-sync.js:102
 #: assets/js/admin-legacy-sync.js:360
@@ -2482,7 +2500,7 @@ msgid "No orders specified."
 msgstr ""
 
 #: includes/admin/class-list-columns.php:116
-#: includes/admin/class-quick-actions.php:387
+#: includes/admin/class-quick-actions.php:375
 #: includes/admin/class-reports.php:342
 #: includes/admin/class-reports.php:402
 #: includes/admin/class-reports.php:1102
@@ -2592,18 +2610,18 @@ msgid "Level"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:328
-#: includes/admin/class-quick-actions.php:676
+#: includes/admin/class-quick-actions.php:705
 msgid "Family"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:342
+#: includes/admin/class-list-columns.php:339
 #: includes/admin/class-menu.php:137
 #: includes/admin/class-reports.php:485
 msgid "Expiring Soon"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:344
-#: includes/admin/class-quick-actions.php:668
+#: includes/admin/class-list-columns.php:341
+#: includes/admin/class-quick-actions.php:697
 #: includes/admin/class-reports.php:504
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:832
@@ -2613,8 +2631,8 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:347
-#: includes/admin/class-quick-actions.php:670
+#: includes/admin/class-list-columns.php:344
+#: includes/admin/class-quick-actions.php:699
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:1227
 #: includes/admin/class-reports.php:1393
@@ -2622,87 +2640,87 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:373
+#: includes/admin/class-list-columns.php:369
 msgid "No Logo"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:376
+#: includes/admin/class-list-columns.php:372
 msgid "Pending Review"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:377
+#: includes/admin/class-list-columns.php:373
 #: includes/admin/class-logo-moderation.php:203
 #: includes/admin/class-logo-moderation.php:312
 msgid "Approved"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:378
+#: includes/admin/class-list-columns.php:374
 #: includes/admin/class-logo-moderation.php:162
 #: includes/admin/class-logo-moderation.php:210
 #: includes/admin/class-logo-moderation.php:316
 msgid "Rejected"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:395
+#: includes/admin/class-list-columns.php:391
 msgid "Review"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:478
-#: includes/admin/class-quick-actions.php:701
+#: includes/admin/class-list-columns.php:474
+#: includes/admin/class-quick-actions.php:730
 msgid "Not Requested"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:480
-#: includes/admin/class-quick-actions.php:700
+#: includes/admin/class-list-columns.php:476
+#: includes/admin/class-quick-actions.php:729
 msgid "Sent"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:483
+#: includes/admin/class-list-columns.php:479
 #: includes/admin/class-logo-moderation.php:196
-#: includes/admin/class-quick-actions.php:699
+#: includes/admin/class-quick-actions.php:728
 #: includes/admin/class-reports.php:703
 msgid "Pending"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:514
-#: includes/admin/class-quick-actions.php:736
+#: includes/admin/class-list-columns.php:510
+#: includes/admin/class-quick-actions.php:765
 msgid "New"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:551
+#: includes/admin/class-list-columns.php:547
 #: includes/admin/class-quick-add.php:887
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:683
+#: includes/admin/class-list-columns.php:679
 msgid "View Receipt"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:693
+#: includes/admin/class-list-columns.php:689
 #: includes/admin/class-meta-boxes.php:270
 msgid "View Order"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:702
+#: includes/admin/class-list-columns.php:698
 msgid "Send Reminder"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:710
-#: includes/admin/class-quick-actions.php:467
+#: includes/admin/class-list-columns.php:706
+#: includes/admin/class-quick-actions.php:455
 msgid "Extend 30 Days"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:718
+#: includes/admin/class-list-columns.php:714
 msgid "View Tribute"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:733
+#: includes/admin/class-list-columns.php:729
 #: assets/js/memorial-panel.js:414
 msgid "Notify Family"
 msgstr ""
 
 #. translators: %d: the year the giving statement covers.
-#: includes/admin/class-list-columns.php:746
+#: includes/admin/class-list-columns.php:742
 #, php-format
 msgid "Send %d Statement"
 msgstr ""
@@ -3229,23 +3247,23 @@ msgid "Donor profile"
 msgstr ""
 
 #: includes/admin/class-privacy.php:126
-#: templates/myaccount/donor-dashboard.php:110
+#: templates/myaccount/donor-dashboard.php:115
 msgid "First name"
 msgstr ""
 
 #: includes/admin/class-privacy.php:127
-#: templates/myaccount/donor-dashboard.php:114
+#: templates/myaccount/donor-dashboard.php:119
 msgid "Last name"
 msgstr ""
 
 #: includes/admin/class-privacy.php:129
 #: includes/shelterkit/class-shelterkit-profile.php:97
-#: templates/myaccount/donor-dashboard.php:118
+#: templates/myaccount/donor-dashboard.php:123
 msgid "Phone"
 msgstr ""
 
 #: includes/admin/class-privacy.php:130
-#: templates/myaccount/donor-dashboard.php:122
+#: templates/myaccount/donor-dashboard.php:127
 msgid "Address"
 msgstr ""
 
@@ -3315,107 +3333,107 @@ msgstr ""
 msgid "View details"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:82
-#: includes/admin/class-quick-actions.php:120
-#: includes/admin/class-quick-actions.php:171
-#: includes/admin/class-quick-actions.php:221
-#: includes/admin/class-quick-actions.php:291
-#: includes/admin/class-quick-actions.php:327
+#: includes/admin/class-quick-actions.php:83
+#: includes/admin/class-quick-actions.php:108
+#: includes/admin/class-quick-actions.php:159
+#: includes/admin/class-quick-actions.php:209
+#: includes/admin/class-quick-actions.php:279
+#: includes/admin/class-quick-actions.php:315
 msgid "Invalid request."
 msgstr ""
 
 #. translators: 1: new end date, 2: admin user
-#: includes/admin/class-quick-actions.php:139
+#: includes/admin/class-quick-actions.php:127
 #, php-format
 msgid "Membership extended to %1$s by %2$s"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:256
+#: includes/admin/class-quick-actions.php:244
 msgid "The donor"
 msgstr ""
 
 #. translators: 1: a year, 2: donor name.
-#: includes/admin/class-quick-actions.php:263
+#: includes/admin/class-quick-actions.php:251
 #, php-format
 msgid "The %1$d giving statement was sent to %2$s."
 msgstr ""
 
 #. translators: 1: donor name, 2: a year.
-#: includes/admin/class-quick-actions.php:270
+#: includes/admin/class-quick-actions.php:258
 #, php-format
 msgid "%1$s has no gifts recorded in %2$d, so no statement was sent."
 msgstr ""
 
 #. translators: %s: donor name.
-#: includes/admin/class-quick-actions.php:272
+#: includes/admin/class-quick-actions.php:260
 #, php-format
 msgid "%s has no email address, so no statement was sent."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:273
+#: includes/admin/class-quick-actions.php:261
 msgid "No statement was sent: the Annual Giving Summary email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/admin/class-quick-actions.php:276
+#: includes/admin/class-quick-actions.php:264
 #, php-format
 msgid "The %d giving statement could not be sent. Check that the Annual Giving Summary email is turned on under WooCommerce → Settings → Emails, and that the site can send email."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:342
-#: includes/admin/class-quick-actions.php:358
+#: includes/admin/class-quick-actions.php:330
+#: includes/admin/class-quick-actions.php:346
 msgid "Donation Receipt"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:367
+#: includes/admin/class-quick-actions.php:355
 msgid "Receipt #"
 msgstr ""
 
 #. translators: %s: EIN number
-#: includes/admin/class-quick-actions.php:404
+#: includes/admin/class-quick-actions.php:392
 #, php-format
 msgid "Tax ID (EIN): %s"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:410
+#: includes/admin/class-quick-actions.php:398
 msgid "Thank you for your generous support!"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:413
+#: includes/admin/class-quick-actions.php:401
 msgid "Print Receipt"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:439
+#: includes/admin/class-quick-actions.php:427
 msgid "Export Selected"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:466
+#: includes/admin/class-quick-actions.php:454
 msgid "Send Renewal Reminders"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:517
+#: includes/admin/class-quick-actions.php:502
 msgid "Send Family Notifications"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:541
+#: includes/admin/class-quick-actions.php:526
 msgid "Resend Receipts"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:584
+#: includes/admin/class-quick-actions.php:569
 #: includes/core/class-family-notification.php:63
 msgid "The memorial has no family email address."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:585
+#: includes/admin/class-quick-actions.php:570
 msgid "The Memorial Family Notification email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:587
+#: includes/admin/class-quick-actions.php:572
 msgid "Check that the Memorial Family Notification email is turned on under WooCommerce → Settings → Emails, and that the site can send email."
 msgstr ""
 
 #. translators: %d: number of families.
-#: includes/admin/class-quick-actions.php:592
+#: includes/admin/class-quick-actions.php:577
 #, php-format
 msgid "The family email couldn't be sent for %d memorial."
 msgid_plural "The family email couldn't be sent for %d memorials."
@@ -3423,8 +3441,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of renewal reminders sent.
-#: includes/admin/class-quick-actions.php:613
-#: includes/admin/class-quick-actions.php:615
+#: includes/admin/class-quick-actions.php:605
+#: includes/admin/class-quick-actions.php:607
 #, php-format
 msgid "%d renewal reminder sent."
 msgid_plural "%d renewal reminders sent."
@@ -3432,7 +3450,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships extended.
-#: includes/admin/class-quick-actions.php:617
+#: includes/admin/class-quick-actions.php:609
 #, php-format
 msgid "%d membership extended by 30 days."
 msgid_plural "%d memberships extended by 30 days."
@@ -3440,66 +3458,84 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships extended.
-#: includes/admin/class-quick-actions.php:619
+#: includes/admin/class-quick-actions.php:611
 #, php-format
 msgid "%d membership extended."
 msgid_plural "%d memberships extended."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:620
+#: includes/admin/class-quick-actions.php:612
 msgid "Family notification sent."
 msgstr ""
 
 #. translators: %d: number of family notifications sent.
-#: includes/admin/class-quick-actions.php:622
+#: includes/admin/class-quick-actions.php:614
 #, php-format
 msgid "%d family notification sent."
 msgid_plural "%d family notifications sent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:623
+#: includes/admin/class-quick-actions.php:615
 msgid "Donation receipt sent."
 msgstr ""
 
 #. translators: %d: number of receipts sent.
-#: includes/admin/class-quick-actions.php:625
+#: includes/admin/class-quick-actions.php:617
 #, php-format
 msgid "%d receipt sent."
 msgid_plural "%d receipts sent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:667
+#. translators: %s: why, e.g. "The member has already renewed."
+#: includes/admin/class-quick-actions.php:647
+#, php-format
+msgid "The renewal reminder wasn't sent. %s"
+msgstr ""
+
+#: includes/admin/class-quick-actions.php:648
+msgid "Check that the site can send email."
+msgstr ""
+
+#. translators: %d: number of memberships.
+#: includes/admin/class-quick-actions.php:653
+#, php-format
+msgid "%d member wasn't sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled."
+msgid_plural "%d members weren't sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-quick-actions.php:696
 msgid "All Statuses"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:669
+#: includes/admin/class-quick-actions.php:698
 msgid "Expiring Soon (30 days)"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:698
+#: includes/admin/class-quick-actions.php:727
 msgid "All Notifications"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:716
+#: includes/admin/class-quick-actions.php:745
 msgid "All Allocations"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:735
+#: includes/admin/class-quick-actions.php:764
 msgid "All Levels"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:744
+#: includes/admin/class-quick-actions.php:773
 msgid "All Donors"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:745
+#: includes/admin/class-quick-actions.php:774
 msgid "With Membership"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:746
+#: includes/admin/class-quick-actions.php:775
 msgid "Without Membership"
 msgstr ""
 
@@ -3557,7 +3593,7 @@ msgstr ""
 #. translators: 1: donor's name; 2: donor's email address.
 #. translators: 1: membership start date, 2: membership end date
 #: includes/admin/class-quick-add.php:694
-#: templates/myaccount/my-memberships.php:108
+#: templates/myaccount/my-memberships.php:119
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
@@ -3615,7 +3651,7 @@ msgid "Reports"
 msgstr ""
 
 #: includes/admin/class-reports.php:155
-#: includes/woocommerce/class-my-account.php:1037
+#: includes/woocommerce/class-my-account.php:1031
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
 #: assets/js/admin-import-export.js:1022
@@ -3682,7 +3718,7 @@ msgid "Unable to load recent donations."
 msgstr ""
 
 #: includes/admin/class-reports.php:395
-#: templates/myaccount/donor-dashboard.php:88
+#: templates/myaccount/donor-dashboard.php:93
 msgid "Recent Donations"
 msgstr ""
 
@@ -3697,7 +3733,7 @@ msgid "Unable to load membership statistics."
 msgstr ""
 
 #: includes/admin/class-reports.php:477
-#: templates/myaccount/my-memberships.php:40
+#: templates/myaccount/my-memberships.php:57
 msgid "Active Memberships"
 msgstr ""
 
@@ -4285,7 +4321,7 @@ msgstr ""
 
 #: includes/admin/class-settings.php:1205
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:539
+#: shelterkit-donations.php:542
 msgid "ShelterKit Donations:"
 msgstr ""
 
@@ -4748,19 +4784,19 @@ msgid "— Select Campaign —"
 msgstr ""
 
 #: includes/blocks/register-editor.php:108
-#: includes/core/helpers.php:1391
+#: includes/core/helpers.php:1439
 #: includes/rest/class-rest-controller.php:577
 msgid "Food & Supplies"
 msgstr ""
 
 #: includes/blocks/register-editor.php:109
-#: includes/core/helpers.php:1392
+#: includes/core/helpers.php:1440
 #: includes/rest/class-rest-controller.php:578
 msgid "Facility Improvements"
 msgstr ""
 
 #: includes/blocks/register-editor.php:110
-#: includes/core/helpers.php:1393
+#: includes/core/helpers.php:1441
 #: includes/rest/class-rest-controller.php:579
 msgid "Rescue Operations"
 msgstr ""
@@ -4859,40 +4895,69 @@ msgstr[1] ""
 msgid "See memorials waiting to notify the family"
 msgstr ""
 
-#: includes/core/helpers.php:622
-#: includes/core/helpers.php:654
-#: includes/core/helpers.php:710
+#: includes/core/helpers.php:636
+#: includes/core/helpers.php:668
+#: includes/core/helpers.php:724
 msgid "The donor has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:674
+#: includes/core/helpers.php:688
+#: includes/cron/class-renewal-reminder.php:255
 msgid "The member has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:719
+#: includes/core/helpers.php:733
 msgid "The giving summary isn't available."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/core/helpers.php:735
+#: includes/core/helpers.php:749
 #, php-format
 msgid "The donor has no gifts recorded in %d."
 msgstr ""
 
-#: includes/core/helpers.php:856
+#: includes/core/helpers.php:904
 msgid "WooCommerce's emails aren't available."
 msgstr ""
 
-#: includes/core/helpers.php:859
+#: includes/core/helpers.php:907
 msgid "This email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/core/helpers.php:862
+#: includes/core/helpers.php:910
 msgid "The email could not be sent."
 msgstr ""
 
-#: includes/core/helpers.php:1063
+#: includes/core/helpers.php:1111
 msgid "A valid email address is required."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:249
+msgid "The membership could not be found."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:250
+msgid "The membership was cancelled."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:251
+msgid "The membership has already ended."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:252
+msgid "The member was already sent a reminder."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:253
+msgid "The member has already renewed."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:254
+msgid "The member turned off renewal reminders."
+msgstr ""
+
+#: includes/cron/class-renewal-reminder.php:256
+msgid "The Membership Renewal Reminder email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
 #: includes/emails/class-config-email.php:397
@@ -4926,6 +4991,45 @@ msgstr ""
 msgid "Choose which format of email to send."
 msgstr ""
 
+#. translators: %s: the site's name.
+#: includes/emails/class-reminder-opt-out.php:103
+#, php-format
+msgid "This link isn't valid. To change which emails you get, contact %s."
+msgstr ""
+
+#. translators: %s: the site's name.
+#: includes/emails/class-reminder-opt-out.php:119
+#, php-format
+msgid "Done. %s will remind you before your membership ends."
+msgstr ""
+
+#. translators: %s: the site's name.
+#: includes/emails/class-reminder-opt-out.php:122
+#, php-format
+msgid "Done. %s won't send you renewal reminders."
+msgstr ""
+
+#. translators: %s: the site's name.
+#: includes/emails/class-reminder-opt-out.php:128
+#, php-format
+msgid "%s emails you before your membership ends, so you can renew in time."
+msgstr ""
+
+#: includes/emails/class-reminder-opt-out.php:130
+#: templates/emails/membership-renewal.php:116
+msgid "Stop renewal reminders"
+msgstr ""
+
+#. translators: %s: the site's name.
+#: includes/emails/class-reminder-opt-out.php:133
+#, php-format
+msgid "You won't get renewal reminders from %s. Your membership itself is unchanged."
+msgstr ""
+
+#: includes/emails/class-reminder-opt-out.php:135
+msgid "Send me renewal reminders"
+msgstr ""
+
 #: includes/rest/class-private-records-controller.php:59
 msgid "Sorry, you are not allowed to view these records."
 msgstr ""
@@ -4952,7 +5056,7 @@ msgid "Shelter name"
 msgstr ""
 
 #: includes/shelterkit/class-shelterkit-profile.php:92
-#: templates/myaccount/donor-dashboard.php:123
+#: templates/myaccount/donor-dashboard.php:128
 msgid "Street address"
 msgstr ""
 
@@ -4969,7 +5073,7 @@ msgid "Postal code"
 msgstr ""
 
 #: includes/shelterkit/class-shelterkit-profile.php:96
-#: templates/myaccount/donor-dashboard.php:142
+#: templates/myaccount/donor-dashboard.php:147
 msgid "Country"
 msgstr ""
 
@@ -5054,7 +5158,7 @@ msgid "Donor Name"
 msgstr ""
 
 #: includes/woocommerce/class-cart-handler.php:600
-#: templates/emails/membership-renewal.php:77
+#: templates/emails/membership-renewal.php:78
 #: templates/emails/membership-welcome.php:54
 msgid "Membership Level"
 msgstr ""
@@ -5154,7 +5258,6 @@ msgid "Saved. Your name will be hidden from the public members wall."
 msgstr ""
 
 #: includes/woocommerce/class-my-account.php:425
-#: includes/woocommerce/class-my-account.php:457
 msgid "That membership could not be found on your account."
 msgstr ""
 
@@ -5166,68 +5269,68 @@ msgstr ""
 msgid "Your membership has been cancelled."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:468
-msgid "Automatic renewal is now on for this membership."
+#: includes/woocommerce/class-my-account.php:460
+msgid "Saved. We'll email you before your membership ends."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:469
-msgid "Automatic renewal is now off for this membership."
+#: includes/woocommerce/class-my-account.php:462
+msgid "Saved. We won't send you renewal reminders."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:496
+#: includes/woocommerce/class-my-account.php:489
 msgid "Security check failed. Please try again."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:622
+#: includes/woocommerce/class-my-account.php:615
 msgid "My Giving"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:647
+#: includes/woocommerce/class-my-account.php:640
 #: templates/emails/donor-annual-summary.php:133
 #: templates/emails/membership-welcome.php:97
 msgid "Donor Dashboard"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:648
-#: includes/woocommerce/class-my-account.php:1036
+#: includes/woocommerce/class-my-account.php:641
+#: includes/woocommerce/class-my-account.php:1030
 msgid "Giving History"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:649
+#: includes/woocommerce/class-my-account.php:642
 msgid "My Memberships"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:650
+#: includes/woocommerce/class-my-account.php:643
 msgid "My Memorials"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:651
+#: includes/woocommerce/class-my-account.php:644
 msgid "My Candles"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:652
-#: includes/woocommerce/class-my-account.php:1040
+#: includes/woocommerce/class-my-account.php:645
+#: includes/woocommerce/class-my-account.php:1034
 msgid "Annual Statement"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:921
+#: includes/woocommerce/class-my-account.php:915
 msgid "Statement generation is temporarily unavailable."
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1035
+#: includes/woocommerce/class-my-account.php:1029
 #: assets/js/admin-legacy-sync.js:734
 msgid "Overview"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1039
+#: includes/woocommerce/class-my-account.php:1033
 msgid "Candles"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1043
+#: includes/woocommerce/class-my-account.php:1037
 msgid "Donor account sections"
 msgstr ""
 
-#: includes/woocommerce/class-my-account.php:1092
+#: includes/woocommerce/class-my-account.php:1086
 msgid "You don't have a donor profile yet. Make your first donation to get started!"
 msgstr ""
 
@@ -5399,11 +5502,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:540
+#: shelterkit-donations.php:543
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:541
+#: shelterkit-donations.php:544
 msgid "Set up products"
 msgstr ""
 
@@ -5416,8 +5519,8 @@ msgstr ""
 #: templates/emails/logo-approved.php:29
 #: templates/emails/logo-rejected-plain.php:20
 #: templates/emails/logo-rejected.php:30
-#: templates/emails/membership-renewal-plain.php:21
-#: templates/emails/membership-renewal.php:32
+#: templates/emails/membership-renewal-plain.php:22
+#: templates/emails/membership-renewal.php:33
 #: templates/emails/membership-welcome-plain.php:21
 #: templates/emails/membership-welcome.php:32
 #: templates/emails/memorial-confirmation-plain.php:22
@@ -5549,8 +5652,8 @@ msgid "View your complete giving history: %s"
 msgstr ""
 
 #: templates/emails/donor-annual-summary-plain.php:80
-#: templates/emails/membership-renewal-plain.php:56
-#: templates/emails/membership-renewal.php:100
+#: templates/emails/membership-renewal-plain.php:57
+#: templates/emails/membership-renewal.php:101
 msgid "Thank you for your continued support!"
 msgstr ""
 
@@ -5711,96 +5814,108 @@ msgid "Best regards,"
 msgstr ""
 
 #. translators: 1: tier label, 2: expiration date
-#: templates/emails/membership-renewal-plain.php:28
-#: templates/emails/membership-renewal.php:42
+#: templates/emails/membership-renewal-plain.php:29
+#: templates/emails/membership-renewal.php:43
 #, php-format
 msgid "Your %1$s membership will expire on %2$s."
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:34
-msgid "Your membership has helped us:"
-msgstr ""
-
 #: templates/emails/membership-renewal-plain.php:35
-#: templates/emails/membership-renewal.php:54
-msgid "Provide food and shelter for animals in need"
+msgid "Your membership has helped us:"
 msgstr ""
 
 #: templates/emails/membership-renewal-plain.php:36
 #: templates/emails/membership-renewal.php:55
-msgid "Offer veterinary care and medical treatments"
+msgid "Provide food and shelter for animals in need"
 msgstr ""
 
 #: templates/emails/membership-renewal-plain.php:37
 #: templates/emails/membership-renewal.php:56
-msgid "Find forever homes for our furry friends"
+msgid "Offer veterinary care and medical treatments"
 msgstr ""
 
 #: templates/emails/membership-renewal-plain.php:38
 #: templates/emails/membership-renewal.php:57
+msgid "Find forever homes for our furry friends"
+msgstr ""
+
+#: templates/emails/membership-renewal-plain.php:39
+#: templates/emails/membership-renewal.php:58
 msgid "Support community education and outreach programs"
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:40
-#: templates/emails/membership-renewal.php:60
+#: templates/emails/membership-renewal-plain.php:41
+#: templates/emails/membership-renewal.php:61
 msgid "Renew Your Membership"
 msgstr ""
 
 #. translators: %s: renewal URL
-#: templates/emails/membership-renewal-plain.php:44
+#: templates/emails/membership-renewal-plain.php:45
 #, php-format
 msgid "Renew here: %s"
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:49
+#: templates/emails/membership-renewal-plain.php:50
 msgid "Current Membership:"
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:50
+#: templates/emails/membership-renewal-plain.php:51
 #: templates/emails/membership-welcome-plain.php:44
 msgid "Expiration Date:"
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:53
+#: templates/emails/membership-renewal-plain.php:54
 msgid "Days Remaining:"
 msgstr ""
 
-#: templates/emails/membership-renewal-plain.php:59
-#: templates/emails/membership-renewal.php:104
+#: templates/emails/membership-renewal-plain.php:60
+#: templates/emails/membership-renewal.php:105
 msgid "Warm regards,"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:50
+#. translators: %s: a link that stops renewal reminders.
+#: templates/emails/membership-renewal-plain.php:68
+#, php-format
+msgid "To stop these reminders: %s"
+msgstr ""
+
+#: templates/emails/membership-renewal.php:51
 msgid "We hope you've enjoyed being a member and experiencing the benefits of supporting our shelter. Your membership has helped us:"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:63
+#: templates/emails/membership-renewal.php:64
 msgid "Don't let your membership lapse! Renew today to continue enjoying your benefits and supporting the animals who depend on us."
 msgstr ""
 
-#: templates/emails/membership-renewal.php:68
+#: templates/emails/membership-renewal.php:69
 msgid "Renew My Membership"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:72
+#: templates/emails/membership-renewal.php:73
 msgid "Current Membership Summary"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:81
+#: templates/emails/membership-renewal.php:82
 #: templates/emails/membership-welcome.php:72
 msgid "Expiration Date"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:86
+#: templates/emails/membership-renewal.php:87
 msgid "Days Remaining"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:88
+#: templates/emails/membership-renewal.php:89
 msgid "days"
 msgstr ""
 
-#: templates/emails/membership-renewal.php:96
+#: templates/emails/membership-renewal.php:97
 msgid "If you have any questions about your membership or would like to upgrade to a higher level, please don't hesitate to contact us."
+msgstr ""
+
+#. translators: %s: a link that stops renewal reminders.
+#: templates/emails/membership-renewal.php:115
+#, php-format
+msgid "Don't want these reminders? %s"
 msgstr ""
 
 #. translators: 1: site name, 2: tier label
@@ -6056,23 +6171,27 @@ msgid "Year: %d"
 msgstr ""
 
 #. translators: %s: donor first name
-#: templates/myaccount/donor-dashboard.php:40
+#: templates/myaccount/donor-dashboard.php:41
 #, php-format
 msgid "Welcome, %s!"
 msgstr ""
 
 #. translators: %s: donor level label
-#: templates/myaccount/donor-dashboard.php:41
+#: templates/myaccount/donor-dashboard.php:42
 #, php-format
 msgid "Donor Level: %s"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:61
+#: templates/myaccount/donor-dashboard.php:62
 msgid "Membership Status"
 msgstr ""
 
-#. translators: %d: number of days remaining
 #: templates/myaccount/donor-dashboard.php:69
+msgid "Expires today!"
+msgstr ""
+
+#. translators: %d: number of days remaining
+#: templates/myaccount/donor-dashboard.php:73
 #, php-format
 msgid "Expires in %d day!"
 msgid_plural "Expires in %d days!"
@@ -6080,44 +6199,44 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: expiration date
-#: templates/myaccount/donor-dashboard.php:75
+#: templates/myaccount/donor-dashboard.php:80
 #, php-format
 msgid "Expires: %s"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:80
+#: templates/myaccount/donor-dashboard.php:85
 msgid "Renew Membership"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:94
+#: templates/myaccount/donor-dashboard.php:99
 msgid "View All →"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:105
+#: templates/myaccount/donor-dashboard.php:110
 msgid "Contact Details"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:126
+#: templates/myaccount/donor-dashboard.php:131
 msgid "Address line 2"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:127
+#: templates/myaccount/donor-dashboard.php:132
 msgid "Apt, suite, etc. (optional)"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:130
+#: templates/myaccount/donor-dashboard.php:135
 msgid "City"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:134
+#: templates/myaccount/donor-dashboard.php:139
 msgid "State"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:138
+#: templates/myaccount/donor-dashboard.php:143
 msgid "ZIP / Postal code"
 msgstr ""
 
-#: templates/myaccount/donor-dashboard.php:146
+#: templates/myaccount/donor-dashboard.php:151
 msgid "Save details"
 msgstr ""
 
@@ -6155,24 +6274,41 @@ msgid_plural "%d candles lit"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/myaccount/my-memberships.php:25
+#: templates/myaccount/my-memberships.php:26
 msgid "Public Recognition"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:31
+#: templates/myaccount/my-memberships.php:32
 msgid "List me on the public Members Wall"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:34
+#: templates/myaccount/my-memberships.php:35
 msgid "When unchecked, your name and logo are hidden from the public members wall."
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:36
+#: templates/myaccount/my-memberships.php:37
+#: templates/myaccount/my-memberships.php:53
 msgid "Save preference"
 msgstr ""
 
+#: templates/myaccount/my-memberships.php:42
+msgid "Renewal Reminders"
+msgstr ""
+
+#: templates/myaccount/my-memberships.php:48
+msgid "Email me before my membership ends"
+msgstr ""
+
+#: templates/myaccount/my-memberships.php:51
+msgid "A reminder comes a few weeks before your membership ends, so you can renew in time."
+msgstr ""
+
+#: templates/myaccount/my-memberships.php:72
+msgid "Expires today"
+msgstr ""
+
 #. translators: %d: number of days remaining
-#: templates/myaccount/my-memberships.php:55
+#: templates/myaccount/my-memberships.php:76
 #, php-format
 msgid "Expires in %d day"
 msgid_plural "Expires in %d days"
@@ -6180,40 +6316,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: expiration date
-#: templates/myaccount/my-memberships.php:61
+#: templates/myaccount/my-memberships.php:83
 #, php-format
 msgid "Valid until: %s"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:73
+#: templates/myaccount/my-memberships.php:95
 msgid "Renew"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:82
-msgid "Automatic renewal"
-msgstr ""
-
-#: templates/myaccount/my-memberships.php:84
-msgid "Save"
-msgstr ""
-
-#: templates/myaccount/my-memberships.php:87
+#: templates/myaccount/my-memberships.php:98
 msgid "Cancel this membership? This cannot be undone."
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:91
+#: templates/myaccount/my-memberships.php:102
 msgid "Cancel membership"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:99
+#: templates/myaccount/my-memberships.php:110
 msgid "Past Memberships"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:118
+#: templates/myaccount/my-memberships.php:129
 msgid "Rejoin"
 msgstr ""
 
-#: templates/myaccount/my-memberships.php:129
+#: templates/myaccount/my-memberships.php:140
 msgid "You don't have any memberships yet."
 msgstr ""
 

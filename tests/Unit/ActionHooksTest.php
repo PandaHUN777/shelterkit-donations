@@ -31,6 +31,7 @@ final class ActionHooksTest extends TestCase {
 		'starter_shelter_donor_profile_updated',
 		'starter_shelter_renewal_reminders_processed',
 		'starter_shelter_renewal_reminder_sent',
+		'starter_shelter_membership_expiring',
 	];
 
 	public function test_every_action_fired_has_a_listener(): void {

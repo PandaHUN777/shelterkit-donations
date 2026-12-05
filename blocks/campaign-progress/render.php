@@ -50,13 +50,13 @@ $donor_count = Blocks\calculate_campaign_donors( $campaign->term_id );
 // Calculate progress.
 $progress = $goal > 0 ? min( 100, ( $raised / $goal ) * 100 ) : 0;
 
-// Is campaign active?
-$is_active = ! $end_date || strtotime( $end_date ) >= time();
+// Is campaign active? Through its end date, in the site's time zone (#93).
+$is_active = Helpers\is_campaign_active( (string) $end_date );
 
-// Days remaining.
+// Days remaining: 0 on the last day.
 $days_remaining = null;
 if ( $end_date && $is_active ) {
-    $days_remaining = max( 0, ceil( ( strtotime( $end_date ) - time() ) / DAY_IN_SECONDS ) );
+    $days_remaining = max( 0, Helpers\get_days_until( (string) $end_date ) );
 }
 
 // Context. The figures a refresh can change live here, ready to display,
@@ -161,12 +161,16 @@ $wrapper_attributes = get_block_wrapper_attributes( $wrapper_attrs );
         </div>
         <?php endif; ?>
 
-        <?php if ( $show_end_date && $days_remaining !== null ) : ?>
+        <?php if ( $show_end_date && 0 === $days_remaining ) : ?>
+        <div class="sd-stat sd-stat-time">
+            <span class="sd-stat-label"><?php esc_html_e( 'Last day', 'shelterkit-donations' ); ?></span>
+        </div>
+        <?php elseif ( $show_end_date && $days_remaining !== null ) : ?>
         <div class="sd-stat sd-stat-time">
             <span class="sd-stat-value">
                 <?php echo esc_html( number_format_i18n( $days_remaining ) ); ?>
             </span>
-            <span class="sd-stat-label"><?php esc_html_e( 'days left', 'shelterkit-donations' ); ?></span>
+            <span class="sd-stat-label"><?php echo esc_html( _n( 'day left', 'days left', $days_remaining, 'shelterkit-donations' ) ); ?></span>
         </div>
         <?php elseif ( $show_end_date && ! $is_active ) : ?>
         <div class="sd-stat sd-stat-ended">

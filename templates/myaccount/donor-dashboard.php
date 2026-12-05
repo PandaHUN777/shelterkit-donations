@@ -31,8 +31,9 @@ $memorials_url  = wc_get_account_endpoint_url( 'my-memorials' );
 $days_remaining = null;
 $is_expiring    = false;
 if ( $membership && ! empty( $membership['end_date'] ) ) {
-    $days_remaining = (int) ( ( strtotime( $membership['end_date'] ) - time() ) / DAY_IN_SECONDS );
-    $is_expiring = $days_remaining >= 0 && $days_remaining <= 30;
+    // Days to the end date, its last day, in the site's time zone (#93).
+    $days_remaining = Helpers\get_days_until( (string) $membership['end_date'] );
+    $is_expiring    = $days_remaining >= 0 && $days_remaining <= 30;
 }
 ?>
 <div class="sd-donor-dashboard">
@@ -64,11 +65,15 @@ if ( $membership && ! empty( $membership['end_date'] ) ) {
             <?php if ( $is_expiring ) : ?>
                 <span class="sd-expiry-warning">
                     <?php
-                    echo esc_html( sprintf(
-                        /* translators: %d: number of days remaining */
-                        _n( 'Expires in %d day!', 'Expires in %d days!', $days_remaining, 'shelterkit-donations' ),
-                        $days_remaining
-                    ) );
+                    if ( 0 === $days_remaining ) {
+                        esc_html_e( 'Expires today!', 'shelterkit-donations' );
+                    } else {
+                        echo esc_html( sprintf(
+                            /* translators: %d: number of days remaining */
+                            _n( 'Expires in %d day!', 'Expires in %d days!', $days_remaining, 'shelterkit-donations' ),
+                            $days_remaining
+                        ) );
+                    }
                     ?>
                 </span>
             <?php else : ?>

@@ -11,11 +11,27 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Cron;
 
+use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Admin\Settings;
+use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Query;
+use Starter_Shelter\Helpers;
 
 /**
  * Handles scheduled membership renewal reminder emails.
+ *
+ * Every day, each member whose membership ends within the reminder period
+ * (30 days unless changed) and who hasn't had a reminder for it is sent
+ * one. The period is a window, not a single day, so a day WP-Cron doesn't
+ * run loses no one (#90).
+ *
+ * The window starts where the first run after 4.2.0 started: until then no
+ * reminder had ever been sent, and that run would otherwise have emailed
+ * every member ending within the period at once.
+ *
+ * Every reminder, whether the daily job's or one an admin sends from the
+ * Memberships list, goes through send(), which decides whether the member
+ * should get one and records that they did.
  *
  * @since 1.0.0
  */
@@ -36,6 +52,17 @@ class Renewal_Reminder {
      * @var string
      */
     private const REMINDER_SENT_META = '_skdon_renewal_reminder_sent';
+
+    /**
+     * Where admin-sent reminders were recorded before 4.2.0. Read, not written.
+     */
+    private const LEGACY_SENT_META = '_skdon_reminder_sent_date';
+
+    /**
+     * Option: the earliest end date the daily reminders cover, set by their
+     * first run.
+     */
+    public const START_OPTION = 'skdon_reminders_start';
 
     /**
      * Initialize the cron handler.
@@ -62,11 +89,11 @@ class Renewal_Reminder {
         if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
             // Schedule for 9 AM in the site's time zone. current_time( 'timestamp' )
             // is shifted by the zone's offset, so this used to land at 9 AM UTC (#62).
-            $timestamp = (int) \Starter_Shelter\Helpers\local_timestamp( 'today 9:00' );
+            $timestamp = (int) Helpers\local_timestamp( 'today 9:00' );
 
             // If 9 AM has already passed today, schedule for tomorrow.
             if ( $timestamp < time() ) {
-                $timestamp = (int) \Starter_Shelter\Helpers\local_timestamp( 'tomorrow 9:00' );
+                $timestamp = (int) Helpers\local_timestamp( 'tomorrow 9:00' );
             }
 
             wp_schedule_event( $timestamp, 'daily', self::CRON_HOOK );
@@ -92,102 +119,233 @@ class Renewal_Reminder {
      * @since 1.0.0
      */
     public static function process_reminders(): void {
-        // Check if feature is enabled.
         if ( ! Settings::is_feature_enabled( 'renewal_reminders' ) ) {
             return;
         }
-
-        // Get reminder days setting.
-        $reminder_days = Settings::get( 'renewal_reminder_days', 30 );
-
-        // Calculate the target date.
-        $target_date = wp_date( 'Y-m-d', strtotime( "+{$reminder_days} days" ) );
-
-        // Query memberships expiring on the target date.
-        $expiring_memberships = self::get_expiring_memberships( $target_date );
-
-        // One log entry for the day's reminders, only on a day that has any (#36).
-        $run    = $expiring_memberships ? \Starter_Shelter\Admin\Activity_Log::begin_run( 'renewal_reminders', [ 'end_date' => $target_date ], 'cron' ) : '';
-        $before = did_action( 'starter_shelter_renewal_reminder_sent' );
-
-        foreach ( $expiring_memberships as $membership ) {
-            self::send_reminder( $membership );
+        // Turned off under WooCommerce → Settings → Emails: nothing to try.
+        if ( class_exists( \Starter_Shelter\Emails\Email_Factory::class ) && ! \Starter_Shelter\Emails\Email_Factory::is_email_enabled( 'membership-renewal' ) ) {
+            return;
         }
 
-        if ( $run ) {
-            $sent = did_action( 'starter_shelter_renewal_reminder_sent' ) - $before;
-            \Starter_Shelter\Admin\Activity_Log::finish_run( $run, [ 'sent' => $sent, 'skipped' => count( $expiring_memberships ) - $sent ] );
+        [ $from, $to ] = self::window();
+
+        $due     = [];
+        $skipped = 0;
+        foreach ( self::get_expiring_memberships( $from, $to ) as $membership ) {
+            if ( self::reason_not_to_send( $membership ) ) {
+                ++$skipped;
+            } else {
+                $due[] = $membership;
+            }
+        }
+
+        // One log entry for the day's reminders, only on a day that sends any (#36).
+        $sent   = 0;
+        $failed = 0;
+        if ( $due ) {
+            $run = Activity_Log::begin_run( 'renewal_reminders', [ 'from' => $from, 'to' => $to ], 'cron' );
+            foreach ( $due as $membership ) {
+                if ( true === self::deliver( $membership ) ) {
+                    ++$sent;
+                } else {
+                    ++$failed;
+                }
+            }
+            Activity_Log::finish_run( $run, [ 'sent' => $sent, 'skipped' => $skipped, 'failed' => $failed ] );
         }
 
         /**
          * Fires after renewal reminders have been processed.
          *
          * @since 1.0.0
+         * @since 4.2.0 The date is the last end date the window covers.
          *
          * @param int    $count       Number of reminders sent.
-         * @param string $target_date The target expiration date.
+         * @param string $target_date The last end date reminders were sent for.
          */
-        do_action( 'starter_shelter_renewal_reminders_processed', count( $expiring_memberships ), $target_date );
+        do_action( 'starter_shelter_renewal_reminders_processed', $sent, $to );
     }
 
     /**
-     * Get memberships expiring on a specific date.
+     * The end dates today's run covers, first and last (Y-m-d).
+     *
+     * The last is the reminder period from today. The first is today, or
+     * the first run's last end date while that is still ahead.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private static function window(): array {
+        $days  = max( 0, (int) Settings::get( 'renewal_reminder_days', 30 ) );
+        $today = Helpers\site_today();
+        $to    = ( new \DateTimeImmutable( $today, wp_timezone() ) )->modify( "+{$days} days" )->format( 'Y-m-d' );
+
+        $start = (string) get_option( self::START_OPTION, '' );
+        if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) ) {
+            $start = $to;
+            update_option( self::START_OPTION, $start, false );
+        }
+
+        return [ max( $today, $start ), $to ];
+    }
+
+    /**
+     * Memberships ending between two dates that haven't had a reminder.
      *
      * @since 1.0.0
+     * @since 4.2.0 Takes a range of end dates, and includes memberships with
+     *              no status saved, which is every one bought at checkout.
      *
-     * @param string $target_date The target expiration date (Y-m-d).
-     * @return array Array of membership data.
+     * @param string $from First end date (Y-m-d).
+     * @param string $to   Last end date (Y-m-d).
+     * @return array Hydrated memberships.
      */
-    private static function get_expiring_memberships( string $target_date ): array {
-        // Query methods auto-prefix fields with _skdon_, so pass the
-        // bare field name (not the full meta key).
-        return Query::for( 'skdon_membership' )
-            ->where( 'end_date', $target_date )
-            ->whereCompare( 'status', 'cancelled', '!=' )
+    private static function get_expiring_memberships( string $from, string $to ): array {
+        // Query methods auto-prefix fields with _skdon_, so pass the bare
+        // field name. A status is saved only on cancelling, so cancelled
+        // memberships are left out after loading: a meta query for
+        // "status is not cancelled" matches only rows that have a status.
+        $memberships = Query::for( 'skdon_membership' )
+            ->whereDateBetween( 'end_date', $from, $to )
             ->whereNotExists( 'renewal_reminder_sent' )
+            ->whereNotExists( 'reminder_sent_date' )
+            ->orderBy( 'end_date', 'ASC', 'DATE' )
             ->get();
+
+        return array_values( array_filter(
+            $memberships,
+            static fn ( array $m ): bool => 'cancelled' !== ( $m['status'] ?? '' )
+        ) );
     }
 
     /**
-     * Send a renewal reminder for a membership.
+     * Email a member their renewal reminder now.
      *
-     * @since 1.0.0
+     * The one way a reminder is sent, by the daily job or from the
+     * Memberships list. Sends nothing to a member who shouldn't get one.
      *
-     * @param array $membership The membership data.
+     * @since 4.2.0
+     *
+     * @param int  $membership_id Membership post ID.
+     * @param bool $again         Send even if the member already had one.
+     * @return bool|\WP_Error True when sent, or why it wasn't.
      */
-    private static function send_reminder( array $membership ): void {
-        $membership_id = $membership['id'] ?? 0;
-        $donor_id      = $membership['donor_id'] ?? 0;
-
-        if ( ! $membership_id || ! $donor_id ) {
-            return;
+    public static function send( int $membership_id, bool $again = false ): bool|\WP_Error {
+        $membership = $membership_id > 0 ? Entity_Hydrator::get( 'skdon_membership', $membership_id ) : null;
+        if ( ! $membership ) {
+            return self::error( 'not_found' );
         }
 
-        // Check if reminder was already sent (double-check).
-        $already_sent = get_post_meta( $membership_id, self::REMINDER_SENT_META, true );
+        $reason = self::reason_not_to_send( $membership, $again );
+        return $reason ?? self::deliver( $membership );
+    }
 
-        if ( $already_sent ) {
-            return;
+    /**
+     * Why a reminder wasn't sent, by reason, as staff are told it.
+     *
+     * @return array<string, string>
+     */
+    public static function reasons(): array {
+        return [
+            'not_found'      => __( 'The membership could not be found.', 'shelterkit-donations' ),
+            'cancelled'      => __( 'The membership was cancelled.', 'shelterkit-donations' ),
+            'expired'        => __( 'The membership has already ended.', 'shelterkit-donations' ),
+            'already_sent'   => __( 'The member was already sent a reminder.', 'shelterkit-donations' ),
+            'renewed'        => __( 'The member has already renewed.', 'shelterkit-donations' ),
+            'opted_out'      => __( 'The member turned off renewal reminders.', 'shelterkit-donations' ),
+            'no_donor_email' => __( 'The member has no email address.', 'shelterkit-donations' ),
+            'email_disabled' => __( 'The Membership Renewal Reminder email is turned off under WooCommerce → Settings → Emails.', 'shelterkit-donations' ),
+        ];
+    }
+
+    private static function error( string $code ): \WP_Error {
+        return new \WP_Error( $code, self::reasons()[ $code ] ?? $code );
+    }
+
+    /**
+     * Why a member shouldn't get a reminder for a membership, or null.
+     *
+     * @param array $membership Hydrated membership.
+     * @param bool  $again      Whether an earlier reminder may be repeated.
+     * @return \WP_Error|null
+     */
+    private static function reason_not_to_send( array $membership, bool $again = false ): ?\WP_Error {
+        $membership_id = (int) ( $membership['id'] ?? 0 );
+        $donor_id      = (int) ( $membership['donor_id'] ?? 0 );
+        $end_date      = (string) ( $membership['end_date'] ?? '' );
+
+        if ( 'cancelled' === ( $membership['status'] ?? '' ) ) {
+            return self::error( 'cancelled' );
+        }
+        if ( ! Helpers\is_membership_active( $end_date ) ) {
+            return self::error( 'expired' );
+        }
+        if ( ! $again && self::was_reminder_sent( $membership_id ) ) {
+            return self::error( 'already_sent' );
+        }
+        if ( self::has_later_membership( $membership_id, $donor_id, $end_date ) ) {
+            return self::error( 'renewed' );
+        }
+        if ( ! Helpers\donor_wants_renewal_reminders( $donor_id ) ) {
+            return self::error( 'opted_out' );
+        }
+        if ( ! Helpers\donor_can_be_emailed( $donor_id ) ) {
+            return self::error( 'no_donor_email' );
+        }
+        return null;
+    }
+
+    /**
+     * Whether the donor has another membership, not cancelled, that ends
+     * after this one: they renewed early, or bought a second (#87).
+     *
+     * @param int    $membership_id This membership.
+     * @param int    $donor_id      Its donor.
+     * @param string $end_date      Its end date.
+     * @return bool
+     */
+    private static function has_later_membership( int $membership_id, int $donor_id, string $end_date ): bool {
+        if ( $donor_id <= 0 || '' === $end_date ) {
+            return false;
+        }
+        // A membership that starts later is saved as a scheduled post.
+        $later = Query::for( 'skdon_membership' )
+            ->status( [ 'publish', 'future' ] )
+            ->where( 'donor_id', $donor_id )
+            ->whereCompare( 'end_date', $end_date, '>', 'DATE' )
+            ->get();
+        foreach ( $later as $other ) {
+            if ( (int) $other['id'] !== $membership_id && 'cancelled' !== ( $other['status'] ?? '' ) ) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Send the reminder email and record it.
+     *
+     * @param array $membership Hydrated membership.
+     * @return bool|\WP_Error
+     */
+    private static function deliver( array $membership ): bool|\WP_Error {
+        $membership_id = (int) $membership['id'];
+        $donor_id      = (int) ( $membership['donor_id'] ?? 0 );
+
+        $sent = Helpers\send_record_email( 'membership-renewal', [
+            'membership_id' => $membership_id,
+            'donor_id'      => $donor_id,
+        ] );
+        if ( true !== $sent ) {
+            return $sent;
         }
 
-        // Check donor's communication preferences. Canonical key is
-        // `_skdon_communication_preferences`; `_skdon_email_preferences` is read
-        // as a fallback for legacy rows (CC-2 read-both, write-canonical).
-        $donor_prefs = get_post_meta( $donor_id, '_skdon_communication_preferences', true );
-        if ( ! is_array( $donor_prefs ) ) {
-            $donor_prefs = get_post_meta( $donor_id, '_skdon_email_preferences', true );
-        }
-
-        if ( is_array( $donor_prefs ) && isset( $donor_prefs['renewal_reminders'] ) && ! $donor_prefs['renewal_reminders'] ) {
-            // Donor has opted out of renewal reminders.
-            return;
-        }
+        update_post_meta( $membership_id, self::REMINDER_SENT_META, current_time( 'mysql' ) );
 
         /**
-         * Fires to send a membership expiring reminder email.
+         * Fires after a member is sent a renewal reminder.
          *
-         * This hook is listened to by the Config_Email class which sends
-         * the "membership-renewal" email.
+         * Until 4.2.0 this hook sent the email. It still fires, after the
+         * email has gone; starter_shelter_renewal_reminder_sent says the same.
          *
          * @since 1.0.0
          *
@@ -195,9 +353,6 @@ class Renewal_Reminder {
          * @param int $donor_id      The donor post ID.
          */
         do_action( 'starter_shelter_membership_expiring', $membership_id, $donor_id );
-
-        // Mark reminder as sent.
-        update_post_meta( $membership_id, self::REMINDER_SENT_META, wp_date( 'Y-m-d H:i:s' ) );
 
         /**
          * Fires after a renewal reminder has been sent.
@@ -209,42 +364,22 @@ class Renewal_Reminder {
          * @param array $membership    The membership data.
          */
         do_action( 'starter_shelter_renewal_reminder_sent', $membership_id, $donor_id, $membership );
+
+        return true;
     }
 
     /**
      * Manually trigger a reminder for a specific membership.
      *
      * @since 1.0.0
+     * @deprecated 4.2.0 Use send(), which says why nothing was sent.
      *
      * @param int  $membership_id The membership post ID.
      * @param bool $force         Whether to force send even if already sent.
      * @return bool True if reminder was sent.
      */
     public static function send_manual_reminder( int $membership_id, bool $force = false ): bool {
-        // Get membership data.
-        $membership = \Starter_Shelter\Core\Entity_Hydrator::get( 'skdon_membership', $membership_id );
-
-        if ( ! $membership ) {
-            return false;
-        }
-
-        // Check if already sent (unless forcing).
-        if ( ! $force ) {
-            $already_sent = get_post_meta( $membership_id, self::REMINDER_SENT_META, true );
-
-            if ( $already_sent ) {
-                return false;
-            }
-        }
-
-        // Clear the sent flag if forcing.
-        if ( $force ) {
-            delete_post_meta( $membership_id, self::REMINDER_SENT_META );
-        }
-
-        self::send_reminder( $membership );
-
-        return true;
+        return true === self::send( $membership_id, $force );
     }
 
     /**
@@ -258,6 +393,7 @@ class Renewal_Reminder {
      */
     public static function reset_reminder_flag( int $membership_id ): void {
         delete_post_meta( $membership_id, self::REMINDER_SENT_META );
+        delete_post_meta( $membership_id, self::LEGACY_SENT_META );
     }
 
     /**
@@ -269,7 +405,7 @@ class Renewal_Reminder {
      * @return bool True if reminder was sent.
      */
     public static function was_reminder_sent( int $membership_id ): bool {
-        return (bool) get_post_meta( $membership_id, self::REMINDER_SENT_META, true );
+        return null !== self::get_reminder_sent_date( $membership_id );
     }
 
     /**
@@ -281,8 +417,9 @@ class Renewal_Reminder {
      * @return string|null The date/time or null if not sent.
      */
     public static function get_reminder_sent_date( int $membership_id ): ?string {
-        $sent = get_post_meta( $membership_id, self::REMINDER_SENT_META, true );
+        $sent = get_post_meta( $membership_id, self::REMINDER_SENT_META, true )
+            ?: get_post_meta( $membership_id, self::LEGACY_SENT_META, true );
 
-        return $sent ?: null;
+        return $sent ? (string) $sent : null;
     }
 }

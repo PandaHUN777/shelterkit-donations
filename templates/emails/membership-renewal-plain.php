@@ -9,6 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Emails\Reminder_Opt_Out;
 use Starter_Shelter\Helpers;
 
 $membership = $data['membership'] ?? [];
@@ -42,7 +43,7 @@ echo '= ' . esc_html__( 'Renew Your Membership', 'shelterkit-donations' ) . " =\
 printf(
     /* translators: %s: renewal URL */
     esc_html__( 'Renew here: %s', 'shelterkit-donations' ),
-    esc_url( home_url( '/membership/' ) )
+    esc_url( Helpers\get_membership_page_url() ?: home_url( '/' ) )
 );
 echo "\n\n";
 
@@ -58,6 +59,17 @@ echo "\n\n";
 
 echo esc_html__( 'Warm regards,', 'shelterkit-donations' ) . "\n";
 echo esc_html( get_bloginfo( 'name' ) ) . "\n";
+
+$reminder_donor_id = (int) ( $donor['id'] ?? $membership['donor_id'] ?? 0 );
+if ( $reminder_donor_id > 0 ) {
+    echo "\n";
+    printf(
+        /* translators: %s: a link that stops renewal reminders. */
+        esc_html__( 'To stop these reminders: %s', 'shelterkit-donations' ),
+        esc_url( Reminder_Opt_Out::url( $reminder_donor_id ) )
+    );
+    echo "\n";
+}
 
 echo "\n=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n\n";
 

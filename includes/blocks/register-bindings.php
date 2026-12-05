@@ -251,7 +251,7 @@ function get_campaign_value( array $source_args, $block_instance, string $attrib
         'remaining_formatted' => Helpers\format_currency( max( 0, $goal - $raised ) ),
         'end_date'           => $end_date,
         'end_date_formatted' => $end_date ? Helpers\format_date( $end_date ) : '',
-        'is_active'          => ! $end_date || strtotime( $end_date ) >= time(),
+        'is_active'          => Helpers\is_campaign_active( (string) $end_date ),
         'donor_count'        => calculate_campaign_donors( $campaign->term_id ),
     ];
 

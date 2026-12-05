@@ -17,6 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Emails\Reminder_Opt_Out;
 use Starter_Shelter\Helpers;
 
 $membership = $data['membership'] ?? [];
@@ -64,7 +65,7 @@ do_action( 'woocommerce_email_header', $heading, $email );
 </p>
 
 <p style="text-align: center; margin: 30px 0;">
-    <a href="<?php echo esc_url( home_url( '/membership/' ) ); ?>" style="display: inline-block; background-color: #28a745; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+    <a href="<?php echo esc_url( Helpers\get_membership_page_url() ?: home_url( '/' ) ); ?>" style="display: inline-block; background-color: #28a745; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
         <?php esc_html_e( 'Renew My Membership', 'shelterkit-donations' ); ?>
     </a>
 </p>
@@ -104,6 +105,19 @@ do_action( 'woocommerce_email_header', $heading, $email );
     <?php esc_html_e( 'Warm regards,', 'shelterkit-donations' ); ?><br>
     <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 </p>
+
+<?php $reminder_donor_id = (int) ( $donor['id'] ?? $membership['donor_id'] ?? 0 ); ?>
+<?php if ( $reminder_donor_id > 0 ) : ?>
+<p style="font-size: 12px; color: #777777;">
+    <?php
+    printf(
+        /* translators: %s: a link that stops renewal reminders. */
+        esc_html__( 'Don\'t want these reminders? %s', 'shelterkit-donations' ),
+        '<a href="' . esc_url( Reminder_Opt_Out::url( $reminder_donor_id ) ) . '">' . esc_html__( 'Stop renewal reminders', 'shelterkit-donations' ) . '</a>'
+    );
+    ?>
+</p>
+<?php endif; ?>
 
 <?php
 do_action( 'starter_shelter_membership_renewal_email_footer', $membership, $donor, $email );

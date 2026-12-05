@@ -122,6 +122,10 @@ the database or in post content rather than being code:
   - The `sd_amount`, `sd_allocation` and `sd_campaign` add-to-cart URL
     parameters, which can sit in links on a shelter's own pages. They kept
     their `sd_` names through the prefix change.
+  - The `skdon_reminders` and `skdon_key` arguments of the "Stop renewal
+    reminders" link, which sit in reminders already sent. So does how the
+    key is made (`Emails\Reminder_Opt_Out::key()`): changing it breaks every
+    link sent before.
 - **The 12 `shelter-donations/*` block names** and the 9 Interactivity store
   namespaces — these appear in saved post content
 - The `shelter-donations/v1` REST namespace

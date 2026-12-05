@@ -14,6 +14,7 @@ namespace Starter_Shelter\Admin;
 use Starter_Shelter\Admin\Import_Export\CSV_Exporter;
 use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Family_Notification;
+use Starter_Shelter\Cron\Renewal_Reminder;
 use Starter_Shelter\Emails\Email_Factory;
 use Starter_Shelter\Helpers;
 
@@ -82,29 +83,16 @@ class Quick_Actions {
             wp_die( esc_html__( 'Invalid request.', 'shelterkit-donations' ) );
         }
 
-        $membership = Entity_Hydrator::get( 'skdon_membership', $membership_id );
-        if ( ! $membership ) {
-            wp_die( esc_html__( 'Membership not found.', 'shelterkit-donations' ) );
-        }
+        // Through the same path as the daily reminders, so the daily job
+        // knows this member has had one (#90). Sent again if asked again.
+        $sent = Renewal_Reminder::send( $membership_id, true );
 
-        $donor_id = $membership['donor_id'] ?? 0;
-
-        // Send the renewal reminder email directly; this is a manual
-        // re-trigger, not the cron-driven `starter_shelter_membership_expiring`
-        // broadcast event.
-        Email_Factory::trigger_email( 'membership-renewal', [
-            'membership_id' => $membership_id,
-            'donor_id'      => $donor_id,
-        ] );
-
-        // Track that reminder was sent.
-        update_post_meta( $membership_id, '_skdon_reminder_sent_date', current_time( 'mysql' ) );
-
-        wp_safe_redirect( add_query_arg( [
-            'post_type' => 'skdon_membership',
-            'sd_action' => 'reminder_sent',
-            'sd_count'  => 1,
-        ], admin_url( 'edit.php' ) ) );
+        wp_safe_redirect( add_query_arg(
+            true === $sent
+                ? [ 'post_type' => 'skdon_membership', 'sd_action' => 'reminder_sent', 'sd_count' => 1 ]
+                : [ 'post_type' => 'skdon_membership', 'sd_action' => 'reminder_not_sent', 'sd_count' => 1, 'skdon_reason' => is_wp_error( $sent ) ? $sent->get_error_code() : '' ],
+            admin_url( 'edit.php' )
+        ) );
         exit;
     }
 
@@ -483,18 +471,15 @@ class Quick_Actions {
 
         switch ( $action ) {
             case 'sd_send_reminders':
+                $failed = 0;
                 foreach ( $post_ids as $membership_id ) {
-                    $membership = Entity_Hydrator::get( 'skdon_membership', $membership_id );
-                    if ( $membership ) {
-                        Email_Factory::trigger_email( 'membership-renewal', [
-                            'membership_id' => $membership_id,
-                            'donor_id'      => $membership['donor_id'] ?? 0,
-                        ] );
-                        update_post_meta( $membership_id, '_skdon_reminder_sent_date', current_time( 'mysql' ) );
+                    if ( true === Renewal_Reminder::send( (int) $membership_id, true ) ) {
                         ++$count;
+                    } else {
+                        ++$failed;
                     }
                 }
-                return add_query_arg( [ 'sd_action' => 'reminders_sent', 'sd_count' => $count ], $redirect_url );
+                return add_query_arg( [ 'sd_action' => 'reminders_sent', 'sd_count' => $count, 'skdon_failed' => $failed ], $redirect_url );
 
             case 'sd_extend_30_days':
                 foreach ( $post_ids as $membership_id ) {
@@ -599,6 +584,13 @@ class Quick_Actions {
             }
         }
 
+        if ( in_array( $action, [ 'reminder_not_sent', 'reminders_sent' ], true ) ) {
+            self::reminder_failure_notice( $action );
+            if ( 'reminder_not_sent' === $action ) {
+                return;
+            }
+        }
+
         if ( ! $action || ! $count ) {
             return;
         }
@@ -632,6 +624,43 @@ class Quick_Actions {
                 esc_html( $message )
             );
         }
+    }
+
+    /**
+     * Renewal reminders that weren't sent, from the row action or the bulk
+     * action, and why.
+     *
+     * @param string $action reminder_not_sent (one) or reminders_sent (bulk).
+     */
+    private static function reminder_failure_notice( string $action ): void {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- a count and a reason shown in a notice, after a redirect from a checked action.
+        $failed = 'reminder_not_sent' === $action ? 1 : absint( $_GET['skdon_failed'] ?? 0 );
+        $reason = sanitize_key( wp_unslash( $_GET['skdon_reason'] ?? '' ) );
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+        if ( ! $failed ) {
+            return;
+        }
+
+        if ( 'reminder_not_sent' === $action ) {
+            $message = sprintf(
+                /* translators: %s: why, e.g. "The member has already renewed." */
+                __( 'The renewal reminder wasn\'t sent. %s', 'shelterkit-donations' ),
+                Renewal_Reminder::reasons()[ $reason ] ?? __( 'Check that the site can send email.', 'shelterkit-donations' )
+            );
+        } else {
+            $message = sprintf(
+                /* translators: %d: number of memberships. */
+                _n(
+                    '%d member wasn\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled.',
+                    '%d members weren\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled.',
+                    $failed,
+                    'shelterkit-donations'
+                ),
+                $failed
+            );
+        }
+
+        printf( '<div class="notice notice-warning is-dismissible"><p>%s</p></div>', esc_html( $message ) );
     }
 
     /**
