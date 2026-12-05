@@ -39,9 +39,13 @@ copy and published its real memorials and members.
    site that already has donors or orders, makes up every person, business
    and pet, uses example addresses, and sets the time zone to Los Angeles.
    Set `SKDON_DEMO_FONT` to a TrueType font for nicer business logos.
-3. Optionally, put a real gift through: a memorial with the family told,
-   bought at checkout and completed by an admin, then edited. Screenshot 8,
-   a record's history, shows that sequence.
+3. Put a real gift through for screenshot 8, a record's history, which the
+   seed can't fake. On the Give in Memory page, as a visitor, give in memory
+   of Bella (a pet) as Luis Ortega, with the family to be told, and check out
+   with a check payment. Complete the order in wp-admin: done with WP-CLI,
+   the history credits WP-CLI instead of the admin. Then edit the memorial's
+   tribute message on its edit screen. The capture script finds the memorial
+   by the name Bella.
 4. Capture:
 
    ```sh
@@ -50,8 +54,9 @@ copy and published its real memorials and members.
    ```
 
    It has no default site, and refuses unless every donor has an example
-   address. It writes `screenshot-1.png` to `screenshot-10.png` in caption
-   order.
+   address. It writes `screenshot-1.png` to `screenshot-11.png` in caption
+   order. Screenshot 11 imports a made-up Square export that the script
+   writes itself.
 
 Review `screenshots-draft/`, copy the keepers into this directory, and run
 `bin/check-screenshots.sh`.

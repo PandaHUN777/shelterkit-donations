@@ -113,9 +113,12 @@ the database or in post content rather than being code:
   WooCommerce saves each email's settings under its ID.
 - The cron hook `skdon_cleanup_activity_log` and the `skdon_activity_log` table
 - Names that live outside the database, where no migration can reach them:
-  the `sd_candles` cookie, and the `sd_amount`, `sd_allocation` and
-  `sd_campaign` add-to-cart URL parameters, which can sit in links on a
-  shelter's own pages. They kept their `sd_` names through the prefix change.
+  - The `skdon_candles` cookie. 4.0 renamed it from `sd_candles`, and the
+    candles visitors had already lit showed as unlit to them until they lit
+    them again. Don't rename it a second time.
+  - The `sd_amount`, `sd_allocation` and `sd_campaign` add-to-cart URL
+    parameters, which can sit in links on a shelter's own pages. They kept
+    their `sd_` names through the prefix change.
 - **The 12 `shelter-donations/*` block names** and the 9 Interactivity store
   namespaces — these appear in saved post content
 - The `shelter-donations/v1` REST namespace

@@ -10,11 +10,11 @@ Animal shelter donations, memberships, and memorials management for WordPress 6.
 
 ## Installation
 
-1. Clone or download this repository into `wp-content/plugins/shelter-donations/` (the directory name must match the `shelterkit-donations` slug/textdomain).
-2. Run `composer install --no-dev` for production, or `composer install` to include dev dependencies (PHPCS, PHPCompatibility, PHPUnit polyfills).
+1. Clone or download this repository into `wp-content/plugins/shelterkit-donations/`. The directory name must match the `shelterkit-donations` slug and text domain.
+2. The plugin has no runtime Composer dependencies, so it runs without a Composer step. Run `composer install` to add the development tools (PHPCS, PHPCompatibility, PHPUnit).
 3. Activate the plugin in **Plugins → Installed Plugins**.
 4. Activate WooCommerce if not already active.
-5. Visit **Shelter Donations → Settings → Products** to set up donation products.
+5. Visit **ShelterKit Donations → Settings → Products** to set up donation products.
 
 ## Development Setup
 
@@ -30,17 +30,17 @@ composer lint
 # Auto-fix what PHPCS can
 composer lint:fix
 
-# Run the config/code contract validator (13 checks; see "Validator" below)
+# Run the config/code contract validator (12 checks; see "Validator" below)
 wp shelterkit-donations validate
 ```
 
-CI runs the syntax check on PHP 8.1/8.2/8.3 plus the PHPCS lint on every push to `main`.
+CI runs on every pull request and every push to `main`: version consistency, PHPCS, a PHP 8.1/8.2/8.3 syntax check, unit and integration tests on each of those versions, WooCommerce integration tests, a check that the translation template is up to date, and Plugin Check.
 
 ## Architecture
 
 The plugin follows a **config-driven, layered architecture**:
 
-- **Manifest Layer** — Per-entity PHP-array files in `config/manifests/` (`skdon_donation.php`, `skdon_membership.php`, `skdon_memorial.php`, `skdon_donor.php`, plus `_shared.php`) are the single source of truth for each entity's field declarations, abilities, products, meta-boxes, checkout-fields, and emails. `Field_Manifest` merges them into the runtime config before consumers see it.
+- **Manifest Layer** — Per-entity PHP-array files in `config/manifests/` (`skdon_donation.php`, `skdon_membership.php`, `skdon_memorial.php`, `skdon_donor.php`, plus `_shared.php`) are the single source of truth for each entity's field declarations, abilities, products, meta-boxes, and emails. `Field_Manifest` merges them into the runtime config before consumers see it.
 - **Legacy JSON Layer** — A few cross-cutting files remain in `config/` for things that aren't entity-owned by design: `products.json` (cross-product blocks like `legacy_products` and `sku_attribute_mapping`), `abilities.json` (cross-entity `shelter-reports/*` aggregations), `post-types.json`, `taxonomies.json`, and shared `schemas/`.
 - **Infrastructure Layer** — Reusable PHP classes (`Config`, `Field_Manifest`, `Entity_Hydrator`, `Query`, `CPT_Registry`) read config and do the heavy lifting.
 - **Abilities Layer** — Discrete operations registered via the WordPress 6.9+ Abilities API with JSON Schema validation.
@@ -75,11 +75,11 @@ return [
 ];
 ```
 
-The `$entity` ref convention lets ability/product/email/checkout-field schemas reuse entity field declarations without duplication (no schema-vs-schema drift). External `$ref` resolution, composite-save directives on meta-boxes, and typed `trigger_args` for emails are all supported. See `config/manifests/*.php` for working examples.
+The `$entity` ref convention lets ability/product/email schemas reuse entity field declarations without duplication (no schema-vs-schema drift). External `$ref` resolution, composite-save directives on meta-boxes, and typed `trigger_args` for emails are all supported. See `config/manifests/*.php` for working examples.
 
 ### Validator
 
-`wp shelterkit-donations validate` runs 13 static checks against the manifests + PHP source: ability references, manifest coverage of every layer, producer arg-counts vs declared `trigger_args`, ability return-shape vs `output_schema`, template field references through the entity walker, and more. The validator never executes plugin code — it's pure JSON + PHP-token analysis, fast enough to run on every change. Expect 0 findings on a healthy tree.
+`wp shelterkit-donations validate` runs 12 static checks against the manifests + PHP source: ability references, manifest coverage of every layer, producer arg-counts vs declared `trigger_args`, ability return-shape vs `output_schema`, template field references through the entity walker, and more. The validator never executes plugin code — it's pure JSON + PHP-token analysis, fast enough to run on every change. Expect 0 findings on a healthy tree.
 
 ### Key Directories
 
@@ -108,12 +108,12 @@ templates/           → Email templates (HTML and plain text)
 
 ### WooCommerce Products
 
-The plugin creates four variable products on activation, mapped from `config/products.json`:
+When it is activated with WooCommerce, the plugin creates four variable products, defined in `Core\Activator::$products`. Each manifest's `products` section maps a product to the ability its orders call. The plugin recognises its order items by SKU, so the SKUs never change:
 
-- **General Donations** — allocation-based tiers
-- **In Memoriam Donations** — memorial tribute tiers
-- **Individual Memberships** — tiered annual memberships
-- **Business Memberships** — tiered annual business memberships
+- **Shelter Donations** (`shelter-donations`), a variation per fund
+- **In Memoriam Donations** (`shelter-donations-in-memoriam`), for a person or a pet
+- **Shelter Memberships** (`shelter-memberships`), with variations for the default individual levels
+- **Shelter Business Memberships** (`shelter-memberships-business`), with variations for the default business levels
 
 ## Extending the Plugin
 

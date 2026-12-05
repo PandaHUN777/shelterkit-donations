@@ -14,9 +14,13 @@
  *   WP_URL=http://127.0.0.1:8093 WP_PASS='<demo admin password>' \
  *   node bin/capture-screenshots.js screenshots-draft
  *
- * It writes screenshot-1.png … screenshot-10.png in the order of the readme's
+ * It writes screenshot-1.png … screenshot-11.png in the order of the readme's
  * == Screenshots == captions. Review them, copy the keepers into
  * .wordpress-org/, and run bin/check-screenshots.sh.
+ *
+ * Screenshot 8 needs history the seed script can't fake: a memorial for Bella
+ * bought at checkout, completed in wp-admin and then edited. The steps are in
+ * .wordpress-org/README.md.
  *
  * Optional: WP_USER (default admin); DONOR_USER / DONOR_PASS, the donor the
  * dashboard shot signs in as (default maria / demo-donor-pass, from the seed
@@ -33,6 +37,7 @@
 
 const path = require( 'path' );
 const fs = require( 'fs' );
+const os = require( 'os' );
 
 const PLAYWRIGHT = process.env.PLAYWRIGHT_PATH
 	? path.resolve( process.env.PLAYWRIGHT_PATH )
@@ -84,6 +89,37 @@ async function go( page, url, settle ) {
 		await page.waitForSelector( settle, { timeout: 30000 } ).catch( () => {} );
 	}
 	await page.waitForTimeout( 1200 ); // Fonts, lazy images, hydration.
+}
+
+/**
+ * A made-up day of Square sales at an event booth, as Square's Item Detail
+ * export writes it: gifts to several funds, one variation that names no fund,
+ * merchandise and a membership, which the import leaves out.
+ *
+ * @return {string} The file's path.
+ */
+function squareExport() {
+	const header = 'Date,Time,Time Zone,Category,Item,Qty,Price Point Name,SKU,Modifiers Applied,Gross Sales,Discounts,Net Sales,Tax,Transaction ID,Payment ID,Device Name,Notes,Details,Event Type,Location,Dining Option,Customer ID,Customer Name,Customer Reference ID,Unit,Count,Itemization Type,Fulfillment Note,Channel,Token,Card Brand,PAN Suffix';
+	const sales = [
+		[ '10:05:12', 'Donations', 'Donation', 'General Fund', '20.00', 'T01', 'Grace Lindqvist' ],
+		[ '10:05:12', 'Merch', 'Shelter T-Shirt', 'Large', '22.00', 'T01', 'Grace Lindqvist' ],
+		[ '10:41:37', 'Donations', 'Donation', 'Medical Care', '40.00', 'T02', '' ],
+		[ '11:18:05', 'Donations', 'Donation', 'Food & Supplies', '15.00', 'T03', 'Tomás Herrera' ],
+		[ '12:09:44', 'Merch', '2027 Calendar', 'Regular', '18.00', 'T04', '' ],
+		[ '12:47:20', 'Memberships', 'Membership', 'Family', '50.00', 'T05', 'Priya Natarajan' ],
+		[ '13:32:58', 'Donations', 'Donation', 'Spay/Neuter Clinic', '100.00', 'T06', 'Owen Fitzgerald' ],
+		[ '14:16:03', 'Donations', 'Donation', 'Regular', '10.00', 'T07', '' ],
+		[ '15:02:41', 'Merch', 'Shelter T-Shirt', 'Medium', '22.00', 'T08', '' ],
+	];
+	const lines = sales.map( ( [ time, category, item, variation, amount, txn, customer ] ) => [
+		'2026-11-28', time, 'Pacific Time (US & Canada)', category, item, '1', variation, '', '',
+		`$${ amount }`, '$0.00', `$${ amount }`, '$0.00', `demoFair${ txn }`, `demoFairP${ txn }`, '', '', '',
+		'Payment', 'Harvest Fair Booth', '', '', customer, '', '', '', 'Physical Item', '', 'Square Point of Sale', '', '', '',
+	].join( ',' ) );
+	const dir = fs.mkdtempSync( path.join( os.tmpdir(), 'skdon-demo-' ) );
+	const file = path.join( dir, 'items-2026-11-28.csv' );
+	fs.writeFileSync( file, [ header, ...lines ].join( '\n' ) + '\n' );
+	return file;
 }
 
 async function signedIn( browser, user, pass ) {
@@ -172,29 +208,26 @@ async function signedIn( browser, user, pass ) {
 	await go( admin, `${ a( 'shelterkit-donations-reports' ) }&period=all_time`, '#wpbody-content' );
 	await shot( admin, '#wpbody-content', 6, 1100 );
 
-	// 7. Quick Add, with two memorials entered.
-	await go( admin, a( 'shelterkit-donations-quick-add' ), '#sd-qa-rows' );
+	// 7. Quick Add, with two donations entered: a check from a donor on file,
+	// and the cash from a donation jar at an event, with no donor named.
+	await go( admin, a( 'shelterkit-donations-quick-add-donations' ), '#sd-qa-rows' );
 	const row = ( n ) => admin.locator( '#sd-qa-rows > .sd-qa-row' ).nth( n );
 	await row( 0 ).locator( '.select2-selection' ).click();
 	await admin.keyboard.type( 'Kowal' );
 	await admin.waitForSelector( '.select2-results__option--highlighted, .select2-results__option[aria-selected]', { timeout: 10000 } );
 	await admin.keyboard.press( 'Enter' );
-	await row( 0 ).locator( 'input[name$="[honoree_name]"]' ).fill( 'Duke' );
-	await row( 0 ).locator( 'input[value="pet"]' ).check();
-	await row( 0 ).locator( 'select[name$="[pet_species]"]' ).selectOption( 'dog' );
-	await row( 0 ).locator( 'input[name$="[amount]"]' ).fill( '50' );
-	await row( 0 ).locator( 'textarea[name$="[tribute_message]"]' ).fill( 'Fourteen years of muddy paws and a wagging tail.' );
+	await row( 0 ).locator( 'input[name$="[amount]"]' ).fill( '100' );
+	await row( 0 ).locator( 'select[name$="[allocation]"]' ).selectOption( 'medical-care' );
+	await row( 0 ).locator( 'textarea[name$="[dedication]"]' ).fill( 'In honor of Dr. Reyes and the clinic team' );
 	await row( 0 ).locator( 'input[name$="[email_donor]"]' ).check();
 	await admin.locator( '.sd-qa-add-row' ).click();
-	await row( 1 ).locator( 'input[name$="[donor_name]"]' ).fill( 'Robert Hale' );
-	await row( 1 ).locator( 'input[name$="[donor_email]"]' ).fill( 'robert.hale@example.org' );
-	await row( 1 ).locator( 'select[name$="[dedication_type]"]' ).selectOption( 'honor' );
-	await row( 1 ).locator( 'input[name$="[honoree_name]"]' ).fill( 'Ms. Patel' );
-	await row( 1 ).locator( 'input[name$="[amount]"]' ).fill( '30' );
-	await row( 1 ).locator( '.sd-qa-family-toggle' ).check();
-	await row( 1 ).locator( 'input[name$="[family_name]"]' ).fill( 'The Patel family' );
-	await row( 1 ).locator( 'input[name$="[family_email]"]' ).fill( 'patel.family@example.org' );
-	await row( 1 ).locator( 'input[name$="[email_family]"]' ).check();
+	await row( 1 ).locator( '.sd-qa-no-donor-toggle' ).check();
+	await row( 1 ).locator( 'input[name$="[amount]"]' ).fill( '86.50' );
+	const day = new Date( Date.now() - 6 * 86400000 );
+	const lastWeek = [ day.getFullYear(), day.getMonth() + 1, day.getDate() ].map( ( v ) => String( v ).padStart( 2, '0' ) ).join( '-' );
+	await row( 1 ).locator( 'input[name$="[date]"]' ).fill( lastWeek );
+	await row( 1 ).locator( 'select[name$="[campaign_id]"]' ).selectOption( { label: 'Winter Warmth Fund' } );
+	await admin.evaluate( () => document.activeElement && document.activeElement.blur() );
 	await shot( admin, '#wpbody-content', 7 );
 
 	// 8. A memorial's history: bought at checkout, the family told, then edited.
@@ -213,6 +246,15 @@ async function signedIn( browser, user, pass ) {
 	// 10. Export and a full backup.
 	await go( admin, a( 'shelterkit-donations-import-export' ), '#wpbody-content' );
 	await shot( admin, '#wpbody-content', 10 );
+
+	// 11. A day of Square sales at an event, ready to import. Wider, so the
+	// cards are too and the preview table fits without scrolling.
+	await admin.setViewportSize( { width: 1440, height: 1000 } );
+	await admin.getByRole( 'tab', { name: /^Import/ } ).first().click();
+	const SQUARE = '.sd-import-card:has-text("Import Donations from Square")';
+	await admin.locator( `${ SQUARE } input[type=file]` ).setInputFiles( squareExport() );
+	await admin.locator( SQUARE ).getByText( /Found \d+ gifts? to import/ ).waitFor( { timeout: 30000 } );
+	await shot( admin, SQUARE, 11 );
 
 	await browser.close();
 	console.log( `\nDrafts in ${ OUT }/. Review them, copy the keepers into .wordpress-org/, and run bin/check-screenshots.sh.` );
