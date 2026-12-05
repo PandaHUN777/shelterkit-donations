@@ -56,6 +56,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Transaction ID, so importing an export that overlaps one imported
     before adds only the new sales. A campaign name on the card adds every
     gift in the file to that campaign.
+- **Send Year-End Statements**, beside Add New on the Donors list, emails
+  every donor who gave in a year their giving statement at once (#94).
+  Statements could only be sent one donor at a time.
+  - The screen offers the last five years that have ended, and says how many
+    donors gave in the chosen year, how many already have their statement
+    and how many have no email address, before anything is sent.
+  - The statements go out in the background, 20 at a time, through
+    WooCommerce's Action Scheduler, so the page can be left. The screen
+    shows how far the send has got, and the whole send is one entry in the
+    Activity Log with each email under it. The
+    `starter_shelter_statement_batch_size` filter changes the batch size,
+    for a mail service that limits how fast a site can send.
+  - A donor is sent one statement per year. A statement sent from the
+    Donors list counts, so donors who already have theirs are skipped, and
+    a send that stopped part-way can be started again to finish it. Send
+    Statement on the Donors list still sends one again on request.
 
 ### Fixed
 - **Send Statement on the Donors list sends the year that has ended** (#94).
@@ -98,6 +114,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Memberships, Memorials and Donors cards each left optional columns out.
   `campaign` is now listed for memberships and memorials, which already
   read it.
+- **The ShelterKit Donations menu shows open on the Quick Add screens.** It
+  showed closed, with only the record type's entry highlighted, because a
+  screen with no menu entry of its own was registered with no parent, and
+  WordPress set the menu's parent back to none as it drew the menu. Quick
+  Add Memorials has done this since it was added. The screens are now
+  registered under ShelterKit Donations, with their entries taken out of
+  the menu before it is drawn.
 
 ## [4.1.0] - 2026-12-02
 

@@ -333,6 +333,9 @@ function starter_shelter_admin_init(): void {
     Starter_Shelter\Admin\Membership_Quick_Add::init();
     Starter_Shelter\Admin\Memorial_Quick_Add::init();
 
+    // Year-End Giving Statements: every donor's statement at once (#94).
+    Starter_Shelter\Admin\Statements_Page::init();
+
     // Initialize import/export tools.
     Starter_Shelter\Admin\Import_Export_Page::init();
 
@@ -374,6 +377,9 @@ add_action( 'plugins_loaded', 'starter_shelter_activity_log_init', 25 );
 function starter_shelter_cron_init(): void {
     // Initialize renewal reminder cron.
     Starter_Shelter\Cron\Renewal_Reminder::init();
+
+    // Year-end giving statements, sent in the background (#94).
+    Starter_Shelter\Cron\Statement_Run::init();
 }
 add_action( 'plugins_loaded', 'starter_shelter_cron_init', 25 );
 
@@ -548,6 +554,10 @@ function starter_shelter_deactivate(): void {
     // The cleanup event has no callback while the plugin is inactive, and
     // used to outlive deactivation and uninstall alike (#22).
     Starter_Shelter\Admin\Activity_Log::unschedule_cleanup();
+
+    // Statements still being sent: with the plugin inactive, nothing would
+    // run their batches.
+    Starter_Shelter\Cron\Statement_Run::unschedule();
 
     flush_rewrite_rules();
 }

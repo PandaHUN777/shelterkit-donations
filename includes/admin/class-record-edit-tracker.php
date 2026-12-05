@@ -48,7 +48,7 @@ final class Record_Edit_Tracker {
 		'legacy_synced', 'lifetime_giving', 'logo_approved_by', 'logo_approved_date', 'logo_rejected_by',
 		'logo_rejected_date', 'logo_rejection_reason', 'logo_status', 'processed', 'processing_results',
 		'refunded_amount', 'refunds', 'reminder_sent_date', 'renewal_orders', 'renewal_reminder_sent',
-		'wc_order_item_id',
+		'statements_sent', 'wc_order_item_id',
 	];
 
 	/**

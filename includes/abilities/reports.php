@@ -64,29 +64,12 @@ function annual_summary( array $input ): array|WP_Error {
         );
     }
 
-    $date_from = "$year-01-01";
-    $date_to   = "$year-12-31";
-
-    // Get donations for the year.
-    $donations = Query::for( 'skdon_donation' )
-        ->where( 'donor_id', $donor_id )
-        ->whereDateBetween( 'donation_date', $date_from, $date_to )
-        ->orderBy( 'donation_date', 'ASC' )
-        ->get();
-
-    // Get memorials for the year.
-    $memorials = Query::for( 'skdon_memorial' )
-        ->where( 'donor_id', $donor_id )
-        ->whereDateBetween( 'donation_date', $date_from, $date_to )
-        ->orderBy( 'donation_date', 'ASC' )
-        ->get();
-
-    // Get memberships active during the year.
-    $memberships = Query::for( 'skdon_membership' )
-        ->where( 'donor_id', $donor_id )
-        ->whereDateBetween( 'start_date', $date_from, $date_to )
-        ->orderBy( 'start_date', 'ASC' )
-        ->get();
+    // The year's gifts, as sending everyone's statements selects donors by
+    // them: donations and memorials given that year, memberships begun in it.
+    $gifts       = Helpers\statement_gift_queries( (int) $year, (int) $donor_id );
+    $donations   = $gifts['donations']->orderBy( 'donation_date', 'ASC' )->get();
+    $memorials   = $gifts['memorials']->orderBy( 'donation_date', 'ASC' )->get();
+    $memberships = $gifts['memberships']->orderBy( 'start_date', 'ASC' )->get();
 
     // Calculate totals.
     $donation_total   = array_sum( array_column( $donations, 'amount' ) );

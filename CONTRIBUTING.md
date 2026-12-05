@@ -112,6 +112,9 @@ the database or in post content rather than being code:
 - The WooCommerce email IDs (`skdon_donation_receipt` and the rest).
   WooCommerce saves each email's settings under its ID.
 - The cron hook `skdon_cleanup_activity_log` and the `skdon_activity_log` table
+- The Action Scheduler hook `skdon_send_statements`. A send of year-end
+  statements under way is a queue of batches stored under that name, and a
+  renamed hook would leave them with nothing to run them.
 - Names that live outside the database, where no migration can reach them:
   - The `skdon_candles` cookie. 4.0 renamed it from `sd_candles`, and the
     candles visitors had already lit showed as unlit to them until they lit

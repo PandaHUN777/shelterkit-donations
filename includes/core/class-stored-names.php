@@ -74,6 +74,7 @@ final class Stored_Names {
 		'skdon_products_created',
 		'skdon_settings_turned_on',
 		'skdon_settings_version',
+		'skdon_statement_run',
 		'woocommerce_skdon_donation_receipt_settings',
 		'woocommerce_skdon_donor_annual_summary_settings',
 		'woocommerce_skdon_logo_approved_settings',
@@ -120,5 +121,10 @@ final class Stored_Names {
 	public const CRON_HOOKS = [
 		'skdon_cleanup_activity_log',
 		'starter_shelter_renewal_reminders',
+	];
+
+	/** Action Scheduler hooks the plugin queues work under. */
+	public const QUEUED_HOOKS = [
+		'skdon_send_statements',
 	];
 }
