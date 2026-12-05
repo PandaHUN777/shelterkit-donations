@@ -736,10 +736,14 @@ class List_Columns {
                     break;
 
                 case 'send_statement':
+                    // The link names the year its label shows, so the two
+                    // can't disagree across midnight on 31 December (#94).
+                    $statement_year = Helpers\statement_year();
                     $new_actions['send_statement'] = sprintf(
                         '<a href="%s" class="sd-action-link">%s</a>',
-                        esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=skdon_send_statement&id=' . $post->ID ), 'sd_send_statement_' . $post->ID ) ),
-                        esc_html__( 'Send Statement', 'shelterkit-donations' )
+                        esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=skdon_send_statement&id=' . $post->ID . '&year=' . $statement_year ), 'sd_send_statement_' . $post->ID ) ),
+                        /* translators: %d: the year the giving statement covers. */
+                        esc_html( sprintf( __( 'Send %d Statement', 'shelterkit-donations' ), $statement_year ) )
                     );
                     break;
             }

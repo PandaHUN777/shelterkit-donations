@@ -680,6 +680,70 @@ function send_membership_welcome( int $membership_id ): bool|\WP_Error {
 }
 
 /**
+ * The year a giving statement covers unless someone picks another: the last
+ * completed calendar year, in the site's time zone.
+ *
+ * Statements go out in January, for the year that has just ended. Until #94
+ * the Donors list's Send Statement used the current year, so a statement
+ * sent in January covered a year that had barely begun.
+ *
+ * @param int|null $now The moment to read the date at, as a Unix timestamp.
+ *                      Defaults to now.
+ * @return int
+ */
+function statement_year( ?int $now = null ): int {
+    return (int) wp_date( 'Y', $now ) - 1;
+}
+
+/**
+ * Email a donor their giving statement for one year, now.
+ *
+ * The caller checks that the current user may send it. Sends nothing for a
+ * year with no gifts, so no donor is emailed a statement of $0.00.
+ *
+ * @param int $donor_id Donor post ID.
+ * @param int $year     The calendar year the statement covers.
+ * @return bool|\WP_Error True when sent, or why it wasn't.
+ */
+function send_annual_statement( int $donor_id, int $year ): bool|\WP_Error {
+    if ( ! donor_can_be_emailed( $donor_id ) ) {
+        return new \WP_Error( 'no_donor_email', __( 'The donor has no email address.', 'shelterkit-donations' ) );
+    }
+
+    // The abilities' handler files load with the abilities registry, and
+    // asking for an ability starts it.
+    if ( ! function_exists( '\Starter_Shelter\Abilities\Reports\annual_summary' ) && function_exists( 'wp_get_ability' ) ) {
+        wp_get_ability( 'shelter-reports/annual-summary' );
+    }
+    if ( ! function_exists( '\Starter_Shelter\Abilities\Reports\annual_summary' ) ) {
+        return new \WP_Error( 'no_summary', __( 'The giving summary isn\'t available.', 'shelterkit-donations' ) );
+    }
+
+    $summary = \Starter_Shelter\Abilities\Reports\annual_summary( [ 'donor_id' => $donor_id, 'year' => $year ] );
+    if ( is_wp_error( $summary ) ) {
+        return $summary;
+    }
+
+    $gifts = 0;
+    foreach ( [ 'donations', 'memorials', 'memberships' ] as $kind ) {
+        $gifts += (int) ( $summary[ $kind ]['count'] ?? 0 );
+    }
+    if ( 0 === $gifts ) {
+        return new \WP_Error(
+            'no_gifts',
+            /* translators: %d: a year. */
+            sprintf( __( 'The donor has no gifts recorded in %d.', 'shelterkit-donations' ), $year )
+        );
+    }
+
+    return send_record_email( 'donor-annual-summary', [
+        'donor_id' => $donor_id,
+        'year'     => $year,
+        'summary'  => $summary,
+    ] );
+}
+
+/**
  * Whether a donor has an address an email can go to.
  *
  * The shared Anonymous donor carries a placeholder address, which is not one.

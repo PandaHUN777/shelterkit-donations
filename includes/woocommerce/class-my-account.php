@@ -985,7 +985,7 @@ class My_Account {
      * @return int The default year.
      */
     private static function default_statement_year( int $donor_id ): int {
-        $prior_year = (int) wp_date( 'Y' ) - 1;
+        $prior_year = Helpers\statement_year();
         $years      = self::get_donation_years( $donor_id );
 
         if ( empty( $years ) || in_array( $prior_year, $years, true ) ) {

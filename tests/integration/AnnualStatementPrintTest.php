@@ -111,4 +111,17 @@ final class AnnualStatementPrintTest extends WP_UnitTestCase {
 
         $this->assertSame( (int) wp_date( 'Y' ) - 1, $this->default_year( $donor_id ) );
     }
+
+    /**
+     * The year a statement covers turns over at midnight on 1 January where
+     * the shelter is, not in UTC (#94).
+     */
+    public function test_statement_year_is_the_last_completed_year_in_the_site_time_zone(): void {
+        update_option( 'timezone_string', 'America/New_York' );
+
+        // 22:00 on 31 December 2026 in New York; already 2027 in UTC.
+        $this->assertSame( 2025, \Starter_Shelter\Helpers\statement_year( strtotime( '2027-01-01 03:00:00 UTC' ) ) );
+        // 01:00 on 1 January 2027 in New York.
+        $this->assertSame( 2026, \Starter_Shelter\Helpers\statement_year( strtotime( '2027-01-01 06:00:00 UTC' ) ) );
+    }
 }

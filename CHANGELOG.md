@@ -58,6 +58,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     gift in the file to that campaign.
 
 ### Fixed
+- **Send Statement on the Donors list sends the year that has ended** (#94).
+  It sent the current calendar year, so a statement sent in January, when
+  shelters send them, covered a year that had barely begun and showed
+  $0.00. The link now says which year it sends ("Send 2026 Statement"),
+  and the year turns over at midnight in the site's time zone. My
+  Account's printable statement already defaulted to the previous year
+  and now uses the same rule.
+- **A giving statement with a donation in it never went out.** The
+  email's breakdown by fund read the summary in the wrong shape, and any
+  year with a donation stopped it with an error. The plain-text version
+  left the breakdown out. Both now list each fund given to.
+- **Send Statement says what happened.** It said "Annual statement sent."
+  whether or not an email went. It now names the year and the donor, and
+  sends nothing, saying why, when the donor has no gifts that year, no
+  email address, or the Annual Giving Summary email is turned off.
 - **A file the import refused showed nothing.** The card dropped the
   server's reason, such as missing columns, and simply showed no preview.
   It now shows it.
