@@ -93,10 +93,11 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 4. Campaign cards. Each drive shows its goal, progress, deadline and a button to give or join.
 5. A donor's own dashboard: lifetime giving, membership and renewal date, and recent gifts.
 6. Reports. Totals, a donation trend and a breakdown by fund, for any period or campaign, with a CSV export.
-7. Quick Add, for memorial gifts that arrive by mail or in person, one or several at once. The donor and the family are emailed only when you tick it.
+7. Quick Add, for donations, memberships and memorials that arrive by mail, in person or at an event, one or several at once. Here, a check from a donor on file and the cash from a donation jar. No one is emailed unless you tick it.
 8. Every record keeps its history: here, a memorial bought at checkout, the family emailed, then the tribute edited.
 9. Funds, membership tiers, pet species and donor levels are settings, not code, so the plugin fits your shelter.
 10. Export any record type as CSV, or download a full backup before uninstalling.
+11. A day of Square sales at an event, imported from Square's own export. Gifts go to the fund their item is named after; merchandise and other sales are left out, and importing the same days again adds nothing.
 
 == Changelog ==
 
