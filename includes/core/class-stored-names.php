@@ -83,6 +83,7 @@ final class Stored_Names {
 		'woocommerce_skdon_logo_approved_settings',
 		'woocommerce_skdon_logo_rejected_settings',
 		'woocommerce_skdon_membership_renewal_settings',
+		'woocommerce_skdon_membership_renewed_settings',
 		'woocommerce_skdon_membership_welcome_settings',
 		'woocommerce_skdon_memorial_confirmation_settings',
 		'woocommerce_skdon_memorial_family_notification_settings',

@@ -1243,8 +1243,9 @@ class Validate_Command {
 					if ( ! isset( $email_cfg[ $key ] ) ) {
 						continue;
 					}
+					// A condition may be negated with a leading "!".
 					$err = $this->validate_path(
-						$email_cfg[ $key ],
+						ltrim( (string) $email_cfg[ $key ], '!' ),
 						$entities_in_email,
 						$email_id,
 						$key,

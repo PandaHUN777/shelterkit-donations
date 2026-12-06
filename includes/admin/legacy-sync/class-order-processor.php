@@ -472,6 +472,12 @@ class Order_Processor {
 			$current = get_post_meta( $post_id, $prefix . $meta_key, true );
 			$new     = $input[ $input_key ];
 
+			// A membership that renewed another starts after it, not on its
+			// order's day (#87). Fill a missing start date; keep one set.
+			if ( 'start_date' === $meta_key && '' !== (string) $current ) {
+				continue;
+			}
+
 			if ( $current !== $new && ( empty( $current ) || $new ) ) {
 				update_post_meta( $post_id, $prefix . $meta_key, $new );
 				$updated_fields[] = $meta_key;

@@ -452,15 +452,18 @@ function calculate_stat( string $stat, string $period ) {
             " );
 
         case 'active_members':
+            // Not a renewal that starts later (#87).
             $today = wp_date( 'Y-m-d' );
             return (int) $wpdb->get_var( $wpdb->prepare( "
                 SELECT COUNT(*)
                 FROM {$wpdb->posts} p
                 JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_end_date'
+                JOIN {$wpdb->postmeta} ps ON p.ID = ps.post_id AND ps.meta_key = '_skdon_start_date'
                 WHERE p.post_type = 'skdon_membership'
                 AND p.post_status = 'publish'
                 AND pm.meta_value >= %s
-            ", $today ) );
+                AND LEFT(ps.meta_value, 10) <= %s
+            ", $today, $today ) );
 
         case 'memorial_count':
             // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- table names are $wpdb->posts/$wpdb->postmeta; $date_clause is either empty or already prepared via $wpdb->prepare() above (the wp_date() value is bound with %s).

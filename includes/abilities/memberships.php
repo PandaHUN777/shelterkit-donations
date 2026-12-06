@@ -47,19 +47,55 @@ function create( array $input ): array|WP_Error {
     $type   = $input['membership_type'] ?? 'individual';
     $amount = $input['amount'] ?? Helpers\get_tier_amount( $tier, $type );
 
-    // The day it starts: the start date given (an import), the day it was
-    // paid, or today. Read in the site's time zone: a local day (#62).
-    // The import's start_date and end_date used to be dropped, so every
-    // imported membership started on the day of the import (#99).
+    // The day it starts: the start date given (an import), the day after
+    // the membership it renews ends, the day it was paid, or today. Read in
+    // the site's time zone: a local day (#62). The import's start_date and
+    // end_date used to be dropped, so every imported membership started on
+    // the day of the import (#99).
     $given_start = isset( $input['start_date'] ) ? Helpers\local_date( (string) $input['start_date'] ) : null;
     $paid        = isset( $input['date'] ) ? Helpers\local_date( (string) $input['date'] ) : null;
-    $start       = $given_start ?? $paid ?? Helpers\local_date( 'now' );
-    $start_date  = $start->format( 'Y-m-d' );
+    $given_end   = isset( $input['end_date'] ) ? Helpers\local_date( (string) $input['end_date'] ) : null;
+
+    // Bought while the member has one of the same type that hasn't ended:
+    // a renewal, which starts the day after the last one ends (#87). Dates
+    // given are history, such as an import's, and are kept as they are.
+    $renews = null;
+    if ( ! $given_start && ! $given_end ) {
+        $renews = renewal_of( $donor_id, $type, $paid ?? Helpers\local_date( 'now' ) );
+    }
+
+    $start      = ( $renews ? Helpers\local_date( $renews['end_date'] )?->modify( '+1 day' ) : null )
+        ?? $given_start ?? $paid ?? Helpers\local_date( 'now' );
+    $start_date = $start->format( 'Y-m-d' );
 
     // The end date given, such as 9999-12-31 in an export of memberships
     // that don't expire, or as long as Settings → General says (#99).
-    $given_end = isset( $input['end_date'] ) ? Helpers\local_date( (string) $input['end_date'] ) : null;
-    $end_date  = $given_end ? $given_end->format( 'Y-m-d' ) : Membership_Length::end_date( $start );
+    $end_date = $given_end ? $given_end->format( 'Y-m-d' ) : Membership_Length::end_date( $start );
+
+    $meta = [
+        '_skdon_donor_id'        => $donor_id,
+        '_skdon_tier'            => $tier,
+        '_skdon_membership_type' => $type,
+        '_skdon_amount'          => (float) $amount,
+        '_skdon_start_date'      => $start_date,
+        '_skdon_end_date'        => $end_date,
+        '_skdon_wc_order_id'     => $input['order_id'] ?? 0,
+        '_skdon_auto_renew'      => $input['auto_renew'] ?? false,
+        '_skdon_is_anonymous'    => (bool) ( $input['is_anonymous'] ?? false ),
+    ];
+    if ( 'business' === $type ) {
+        if ( ! empty( $input['business_name'] ) ) {
+            $meta['_skdon_business_name'] = $input['business_name'];
+        }
+        if ( ! empty( $input['logo_attachment_id'] ) ) {
+            $meta['_skdon_logo_attachment_id'] = $input['logo_attachment_id'];
+        }
+    }
+    if ( $renews ) {
+        $meta['_skdon_renews']    = $renews['id'];
+        $meta['_skdon_paid_date'] = ( $paid ?? Helpers\local_date( 'now' ) )->format( 'Y-m-d' );
+        $meta                     = carry_over( $meta, $renews['id'] );
+    }
 
     // For display in title, use the year from start date.
     $start_year = $start->format( 'Y' );
@@ -77,32 +113,13 @@ function create( array $input ): array|WP_Error {
             $start_year
         ),
         'post_status' => 'publish',
+        // A renewal counts on the day it was paid, though it starts later.
         'post_date'   => $input['date'] ?? ( $given_start ? $start_date . ' 00:00:00' : current_time( 'mysql' ) ),
-        'meta_input'  => [
-            '_skdon_donor_id'        => $donor_id,
-            '_skdon_tier'            => $tier,
-            '_skdon_membership_type' => $type,
-            '_skdon_amount'          => (float) $amount,
-            '_skdon_start_date'      => $start_date,
-            '_skdon_end_date'        => $end_date,
-            '_skdon_wc_order_id'     => $input['order_id'] ?? 0,
-            '_skdon_auto_renew'      => $input['auto_renew'] ?? false,
-            '_skdon_is_anonymous'    => (bool) ( $input['is_anonymous'] ?? false ),
-        ],
+        'meta_input'  => $meta,
     ], true );
 
     if ( is_wp_error( $membership_id ) ) {
         return $membership_id;
-    }
-
-    // Handle business-specific fields.
-    if ( 'business' === $type ) {
-        if ( ! empty( $input['business_name'] ) ) {
-            update_post_meta( $membership_id, '_skdon_business_name', $input['business_name'] );
-        }
-        if ( ! empty( $input['logo_attachment_id'] ) ) {
-            update_post_meta( $membership_id, '_skdon_logo_attachment_id', $input['logo_attachment_id'] );
-        }
     }
 
     // Attach the campaign term (if any) so this membership counts toward
@@ -130,9 +147,104 @@ function create( array $input ): array|WP_Error {
         'tier_label'      => Helpers\get_tier_label( $tier, $type ),
         'start_date'      => $start_date,
         'end_date'        => $end_date,
+        'renews'          => $renews['id'] ?? 0,
         'benefits'        => Helpers\get_tier_benefits( $tier, $type ),
         'status'          => 'active',
     ];
+}
+
+/**
+ * The membership a new one renews: the member's last of the same type that
+ * hasn't ended by the day it was paid (#87).
+ *
+ * A member who renews early keeps the time left: the new membership starts
+ * the day after this one ends, at the level bought, so a change of level
+ * takes effect then. Each membership type renews only itself. Once the last
+ * has ended, a new membership is joining again, from the day it's paid.
+ *
+ * While memberships don't expire, nothing is renewed: a newer membership
+ * replaces the older one instead (#99). Nor is a membership that doesn't
+ * expire, kept from then: nothing could start after it.
+ *
+ * @param int                $donor_id The member.
+ * @param string             $type     individual or business.
+ * @param \DateTimeImmutable $paid     The day the new membership was paid.
+ * @return array{id: int, end_date: string}|null
+ */
+function renewal_of( int $donor_id, string $type, \DateTimeImmutable $paid ): ?array {
+    if ( $donor_id <= 0 || ! Membership_Length::memberships_expire() ) {
+        return null;
+    }
+
+    // A membership that starts later, such as a renewal bought earlier, is
+    // the last of them.
+    $ids = get_posts( [
+        'post_type'   => 'skdon_membership',
+        'post_status' => [ 'publish', 'future' ],
+        'numberposts' => -1,
+        'fields'      => 'ids',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one member's memberships.
+        'meta_query'  => [
+            [ 'key' => '_skdon_donor_id', 'value' => $donor_id ],
+            [
+                'key'     => '_skdon_end_date',
+                'value'   => $paid->format( 'Y-m-d' ),
+                'compare' => '>=',
+                'type'    => 'DATE',
+            ],
+            [
+                'key'     => '_skdon_end_date',
+                'value'   => Membership_Length::NEVER,
+                'compare' => '!=',
+            ],
+        ],
+    ] );
+
+    $last = null;
+    foreach ( array_map( 'intval', $ids ) as $id ) {
+        if ( ( (string) get_post_meta( $id, '_skdon_membership_type', true ) ?: 'individual' ) !== $type
+            || 'cancelled' === get_post_meta( $id, '_skdon_status', true ) ) {
+            continue;
+        }
+        $end = (string) get_post_meta( $id, '_skdon_end_date', true );
+        if ( null === $last || [ $end, $id ] > [ $last['end_date'], $last['id'] ] ) {
+            $last = [ 'id' => $id, 'end_date' => $end ];
+        }
+    }
+    return $last;
+}
+
+/**
+ * What a renewal keeps from the membership it renews, unless bought with
+ * its own: the member's choice not to be listed publicly, and a business's
+ * name, approved logo, website and description, so the business stays in
+ * the directory without its logo being reviewed again (#87).
+ *
+ * @param array<string, mixed> $meta    The new membership's meta.
+ * @param int                  $renewed The membership it renews.
+ * @return array<string, mixed>
+ */
+function carry_over( array $meta, int $renewed ): array {
+    if ( get_post_meta( $renewed, '_skdon_is_anonymous', true ) ) {
+        $meta['_skdon_is_anonymous'] = true;
+    }
+
+    if ( 'business' !== ( $meta['_skdon_membership_type'] ?? '' ) ) {
+        return $meta;
+    }
+    $keys = [ '_skdon_business_name', '_skdon_business_website', '_skdon_business_description' ];
+    // Only an approved logo: one still to be reviewed is reviewed where it
+    // was sent, once.
+    if ( empty( $meta['_skdon_logo_attachment_id'] ) && 'approved' === get_post_meta( $renewed, '_skdon_logo_status', true ) ) {
+        array_push( $keys, '_skdon_logo_attachment_id', '_skdon_logo_status' );
+    }
+    foreach ( $keys as $key ) {
+        $value = get_post_meta( $renewed, $key, true );
+        if ( empty( $meta[ $key ] ) && '' !== $value && false !== $value ) {
+            $meta[ $key ] = $value;
+        }
+    }
+    return $meta;
 }
 
 /**
@@ -301,10 +413,11 @@ function list_memberships( array $input = [] ): array {
  * List active business members with an approved logo.
  *
  * Powers the public business-member slideshow block. Eligibility:
- * membership_type=business AND logo_status=approved AND still active
- * (end_date >= today). Only entries with a resolvable logo URL are
- * returned, sorted alphabetically by business name (in PHP, to avoid a
- * meta-orderby that would drop rows missing the sort key).
+ * membership_type=business AND logo_status=approved AND in effect: started,
+ * end_date >= today, once per member (Helpers\memberships_in_effect()).
+ * Only entries with a resolvable logo URL are returned, sorted
+ * alphabetically by business name (in PHP, to avoid a meta-orderby that
+ * would drop rows missing the sort key).
  *
  * @since 2.2.0
  *
@@ -322,7 +435,7 @@ function business_directory( array $input = [] ): array {
         ->paginate( 1, $limit );
 
     $items = array_values( array_filter(
-        $result['items'] ?? [],
+        Helpers\memberships_in_effect( $result['items'] ?? [] ),
         // Need a resolvable logo, and honor the member's public-recognition
         // opt-out (is_anonymous) — same as recognition_wall(), so an opted-out
         // business isn't exposed in the public directory.
@@ -346,12 +459,13 @@ function business_directory( array $input = [] ): array {
 /**
  * Active members for the public tiered recognition wall.
  *
- * Eligibility: active (end_date >= today) AND not opted out
- * (is_anonymous falsy). Each item carries a resolved display name
- * (business name for business members, otherwise the donor's display
- * name) and tier_rank (the tier's dollar amount) so the block can group
- * by tier and order tiers highest-first. Sorted by tier_rank DESC then
- * display name; grouping into tier sections is left to the renderer.
+ * Eligibility: in effect (started, end_date >= today, once per member and
+ * type: Helpers\memberships_in_effect()) AND not opted out (is_anonymous
+ * falsy). Each item carries a resolved display name (business name for
+ * business members, otherwise the donor's display name) and tier_rank (the
+ * tier's dollar amount) so the block can group by tier and order tiers
+ * highest-first. Sorted by tier_rank DESC then display name; grouping into
+ * tier sections is left to the renderer.
  *
  * @since 2.2.0
  *
@@ -367,7 +481,7 @@ function recognition_wall( array $input = [] ): array {
         ->paginate( 1, $limit );
 
     $items = [];
-    foreach ( $result['items'] ?? [] as $m ) {
+    foreach ( Helpers\memberships_in_effect( $result['items'] ?? [] ) as $m ) {
         if ( ! empty( $m['is_anonymous'] ) ) {
             continue; // Honor the member's opt-out.
         }

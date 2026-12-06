@@ -339,7 +339,15 @@ class List_Columns {
 
             case 'status':
                 $end_date = $membership['end_date'] ?? '';
-                if ( Helpers\is_membership_active( (string) $end_date ) ) {
+                $starts   = Helpers\local_date( (string) ( $membership['start_date'] ?? '' ) )?->format( 'Y-m-d' ) ?? '';
+                if ( Helpers\is_membership_active( (string) $end_date ) && $starts > Helpers\site_today() ) {
+                    // A renewal bought before the one it renews ended (#87).
+                    echo '<span class="sd-badge">' . esc_html( sprintf(
+                        /* translators: %s: the day the membership starts. */
+                        __( 'Starts %s', 'shelterkit-donations' ),
+                        Helpers\format_date( $starts )
+                    ) ) . '</span>';
+                } elseif ( Helpers\is_membership_active( (string) $end_date ) ) {
                     if ( Helpers\get_days_until( (string) $end_date ) <= 30 ) {
                         echo '<span class="sd-badge sd-badge--warning">' . esc_html__( 'Expiring Soon', 'shelterkit-donations' ) . '</span>';
                     } else {

@@ -145,6 +145,18 @@ return [
 			'type'        => 'integer',
 			'description' => 'The membership that replaced this one, when neither expires and the member bought another (#99)',
 		],
+		'renews' => [
+			'type'        => 'integer',
+			'description' => 'The membership this one renews: bought before that one ended, it starts the day after (#87)',
+		],
+		// Only a renewal has it. Giving statements and reports count a
+		// membership on the day it was paid, which for any other is the day
+		// it began.
+		'paid_date' => [
+			'type'        => 'string',
+			'format'      => 'date',
+			'description' => 'The day a renewal was paid, before it starts (#87)',
+		],
 		'cancelled_at' => [
 			'type'        => 'string',
 			'format'      => 'date-time',
@@ -173,6 +185,12 @@ return [
 		'is_active' => [
 			'function' => 'is_membership_active',
 			'args'     => [ 'end_date' ],
+		],
+		// The day it counts as given: a renewal's paid_date, or the day it
+		// began (#87).
+		'gift_date' => [
+			'function' => 'membership_gift_date',
+			'args'     => [ 'paid_date', 'start_date' ],
 		],
 		'is_expiring_soon' => [
 			'function' => 'is_membership_expiring_soon',
@@ -278,11 +296,11 @@ return [
 					],
 					'date' => [
 						'type'        => 'string',
-						'description' => 'When the membership was paid, in the site\'s time zone ("Y-m-d H:i:s" or "Y-m-d"). It starts that day unless start_date says otherwise. Defaults to now.',
+						'description' => 'When the membership was paid, in the site\'s time zone ("Y-m-d H:i:s" or "Y-m-d"). It starts that day unless start_date says otherwise, or the member then has a membership of the same type that hasn\'t ended: it renews that one and starts the day after it ends. Defaults to now.',
 					],
 					'start_date' => [
 						'$entity'     => 'start_date',
-						'description' => 'The day it starts (Y-m-d), as an import gives it. Defaults to the day of date.',
+						'description' => 'The day it starts (Y-m-d), as an import gives it. Defaults to the day of date, or for a renewal, the day after the membership it renews ends.',
 					],
 					'end_date' => [
 						'$entity'     => 'end_date',
@@ -298,6 +316,7 @@ return [
 					'tier_label'    => [ 'type' => 'string' ],
 					'start_date'    => [ '$entity' => 'start_date' ],
 					'end_date'      => [ '$entity' => 'end_date' ],
+					'renews'        => [ '$entity' => 'renews' ],
 					'benefits'      => [ 'type' => 'array' ],
 					'status'        => [ '$entity' => 'status' ],
 				],
@@ -689,6 +708,8 @@ return [
 			'title'         => 'Membership Welcome',
 			'description'   => 'Sent to new members after joining',
 			'trigger_hook'  => 'starter_shelter_membership_created',
+			// Not for a renewal: membership-renewed thanks them (#87).
+			'condition'     => '!membership.renews',
 			// Typed trigger_args. `input` $ability_input-refs the
 			// shelter-memberships/create input schema for DRY
 			// documentation and future placeholder validation.
@@ -708,6 +729,35 @@ return [
 			'placeholders'   => [
 				'donor_name'  => 'donor.full_name',
 				'tier'        => 'membership.tier_label',
+				'expiry_date' => 'membership.end_date',
+			],
+		],
+
+		// A membership bought before the member's last one ended, which
+		// starts the day after (#87). Before, a renewing member got the
+		// welcome, as if they had just joined.
+		'membership-renewed' => [
+			'title'         => 'Membership Renewed',
+			'description'   => 'Sent to members who renew before their membership ends',
+			'trigger_hook'  => 'starter_shelter_membership_created',
+			'condition'     => 'membership.renews',
+			'trigger_args'  => [
+				'membership_id' => [ 'type' => 'integer' ],
+				'donor_id'      => [ 'type' => 'integer' ],
+				'input'         => [ '$ability_input' => 'shelter-memberships/create' ],
+			],
+			'entities'      => [
+				'membership' => [ 'entity' => 'skdon_membership', 'id_from' => 'membership_id' ],
+				'donor'      => [ 'entity' => 'skdon_donor', 'id_from' => 'donor_id' ],
+			],
+			'recipient_type' => 'donor',
+			'subject'        => 'Thank you for renewing your {site_name} membership',
+			'heading'        => 'Thank You for Renewing!',
+			'template'       => 'emails/membership-renewed.php',
+			'placeholders'   => [
+				'donor_name'  => 'donor.full_name',
+				'tier'        => 'membership.tier_label',
+				'start_date'  => 'membership.start_date',
 				'expiry_date' => 'membership.end_date',
 			],
 		],

@@ -7,9 +7,10 @@
  * Each membership is created with the same ability checkout uses: it starts
  * on the day it was paid and runs a year, counts toward the member's
  * lifetime giving and its campaign, and appears on the members wall unless
- * the member asked otherwise. As at checkout, a member who already has a
- * membership gets a new one. No WooCommerce order is created. The welcome
- * email goes only when staff tick it.
+ * the member asked otherwise. As at checkout, one paid before the member's
+ * current membership of the same type ends renews it, starting the day
+ * after (#87). No WooCommerce order is created. The welcome, or for a
+ * renewal the renewal thanks, goes only when staff tick it.
  *
  * A member may have no email address: some renew by mail. The screen says
  * so, because neither the welcome nor the renewal reminder can reach them.
@@ -53,7 +54,7 @@ final class Membership_Quick_Add extends Quick_Add {
 		if ( ! \Starter_Shelter\Core\Membership_Length::memberships_expire() ) {
 			return __( 'For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and doesn\'t expire, and counts toward the member\'s lifetime giving, as a membership bought online does. A member who already has one has it replaced by the new one. No one is emailed unless you tick it.', 'shelterkit-donations' );
 		}
-		return __( 'For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and runs a year, and counts toward the member\'s lifetime giving, as a membership bought online does. No one is emailed unless you tick it.', 'shelterkit-donations' );
+		return __( 'For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and runs a year, and counts toward the member\'s lifetime giving, as a membership bought online does. A member who pays before their current membership of the same type ends renews it: the new one starts the day after it ends. No one is emailed unless you tick it.', 'shelterkit-donations' );
 	}
 
 	protected static function add_row_label(): string {
@@ -109,8 +110,8 @@ final class Membership_Quick_Add extends Quick_Add {
 
 	/**
 	 * "Family Membership for Pat Alpha, $25.00, until December 3, 2027.
-	 * Welcome emailed.", with the reason when the welcome wasn't sent, and a
-	 * word when no email can reach the member.
+	 * Welcome emailed.", with when a renewal starts, the reason when the
+	 * email wasn't sent, and a word when no email can reach the member.
 	 *
 	 * @param array $result A row's result.
 	 */
@@ -159,12 +160,21 @@ final class Membership_Quick_Add extends Quick_Add {
 			$text .= ' ' . __( '(new donor)', 'shelterkit-donations' );
 		}
 
-		/* translators: %s: why it wasn't sent. */
-		$not_sent = __( 'Welcome not sent: %s', 'shelterkit-donations' );
-		$parts    = [
-			$text . '.',
-			self::email_outcome( $result, 'donor_email', __( 'Welcome emailed.', 'shelterkit-donations' ), $not_sent ),
-		];
+		$parts = [ $text . '.' ];
+		if ( ! empty( $result['renews'] ) ) {
+			$parts[] = sprintf(
+				/* translators: %s: the day the renewal starts. */
+				__( 'Renews the current membership, from %s.', 'shelterkit-donations' ),
+				Helpers\format_date( (string) ( $result['start_date'] ?? '' ) )
+			);
+			/* translators: %s: why it wasn't sent. */
+			$not_sent = __( 'Renewal thanks not sent: %s', 'shelterkit-donations' );
+			$parts[]  = self::email_outcome( $result, 'donor_email', __( 'Renewal thanks emailed.', 'shelterkit-donations' ), $not_sent );
+		} else {
+			/* translators: %s: why it wasn't sent. */
+			$not_sent = __( 'Welcome not sent: %s', 'shelterkit-donations' );
+			$parts[]  = self::email_outcome( $result, 'donor_email', __( 'Welcome emailed.', 'shelterkit-donations' ), $not_sent );
+		}
 		if ( empty( $result['has_email'] ) && ! $lasting ) {
 			$parts[] = __( 'No email address, so no renewal reminder can reach them.', 'shelterkit-donations' );
 		}
@@ -217,7 +227,7 @@ final class Membership_Quick_Add extends Quick_Add {
 		}
 
 		if ( $row['email_donor'] && ! isset( $errors['donor_id'] ) && ! is_email( self::donor_email( $row ) ) ) {
-			$own['email_donor'] = __( 'This member has no email address. Add one, or untick “Email the welcome”.', 'shelterkit-donations' );
+			$own['email_donor'] = __( 'This member has no email address. Add one, or untick “Email the member”.', 'shelterkit-donations' );
 		}
 
 		return $own;
@@ -259,7 +269,9 @@ final class Membership_Quick_Add extends Quick_Add {
 		return [
 			'record_id'     => (int) $created['membership_id'],
 			'membership_id' => (int) $created['membership_id'],
+			'start_date'    => (string) ( $created['start_date'] ?? '' ),
 			'end_date'      => (string) ( $created['end_date'] ?? '' ),
+			'renews'        => (int) ( $created['renews'] ?? 0 ),
 			'has_email'     => Helpers\donor_can_be_emailed( $donor_id ),
 		];
 	}
@@ -268,7 +280,7 @@ final class Membership_Quick_Add extends Quick_Add {
 		if ( ! $row['email_donor'] ) {
 			return [];
 		}
-		$outcome = Helpers\send_membership_welcome( $result['membership_id'] );
+		$outcome = Helpers\send_membership_email( $result['membership_id'] );
 		return [ 'donor_email' => true === $outcome ? true : $outcome->get_error_message() ];
 	}
 
@@ -331,7 +343,7 @@ final class Membership_Quick_Add extends Quick_Add {
 		</div>
 		<?php
 		self::render_received( $i, $row, $errors, __( 'Amount (empty for the level\'s price)', 'shelterkit-donations' ), __( 'Date paid', 'shelterkit-donations' ) );
-		self::render_email_donor( $i, $row, $errors, __( 'Email the welcome', 'shelterkit-donations' ) );
+		self::render_email_donor( $i, $row, $errors, __( 'Email the member', 'shelterkit-donations' ) );
 	}
 
 	// ─── Choices ───────────────────────────────────────────────────

@@ -266,6 +266,43 @@ class Query {
     }
 
     /**
+     * Add a date range filter on a field, or where a post has none, on
+     * another: a membership's paid_date, which only a renewal has, or else
+     * its start_date (#87).
+     *
+     * @param string $field    The date field read first.
+     * @param string $fallback The date field read without it.
+     * @param string $from     Start date (Y-m-d).
+     * @param string $to       End date (Y-m-d).
+     * @return self
+     */
+    public function whereDateBetweenEither( string $field, string $fallback, string $from, string $to ): self {
+        $this->meta_query[] = [
+            'relation' => 'OR',
+            [
+                'key'     => $this->meta_prefix . $field,
+                'value'   => [ $from, $to ],
+                'compare' => 'BETWEEN',
+                'type'    => 'DATE',
+            ],
+            [
+                [
+                    'key'     => $this->meta_prefix . $field,
+                    'compare' => 'NOT EXISTS',
+                ],
+                [
+                    'key'     => $this->meta_prefix . $fallback,
+                    'value'   => [ $from, $to ],
+                    'compare' => 'BETWEEN',
+                    'type'    => 'DATE',
+                ],
+            ],
+        ];
+
+        return $this;
+    }
+
+    /**
      * Filter by year.
      *
      * @since 1.0.0

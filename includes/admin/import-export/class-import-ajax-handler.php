@@ -804,12 +804,16 @@ class Import_Ajax_Handler {
 				"SELECT COUNT(*) FROM {$wpdb->posts}
 				 WHERE post_type = 'skdon_membership' AND post_status = 'publish'"
 			),
+			// Not a renewal that starts later (#87).
 			'memberships_active' => (int) $wpdb->get_var( $wpdb->prepare(
 				"SELECT COUNT(*) FROM {$wpdb->posts} p
 				 JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_end_date'
+				 JOIN {$wpdb->postmeta} ps ON p.ID = ps.post_id AND ps.meta_key = '_skdon_start_date'
 				 WHERE p.post_type = 'skdon_membership'
 				   AND p.post_status = 'publish'
-				   AND pm.meta_value >= %s",
+				   AND pm.meta_value >= %s
+				   AND LEFT(ps.meta_value, 10) <= %s",
+				$today,
 				$today
 			) ),
 			'memberships_expired' => (int) $wpdb->get_var( $wpdb->prepare(

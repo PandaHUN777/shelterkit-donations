@@ -308,7 +308,7 @@ class Renewal_Reminder {
         if ( ! $again && self::was_reminder_sent( $membership_id ) ) {
             return self::error( 'already_sent' );
         }
-        if ( self::has_later_membership( $membership_id, $donor_id, $end_date ) ) {
+        if ( self::has_later_membership( $membership_id, $donor_id, $end_date, (string) ( $membership['membership_type'] ?? '' ) ?: 'individual' ) ) {
             return self::error( 'renewed' );
         }
         if ( ! Helpers\donor_wants_renewal_reminders( $donor_id ) ) {
@@ -321,15 +321,17 @@ class Renewal_Reminder {
     }
 
     /**
-     * Whether the donor has another membership, not cancelled, that ends
-     * after this one: they renewed early, or bought a second (#87).
+     * Whether the donor has another membership of the same type, not
+     * cancelled, that ends after this one: they renewed early, or bought a
+     * second (#87). A business membership doesn't renew an individual one.
      *
      * @param int    $membership_id This membership.
      * @param int    $donor_id      Its donor.
      * @param string $end_date      Its end date.
+     * @param string $type          Its type: individual or business.
      * @return bool
      */
-    private static function has_later_membership( int $membership_id, int $donor_id, string $end_date ): bool {
+    private static function has_later_membership( int $membership_id, int $donor_id, string $end_date, string $type ): bool {
         if ( $donor_id <= 0 || '' === $end_date ) {
             return false;
         }
@@ -340,7 +342,8 @@ class Renewal_Reminder {
             ->whereCompare( 'end_date', $end_date, '>', 'DATE' )
             ->get();
         foreach ( $later as $other ) {
-            if ( (int) $other['id'] !== $membership_id && 'cancelled' !== ( $other['status'] ?? '' ) ) {
+            if ( (int) $other['id'] !== $membership_id && 'cancelled' !== ( $other['status'] ?? '' )
+                && ( (string) ( $other['membership_type'] ?? '' ) ?: 'individual' ) === $type ) {
                 return true;
             }
         }

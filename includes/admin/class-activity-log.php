@@ -621,12 +621,20 @@ class Activity_Log {
      * Log membership created.
      */
     public static function log_membership_created( int $membership_id, int $donor_id, array $data ): void {
-        self::record( 'membership_created', 'membership', [
+        $meta = [
             'donor_id' => $donor_id,
             'tier'     => $data['tier'] ?? '',
             'type'     => $data['membership_type'] ?? 'individual',
             'amount'   => $data['amount'] ?? 0,
-        ], 'skdon_membership', $membership_id );
+        ];
+        // A renewal: bought before the member's last membership ended, it
+        // starts the day after (#87).
+        $renews = (int) get_post_meta( $membership_id, '_skdon_renews', true );
+        if ( $renews ) {
+            $meta['renews'] = $renews;
+            $meta['starts'] = (string) get_post_meta( $membership_id, '_skdon_start_date', true );
+        }
+        self::record( 'membership_created', 'membership', $meta, 'skdon_membership', $membership_id );
     }
 
     /**
@@ -1093,6 +1101,10 @@ class Activity_Log {
                 return sprintf( __( '%1$s donated %2$s', 'shelterkit-donations' ), $donor(), $money( 'amount' ) );
 
             case 'membership_created':
+                if ( ! empty( $d['renews'] ) ) {
+                    /* translators: 1: donor's name; 2: membership level, such as "Patron Membership"; 3: the day the renewal starts. */
+                    return sprintf( __( '%1$s renewed: %2$s, from %3$s', 'shelterkit-donations' ), $donor(), Helpers\get_tier_label( $text( 'tier' ), $text( 'type' ) ), Helpers\format_date( $text( 'starts' ) ) );
+                }
                 /* translators: 1: donor's name; 2: membership level, such as "Patron Membership". */
                 return sprintf( __( '%1$s joined: %2$s', 'shelterkit-donations' ), $donor(), Helpers\get_tier_label( $text( 'tier' ), $text( 'type' ) ) );
 

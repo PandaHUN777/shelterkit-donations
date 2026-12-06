@@ -65,7 +65,8 @@ function annual_summary( array $input ): array|WP_Error {
     }
 
     // The year's gifts, as sending everyone's statements selects donors by
-    // them: donations and memorials given that year, memberships begun in it.
+    // them: donations and memorials given that year, memberships begun in it
+    // or, for a renewal, paid in it (#87).
     $gifts       = Helpers\statement_gift_queries( (int) $year, (int) $donor_id );
     $donations   = $gifts['donations']->orderBy( 'donation_date', 'ASC' )->get();
     $memorials   = $gifts['memorials']->orderBy( 'donation_date', 'ASC' )->get();
@@ -242,22 +243,26 @@ function dashboard_stats( array $input = [] ): array {
     ) );
 
     // Memberships: active (currently valid), new (started in period), expiring_soon
-    // (next 30 days), revenue (sum amount of starts in period).
+    // (next 30 days), revenue (sum amount of starts in period). A renewal
+    // counts as active once it starts, and is new, and its amount counted,
+    // in the period it was paid (#87).
     // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- $campaign_join is built only from $wpdb->term_relationships/$wpdb->term_taxonomy table names and a hardcoded taxonomy; all user values are prepared with %d/%s.
     $membership_stats = $wpdb->get_row( $wpdb->prepare(
         "SELECT
-            SUM(CASE WHEN pe.meta_value >= %s THEN 1 ELSE 0 END) as active_count,
-            SUM(CASE WHEN ps.meta_value BETWEEN %s AND %s THEN 1 ELSE 0 END) as new_count,
+            SUM(CASE WHEN pe.meta_value >= %s AND LEFT(ps.meta_value, 10) <= %s THEN 1 ELSE 0 END) as active_count,
+            SUM(CASE WHEN COALESCE(NULLIF(pp.meta_value, ''), ps.meta_value) BETWEEN %s AND %s THEN 1 ELSE 0 END) as new_count,
             SUM(CASE WHEN pe.meta_value BETWEEN %s AND %s THEN 1 ELSE 0 END) as expiring_count,
-            COALESCE(SUM(CASE WHEN ps.meta_value BETWEEN %s AND %s THEN pm.meta_value + 0 ELSE 0 END), 0) as revenue
+            COALESCE(SUM(CASE WHEN COALESCE(NULLIF(pp.meta_value, ''), ps.meta_value) BETWEEN %s AND %s THEN pm.meta_value + 0 ELSE 0 END), 0) as revenue
         FROM {$wpdb->posts} p
         INNER JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_amount'
         INNER JOIN {$wpdb->postmeta} pe ON p.ID = pe.post_id AND pe.meta_key = '_skdon_end_date'
         INNER JOIN {$wpdb->postmeta} ps ON p.ID = ps.post_id AND ps.meta_key = '_skdon_start_date'
+        LEFT JOIN {$wpdb->postmeta} pp ON p.ID = pp.post_id AND pp.meta_key = '_skdon_paid_date'
         {$campaign_join}
         WHERE p.post_type = 'skdon_membership'
         AND p.post_status = 'publish'
         {$campaign_where}",
+        $today,
         $today,
         $range['start'],
         $range['end'],
@@ -279,12 +284,13 @@ function dashboard_stats( array $input = [] ): array {
         FROM {$wpdb->posts} p
         INNER JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_amount'
         INNER JOIN {$wpdb->postmeta} ps ON p.ID = ps.post_id AND ps.meta_key = '_skdon_start_date'
+        LEFT JOIN {$wpdb->postmeta} pp ON p.ID = pp.post_id AND pp.meta_key = '_skdon_paid_date'
         INNER JOIN {$wpdb->postmeta} pt ON p.ID = pt.post_id AND pt.meta_key = '_skdon_tier'
         LEFT JOIN {$wpdb->postmeta} pty ON p.ID = pty.post_id AND pty.meta_key = '_skdon_membership_type'
         {$campaign_join}
         WHERE p.post_type = 'skdon_membership'
         AND p.post_status = 'publish'
-        AND ps.meta_value BETWEEN %s AND %s
+        AND COALESCE(NULLIF(pp.meta_value, ''), ps.meta_value) BETWEEN %s AND %s
         {$campaign_where}
         GROUP BY type, pt.meta_value",
         $range['start'],
@@ -822,7 +828,8 @@ function campaign_progress( array $input ): array|WP_Error {
     } else { // membership_drive
         $q = Query::for( 'skdon_membership' )->whereInTaxonomy( 'skdon_campaign', $campaign_id );
         if ( $date_from && $date_to ) {
-            $q->whereDateBetween( 'start_date', $date_from, $date_to );
+            // A renewal by the day it was paid (#87).
+            $q->whereDateBetweenEither( 'paid_date', 'start_date', $date_from, $date_to );
         }
         if ( '' !== $tier ) {
             $q->where( 'tier', $tier );
