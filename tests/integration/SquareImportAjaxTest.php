@@ -105,7 +105,6 @@ final class SquareImportAjaxTest extends WP_Ajax_UnitTestCase {
 				'source'          => 'square',
 				'source_settings' => [ 'square_category' => 'Donations', 'square_custom_amounts' => '1', 'square_campaign' => 'Fall Festival' ],
 				'create_donors'   => '1',
-				'skip_errors'     => '1',
 				'skip_duplicates' => '1',
 			]
 		);

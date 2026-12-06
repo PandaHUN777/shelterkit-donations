@@ -29,7 +29,7 @@ final class SquareExportTest extends WP_UnitTestCase {
 	];
 
 	/** What the screen sends with its options left as they are. */
-	private const SCREEN_OPTIONS = [ 'create_donors' => true, 'skip_errors' => true, 'skip_duplicates' => true, 'file_name' => 'items.csv' ];
+	private const SCREEN_OPTIONS = [ 'create_donors' => true, 'skip_duplicates' => true, 'file_name' => 'items.csv' ];
 
 	/** @var string[] Files the test wrote. */
 	private array $files = [];
@@ -38,6 +38,9 @@ final class SquareExportTest extends WP_UnitTestCase {
 		parent::set_up();
 		require_once dirname( __DIR__, 2 ) . '/includes/admin/import-export/class-csv-importer.php';
 		require_once dirname( __DIR__, 2 ) . '/includes/abilities/donations.php';
+		// The site and Square in the same time zone, as usually: line()'s
+		// sales are in Eastern Time.
+		update_option( 'timezone_string', 'America/New_York' );
 	}
 
 	public function tear_down(): void {
@@ -151,7 +154,7 @@ final class SquareExportTest extends WP_UnitTestCase {
 			self::line( [ 'Category' => ' donations ', 'Net Sales' => '$5.00', 'Transaction ID' => 't2', 'Time' => '13:05:09' ] ),
 		] );
 
-		$this->assertSame( [ 'lines' => 3, 'donation_lines' => 2, 'gifts' => 2, 'other' => 1, 'refunds' => 0, 'default_fund' => 2 ], $counts );
+		$this->assertSame( [ 'lines' => 3, 'donation_lines' => 2, 'gifts' => 2, 'other' => 1, 'refunds' => 0, 'default_fund' => 2, 'zone' => '', 'unknown_zone' => '' ], $counts );
 		$this->assertSame(
 			[
 				[ 'date' => '2026-06-14 10:00:00', 'amount' => '25.00', 'donor_name' => 'Pat Donor', 'allocation' => 'general-fund', 'transaction_id' => 't1' ],
@@ -252,6 +255,44 @@ final class SquareExportTest extends WP_UnitTestCase {
 		[ , $rows ] = $this->convert( [ self::line( [ 'Date' => '06/14/2026', 'Time' => '13:05:09' ] ) ] );
 
 		$this->assertSame( '2026-06-14 13:05:09', $rows[0]['date'] );
+	}
+
+	public function test_a_sale_is_moved_from_squares_time_zone_to_the_sites(): void {
+		// Square's times were read in the site's time zone (#89): a late
+		// sale in California landed on the wrong day, and month, on a site
+		// set to New York.
+		[ $counts, $rows ] = $this->convert(
+			[
+				self::line( [ 'Date' => '2026-06-30', 'Time' => '22:30:00', 'Time Zone' => 'Pacific Time (US & Canada)' ] ),
+				self::line( [ 'Date' => '2026-12-01', 'Time' => '09:00:00', 'Time Zone' => 'London' ] ),
+			]
+		);
+
+		$this->assertSame( [ '2026-07-01 01:30:00', '2026-12-01 04:00:00' ], array_column( $rows, 'date' ), 'Summer and winter time on both sides.' );
+		$this->assertSame( 'Pacific Time (US & Canada)', $counts['zone'] );
+		$this->assertStringContainsString( 'Square\'s times are in Pacific Time (US & Canada). They are converted to the site\'s time zone.', Square_Export::summary( $counts, [] ) );
+	}
+
+	public function test_a_time_zone_it_does_not_know_is_read_as_the_sites_and_the_preview_says_so(): void {
+		[ $counts, $rows ] = $this->convert( [ self::line( [ 'Time' => '13:05:09', 'Time Zone' => 'Mars Standard Time' ] ) ] );
+
+		$this->assertSame( '2026-06-14 13:05:09', $rows[0]['date'] );
+		$this->assertSame( 'Mars Standard Time', $counts['unknown_zone'] );
+		$this->assertStringContainsString( 'doesn\'t recognise Square\'s time zone, "Mars Standard Time"', Square_Export::summary( $counts, [] ) );
+	}
+
+	public function test_the_same_time_zone_changes_nothing_and_adds_no_note(): void {
+		[ $counts, $rows ] = $this->convert( [ self::line( [ 'Time' => '13:05:09', 'Time Zone' => 'America/New_York' ] ), self::line( [ 'Time Zone' => '' ] ) ] );
+
+		$this->assertSame( [ '2026-06-14 13:05:09', '2026-06-14 10:00:00' ], array_column( $rows, 'date' ), 'A zone named as PHP names it is read too; a blank one is the site\'s.' );
+		$this->assertSame( '', $counts['zone'] );
+		$this->assertStringNotContainsString( 'time zone', Square_Export::summary( $counts, [] ) );
+	}
+
+	public function test_every_time_zone_square_names_is_one_php_knows(): void {
+		foreach ( array_keys( ( new \ReflectionClassConstant( Square_Export::class, 'ZONES' ) )->getValue() ) as $name ) {
+			$this->assertNotNull( Square_Export::zone( $name ), $name );
+		}
 	}
 
 	public function test_the_first_active_fund_takes_unnamed_gifts_when_the_general_fund_is_retired(): void {

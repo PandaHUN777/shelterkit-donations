@@ -17,7 +17,7 @@ use WP_UnitTestCase;
 
 final class DonationImportTest extends WP_UnitTestCase {
 
-	private const OPTIONS = [ 'create_donors' => true, 'skip_errors' => false, 'skip_duplicates' => true ];
+	private const OPTIONS = [ 'create_donors' => true, 'skip_duplicates' => true ];
 
 	/** @var string[] CSV files written by the test. */
 	private array $files = [];
@@ -196,7 +196,7 @@ final class DonationImportTest extends WP_UnitTestCase {
 		file_put_contents( $path, "date,amount,donor_name,allocation,transaction_id\n2026-06-14,$20.00,,general-fund,pay-1\n2026-06-14,$20.00,,general-fund,pay-2\n2026-06-14,$45.00,Dana Lopez,medical-care,pay-3\n" );
 		$this->files[] = $path;
 		// What the Donations card posts, with its options left as they are.
-		$options = [ 'create_donors' => true, 'skip_errors' => true, 'skip_duplicates' => true, 'file_name' => 'square-export.csv' ];
+		$options = [ 'create_donors' => true, 'skip_duplicates' => true, 'file_name' => 'square-export.csv' ];
 
 		foreach ( [ 1, 2 ] as $run ) {
 			$started = CSV_Importer::start_import( 'donations', $path, $options );

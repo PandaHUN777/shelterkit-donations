@@ -54,6 +54,48 @@ class Square_Export {
 	private const GIFT_WORDS = '/\b(?:donations?|donate|gifts?)\b/i';
 
 	/**
+	 * Square's time zone names, for the countries Square sells in.
+	 *
+	 * Square names a seller's time zone as Rails does, "Pacific Time (US &
+	 * Canada)", not as PHP does. A name PHP knows is read as it is.
+	 *
+	 * @var array<string, string>
+	 */
+	private const ZONES = [
+		'Hawaii'                      => 'Pacific/Honolulu',
+		'Alaska'                      => 'America/Juneau',
+		'Pacific Time (US & Canada)'  => 'America/Los_Angeles',
+		'Arizona'                     => 'America/Phoenix',
+		'Mountain Time (US & Canada)' => 'America/Denver',
+		'Central Time (US & Canada)'  => 'America/Chicago',
+		'Saskatchewan'                => 'America/Regina',
+		'Eastern Time (US & Canada)'  => 'America/New_York',
+		'Indiana (East)'              => 'America/Indiana/Indianapolis',
+		'Atlantic Time (Canada)'      => 'America/Halifax',
+		'Newfoundland'                => 'America/St_Johns',
+		'Puerto Rico'                 => 'America/Puerto_Rico',
+		'Guam'                        => 'Pacific/Guam',
+		'American Samoa'              => 'Pacific/Pago_Pago',
+		'UTC'                         => 'UTC',
+		'London'                      => 'Europe/London',
+		'Edinburgh'                   => 'Europe/London',
+		'Dublin'                      => 'Europe/Dublin',
+		'Paris'                       => 'Europe/Paris',
+		'Madrid'                      => 'Europe/Madrid',
+		'Tokyo'                       => 'Asia/Tokyo',
+		'Osaka'                       => 'Asia/Tokyo',
+		'Sapporo'                     => 'Asia/Tokyo',
+		'Perth'                       => 'Australia/Perth',
+		'Darwin'                      => 'Australia/Darwin',
+		'Adelaide'                    => 'Australia/Adelaide',
+		'Brisbane'                    => 'Australia/Brisbane',
+		'Sydney'                      => 'Australia/Sydney',
+		'Canberra'                    => 'Australia/Sydney',
+		'Melbourne'                   => 'Australia/Melbourne',
+		'Hobart'                      => 'Australia/Hobart',
+	];
+
+	/**
 	 * The settings in an import request, with defaults for those it lacks.
 	 *
 	 * The card always sends all three; a request without them is an older
@@ -124,7 +166,10 @@ class Square_Export {
 		$campaign = trim( (string) $settings['square_campaign'] );
 		$default  = self::default_fund();
 
-		$counts = [ 'lines' => 0, 'donation_lines' => 0, 'gifts' => 0, 'other' => 0, 'refunds' => 0, 'default_fund' => 0 ];
+		// zone: Square's time zone, when its times were converted to the
+		// site's. unknown_zone: one this can't read, whose times were read
+		// in the site's time zone.
+		$counts = [ 'lines' => 0, 'donation_lines' => 0, 'gifts' => 0, 'other' => 0, 'refunds' => 0, 'default_fund' => 0, 'zone' => '', 'unknown_zone' => '' ];
 		$gifts  = [];
 
 		while ( ( $data = fgetcsv( $in, null, ',', '"', '\\' ) ) !== false ) {
@@ -172,10 +217,8 @@ class Square_Export {
 				continue;
 			}
 
-			$when = trim( $get( 'date' ) . ' ' . $get( 'time' ) );
-
 			$gifts[ $key ] = [
-				'date'           => Helpers\local_date( $when )?->format( 'Y-m-d H:i:s' ) ?? $get( 'date' ),
+				'date'           => self::sale_time( $get( 'date' ), $get( 'time' ), $get( 'time_zone' ), $counts ),
 				'amount'         => $amount,
 				'donor_name'     => $get( 'customer_name' ),
 				'allocation'     => '' !== $fund ? $fund : $default,
@@ -318,6 +361,22 @@ class Square_Export {
 			);
 		}
 
+		// Times shown in the preview differ from Square's when the zones
+		// differ, so say why (#89).
+		if ( '' !== (string) ( $counts['unknown_zone'] ?? '' ) ) {
+			$parts[] = sprintf(
+				/* translators: %s: a time zone as Square's export names it. */
+				__( 'This import doesn\'t recognise Square\'s time zone, "%s", so the sales\' times are read in the site\'s time zone. Check the dates before importing.', 'shelterkit-donations' ),
+				(string) $counts['unknown_zone']
+			);
+		} elseif ( '' !== (string) ( $counts['zone'] ?? '' ) ) {
+			$parts[] = sprintf(
+				/* translators: %s: a time zone as Square's export names it, such as "Pacific Time (US & Canada)". */
+				__( 'Square\'s times are in %s. They are converted to the site\'s time zone.', 'shelterkit-donations' ),
+				(string) $counts['zone']
+			);
+		}
+
 		return implode( ' ', $parts );
 	}
 
@@ -375,6 +434,58 @@ class Square_Export {
 			return '';
 		}
 		return Allocations::canonical( $bare );
+	}
+
+	/**
+	 * When a sale was made, in the site's time zone, as Y-m-d H:i:s.
+	 *
+	 * Square writes each sale's date and time in the seller's time zone,
+	 * named in its Time Zone column. They were read in the site's time zone,
+	 * so when the two differ every gift was placed hours off, and a late
+	 * sale on the wrong day (#89).
+	 *
+	 * @param string $date      The Date column.
+	 * @param string $time      The Time column.
+	 * @param string $zone_name The Time Zone column.
+	 * @param array  $counts    The conversion's counts, which note the zone.
+	 * @return string The date as read, if it can't be read.
+	 */
+	private static function sale_time( string $date, string $time, string $zone_name, array &$counts ): string {
+		$wall = Helpers\local_date( trim( $date . ' ' . $time ) );
+		if ( ! $wall ) {
+			return $date;
+		}
+		$wall = $wall->format( 'Y-m-d H:i:s' );
+		if ( '' === $zone_name ) {
+			return $wall;
+		}
+
+		$zone = self::zone( $zone_name );
+		if ( ! $zone ) {
+			if ( '' === $counts['unknown_zone'] ) {
+				$counts['unknown_zone'] = $zone_name;
+			}
+			return $wall;
+		}
+
+		$site = ( new \DateTimeImmutable( $wall, $zone ) )->setTimezone( wp_timezone() )->format( 'Y-m-d H:i:s' );
+		if ( $site !== $wall && '' === $counts['zone'] ) {
+			$counts['zone'] = $zone_name;
+		}
+		return $site;
+	}
+
+	/**
+	 * A time zone as Square names it, or null when it names none PHP knows.
+	 *
+	 * @param string $name "Pacific Time (US & Canada)", or a name such as "America/Los_Angeles".
+	 */
+	public static function zone( string $name ): ?\DateTimeZone {
+		$name = self::ZONES[ $name ] ?? $name;
+		if ( ! in_array( $name, \DateTimeZone::listIdentifiers( \DateTimeZone::ALL_WITH_BC ), true ) ) {
+			return null;
+		}
+		return new \DateTimeZone( $name );
 	}
 
 	/**

@@ -61,6 +61,10 @@ class CSV_Importer {
 	/**
 	 * Process a CSV import for any entity type.
 	 *
+	 * A row that can't be imported is left out and reported, with its row
+	 * number, the reason and the row as read. A `skip_errors` option is
+	 * ignored: the import never stopped at a failed row (#84).
+	 *
 	 * @since 2.0.0
 	 *
 	 * @param string $entity_type Key from import-export.json entity_types.
@@ -70,14 +74,14 @@ class CSV_Importer {
 	 *
 	 *     @type bool $create_donors   Create donors if not found (default true).
 	 *     @type bool $update_existing Update existing records (donors only, default true).
-	 *     @type bool $skip_errors     Skip rows with validation errors (default true).
 	 * }
 	 * @return array{
 	 *     created: int,
 	 *     updated: int,
 	 *     skipped: int,
 	 *     errors: int,
-	 *     error_details: array
+	 *     duplicates: int,
+	 *     error_details: array<int, array{ row: int, message: string, row_data: array }>
 	 * }
 	 */
 	public static function process( string $entity_type, string $filepath, array $options = [] ): array {
@@ -104,7 +108,6 @@ class CSV_Importer {
 		}
 
 		$validator        = new CSV_Validator( $entity_type );
-		$skip_errors      = $options['skip_errors'] ?? true;
 		$create_donors    = $options['create_donors'] ?? true;
 		$update_existing  = $options['update_existing'] ?? true;
 		$skip_duplicates  = $options['skip_duplicates'] ?? true;
@@ -152,16 +155,20 @@ class CSV_Importer {
 			while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
 				++$row_number;
 
-				$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
-				if ( false === $row ) {
-					++$results['skipped'];
+				if ( self::is_blank( $data ) ) {
+					continue;
+				}
+
+				$row = self::combine( $headers, $data );
+				if ( is_wp_error( $row ) ) {
+					self::record_error( $results, $row_number, $row->get_error_message(), $data );
 					continue;
 				}
 
 				// Validate row structure (CSV-level checks: types, required fields, enums).
 				$errors = $validator->validate_row( $row );
 				if ( ! empty( $errors ) ) {
-					self::record_error( $results, $row_number, implode( '; ', $errors ), $skip_errors );
+					self::record_error( $results, $row_number, implode( '; ', $errors ), $data );
 					continue;
 				}
 
@@ -180,7 +187,7 @@ class CSV_Importer {
 					? self::upsert_donor( $row, $update_existing )
 					: self::import_entity_row( $row, $config, $create_donors, $hash );
 
-				self::tally_result( $results, $result, $row_number, $skip_errors );
+				self::tally_result( $results, $result, $row_number, $data );
 
 				// Track the hash of successfully created records so later rows
 				// in the same CSV don't duplicate each other.
@@ -240,14 +247,22 @@ class CSV_Importer {
 		$valid_count = 0;
 		$row_num     = 0;
 
-		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false && $row_num < 100 ) {
-			++$row_num;
-			$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
-			if ( false === $row ) {
+		// Every row is validated; the first few are shown. Blank lines are
+		// not rows, as the import skips them, and a row with more values
+		// than the file has columns is shown as one that won't import (#84).
+		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
+			if ( self::is_blank( $data ) ) {
 				continue;
 			}
+			++$row_num;
 
-			$errors   = $validator->validate_row( $row );
+			$row = self::combine( $headers, $data );
+			if ( is_wp_error( $row ) ) {
+				$errors = [ $row->get_error_message() ];
+				$row    = array_combine( $headers, array_map( 'strval', array_slice( $data, 0, count( $headers ) ) ) );
+			} else {
+				$errors = $validator->validate_row( $row );
+			}
 			$is_valid = empty( $errors );
 
 			if ( $is_valid ) {
@@ -260,18 +275,6 @@ class CSV_Importer {
 					'valid' => $is_valid,
 					'error' => $is_valid ? null : ( $errors[0] ?? null ),
 				];
-			}
-		}
-
-		// Count remaining rows (still validate, just don't collect preview data).
-		while ( ( $data = fgetcsv( $handle, null, ',', '"', '\\' ) ) !== false ) {
-			++$row_num;
-			$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
-			if ( false === $row ) {
-				continue;
-			}
-			if ( empty( $validator->validate_row( $row ) ) ) {
-				++$valid_count;
 			}
 		}
 
@@ -444,7 +447,6 @@ class CSV_Importer {
 		$is_donor     = ( 'upsert_donor' === ( $config['handler'] ?? null ) );
 		$validator    = new CSV_Validator( $entity_type );
 
-		$skip_errors     = $options['skip_errors'] ?? true;
 		$create_donors   = $options['create_donors'] ?? true;
 		$update_existing = $options['update_existing'] ?? true;
 		$skip_duplicates = $options['skip_duplicates'] ?? true;
@@ -484,17 +486,19 @@ class CSV_Importer {
 				$row_number = $offset + $batch_processed + 2; // +2 for header + 1-indexed.
 				++$batch_processed;
 
-				$row = @array_combine( $headers, array_pad( $data, count( $headers ), '' ) );
-				if ( false === $row ) {
-					++$results['skipped'];
+				if ( self::is_blank( $data ) ) {
+					continue;
+				}
+
+				$row = self::combine( $headers, $data );
+				if ( is_wp_error( $row ) ) {
+					self::record_error( $results, $row_number, $row->get_error_message(), $data );
 					continue;
 				}
 
 				$errors = $validator->validate_row( $row );
 				if ( ! empty( $errors ) ) {
-					self::record_error( $results, $row_number, implode( '; ', $errors ), $skip_errors );
-					// Store the original row data for the error CSV.
-					$results['error_details'][ count( $results['error_details'] ) - 1 ]['row_data'] = $data;
+					self::record_error( $results, $row_number, implode( '; ', $errors ), $data );
 					continue;
 				}
 
@@ -511,15 +515,10 @@ class CSV_Importer {
 					? self::upsert_donor( $row, $update_existing )
 					: self::import_entity_row( $row, $config, $create_donors, $hash );
 
-				if ( is_wp_error( $result ) ) {
-					self::record_error( $results, $row_number, $result->get_error_message(), $skip_errors );
-					$results['error_details'][ count( $results['error_details'] ) - 1 ]['row_data'] = $data;
-				} else {
-					self::tally_result( $results, $result, $row_number, $skip_errors );
+				self::tally_result( $results, $result, $row_number, $data );
 
-					if ( null !== $hash && ( $result['created'] ?? false ) ) {
-						$existing_hashes[ $hash ] = true;
-					}
+				if ( null !== $hash && ! is_wp_error( $result ) && ( $result['created'] ?? false ) ) {
+					$existing_hashes[ $hash ] = true;
 				}
 			}
 		} finally {
@@ -540,9 +539,10 @@ class CSV_Importer {
 			// Clean up the temp file.
 			wp_delete_file( $filepath );
 
-			// Store error details for download if there are any.
+			// The rows that weren't imported, for the error report, with the
+			// file's column names.
 			if ( ! empty( $results['error_details'] ) ) {
-				set_transient( $import_key . '_errors', $results['error_details'], HOUR_IN_SECONDS );
+				set_transient( $import_key . '_errors', [ 'headers' => $headers, 'rows' => $results['error_details'] ], HOUR_IN_SECONDS );
 			}
 
 			delete_transient( $import_key );
@@ -568,23 +568,29 @@ class CSV_Importer {
 	 * @return string|null CSV content or null if no errors.
 	 */
 	public static function get_error_csv( string $import_key ): ?string {
-		$errors = get_transient( $import_key . '_errors' );
-		if ( ! $errors || ! is_array( $errors ) ) {
+		$stored = get_transient( $import_key . '_errors' );
+		if ( ! $stored || ! is_array( $stored ) ) {
+			return null;
+		}
+		// Before 4.2.0 the rows alone were stored.
+		$errors  = isset( $stored['rows'] ) ? (array) $stored['rows'] : $stored;
+		$columns = isset( $stored['rows'] ) ? array_map( 'strval', (array) ( $stored['headers'] ?? [] ) ) : [];
+		if ( ! $errors ) {
 			return null;
 		}
 
 		$output = fopen( 'php://temp', 'r+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming CSV to php://temp; WP_Filesystem cannot stream.
 		fwrite( $output, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- streaming CSV to php://temp; WP_Filesystem cannot stream.
 
-		// Header: original columns + error column.
-		$first_row = $errors[0]['row_data'] ?? [];
-		$header = array_keys( $first_row ?: [] );
-		$header[] = 'error_message';
-		$header[] = 'row_number';
-
-		if ( ! empty( $first_row ) ) {
-			fputcsv_safe( $output, [ 'Row', 'Error', ...array_map( fn( $i ) => 'Column ' . ( $i + 1 ), range( 0, count( $first_row ) - 1 ) ) ] );
+		// Row and Error, then the file's own columns, named as the file
+		// names them. A row with more values than the file has columns gets
+		// numbered columns for the rest.
+		$widest = max( array_map( static fn( $error ): int => count( (array) ( $error['row_data'] ?? [] ) ), $errors ) );
+		for ( $i = count( $columns ); $i < $widest; $i++ ) {
+			/* translators: %d: a column's position in the file, from 1. */
+			$columns[] = sprintf( __( 'Column %d', 'shelterkit-donations' ), $i + 1 );
 		}
+		fputcsv_safe( $output, [ __( 'Row', 'shelterkit-donations' ), __( 'Error', 'shelterkit-donations' ), ...$columns ] );
 
 		foreach ( $errors as $error ) {
 			$row_data = $error['row_data'] ?? [];
@@ -1021,25 +1027,60 @@ class CSV_Importer {
 	}
 
 	/**
-	 * Record an error or skip in the results array.
+	 * Record a row that wasn't imported.
+	 *
+	 * Every failed row is counted and reported, apart from duplicates and
+	 * rows left as they were. Under "Skip rows with errors", ticked by
+	 * default, they were counted as skipped and left out of the error
+	 * report, so nothing said which rows failed or why (#84).
 	 *
 	 * @since 2.0.0
+	 * @since 4.2.0 Always records the row, with the row as read.
 	 *
-	 * @param array  $results     Results array (modified by reference).
-	 * @param int    $row_number  The CSV row number.
-	 * @param string $message     Error message.
-	 * @param bool   $skip_errors Whether to count as skipped vs error.
+	 * @param array  $results    Results array (modified by reference).
+	 * @param int    $row_number The CSV row number.
+	 * @param string $message    Why it wasn't imported.
+	 * @param array  $row_data   The row as read from the file.
 	 */
-	private static function record_error( array &$results, int $row_number, string $message, bool $skip_errors ): void {
-		if ( $skip_errors ) {
-			++$results['skipped'];
-		} else {
-			++$results['errors'];
-			$results['error_details'][] = [
-				'row'     => $row_number,
-				'message' => $message,
-			];
+	private static function record_error( array &$results, int $row_number, string $message, array $row_data ): void {
+		++$results['errors'];
+		$results['error_details'][] = [
+			'row'      => $row_number,
+			'message'  => $message,
+			'row_data' => array_map( 'strval', $row_data ),
+		];
+	}
+
+	/**
+	 * Whether a line of the file is empty, such as a blank line at its end.
+	 *
+	 * @param array $data The line as fgetcsv() read it: [ null ] for a blank line.
+	 */
+	private static function is_blank( array $data ): bool {
+		return '' === trim( implode( '', array_map( 'strval', $data ) ) );
+	}
+
+	/**
+	 * A line of the file as column => value.
+	 *
+	 * A short line is padded. Empty values past the last column, as a
+	 * spreadsheet leaves with a trailing comma, are dropped. array_combine()
+	 * throws on a long line in PHP 8, so a line with more values than the
+	 * file has columns stopped the whole import.
+	 *
+	 * @param string[] $headers The file's columns.
+	 * @param array    $data    The line.
+	 * @return array<string, string>|\WP_Error
+	 */
+	private static function combine( array $headers, array $data ): array|\WP_Error {
+		$columns = count( $headers );
+		if ( count( $data ) > $columns ) {
+			if ( ! self::is_blank( array_slice( $data, $columns ) ) ) {
+				return new \WP_Error( 'too_many_values', __( 'This row has more values than the file has columns.', 'shelterkit-donations' ) );
+			}
+			$data = array_slice( $data, 0, $columns );
 		}
+		return array_combine( $headers, array_map( 'strval', array_pad( $data, $columns, '' ) ) );
 	}
 
 	// -------------------------------------------------------------------------
@@ -1234,14 +1275,14 @@ class CSV_Importer {
 	 *
 	 * @since 2.0.0
 	 *
-	 * @param array           $results     Results array (modified by reference).
-	 * @param array|\WP_Error $result      The single-row result.
-	 * @param int             $row_number  The CSV row number.
-	 * @param bool            $skip_errors Whether to count errors as skips.
+	 * @param array           $results    Results array (modified by reference).
+	 * @param array|\WP_Error $result     The single-row result.
+	 * @param int             $row_number The CSV row number.
+	 * @param array           $row_data   The row as read, for the error report.
 	 */
-	private static function tally_result( array &$results, array|\WP_Error $result, int $row_number, bool $skip_errors ): void {
+	private static function tally_result( array &$results, array|\WP_Error $result, int $row_number, array $row_data ): void {
 		if ( is_wp_error( $result ) ) {
-			self::record_error( $results, $row_number, $result->get_error_message(), $skip_errors );
+			self::record_error( $results, $row_number, $result->get_error_message(), $row_data );
 		} elseif ( $result['skipped'] ?? false ) {
 			++$results['skipped'];
 		} elseif ( $result['updated'] ?? false ) {
