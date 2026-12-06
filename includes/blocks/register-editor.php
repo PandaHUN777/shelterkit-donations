@@ -42,8 +42,8 @@ function register_editor_assets(): void {
         'allocations' => get_allocations_for_editor(),
         'years'       => get_memorial_years(),
         'tiers'       => [
-            'individual' => \Starter_Shelter\Core\Config::get_item( 'tiers', 'individual', [] ),
-            'business'   => \Starter_Shelter\Core\Config::get_item( 'tiers', 'business', [] ),
+            'individual' => \Starter_Shelter\Core\Membership_Levels::all( 'individual' ),
+            'business'   => \Starter_Shelter\Core\Membership_Levels::all( 'business' ),
         ],
     ];
 

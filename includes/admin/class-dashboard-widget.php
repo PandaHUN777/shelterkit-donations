@@ -388,11 +388,15 @@ class Dashboard_Widget {
                     break;
 
                 case 'skdon_membership':
-                    $tier_label = ucfirst( $row['tier'] ?? '' );
+                    $tier_label = Helpers\get_tier_label( (string) ( $row['tier'] ?? '' ), (string) get_post_meta( (int) ( $row['id'] ?? 0 ), '_skdon_membership_type', true ) );
                     $activity[] = [
                         'icon'   => '🏅',
-                        /* translators: 1: donor name 2: tier label */
-                        'text'   => sprintf( '<strong>%1$s</strong> ' . esc_html__( 'joined as', 'shelterkit-donations' ) . ' %2$s', esc_html( $donor_name ), esc_html( $tier_label ) ),
+                        'text'   => sprintf(
+                            /* translators: 1: donor name; 2: membership level, such as "Patron Membership". */
+                            esc_html__( '%1$s joined: %2$s', 'shelterkit-donations' ),
+                            '<strong>' . esc_html( $donor_name ) . '</strong>',
+                            esc_html( $tier_label )
+                        ),
                         'amount' => $amount,
                         'time'   => $time,
                     ];

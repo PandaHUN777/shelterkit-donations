@@ -183,7 +183,7 @@
               "revenue_formatted": { "type": "string" },
               "by_tier": {
                 "type": "object",
-                "description": "Per-tier breakdown keyed by tier slug; each value is { count, revenue }."
+                "description": "Per-level breakdown keyed by type and slug (\"business:contributing\"); each value is { type, tier, label, count, revenue }."
               }
             }
           },

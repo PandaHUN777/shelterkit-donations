@@ -165,9 +165,10 @@ return [
 		],
 	],
 	'computed' => [
+		// By type: individual and business levels share slugs (#77).
 		'tier_label' => [
 			'function' => 'get_tier_label',
-			'args'     => [ 'tier' ],
+			'args'     => [ 'tier', 'membership_type' ],
 		],
 		'is_active' => [
 			'function' => 'is_membership_active',
@@ -505,10 +506,23 @@ return [
 			'product_type'  => 'membership',
 			'description'   => 'Individual shelter memberships',
 			'input_mapping' => [
+				// The level the member chose on the form. Before #86 the
+				// line's variation was always the first level's, so it comes
+				// first; then the level the variation is linked to; then the
+				// variation's name, for an order made on WooCommerce's own
+				// product page before the variations were linked.
 				'tier' => [
-					'source'    => 'attribute',
-					'key'       => 'membership-level',
-					'transform' => 'normalize_tier',
+					'source'   => 'item_meta',
+					'key'      => '_skdon_membership_tier',
+					'fallback' => [
+						'source'   => 'product_meta',
+						'key'      => '_skdon_membership_level',
+						'fallback' => [
+							'source'    => 'attribute',
+							'key'       => 'membership-level',
+							'transform' => 'normalize_tier',
+						],
+					],
 				],
 				'membership_type' => [
 					'source' => 'static',
@@ -544,10 +558,23 @@ return [
 			'product_type'  => 'membership',
 			'description'   => 'Business shelter memberships',
 			'input_mapping' => [
+				// The level the member chose on the form. Before #86 the
+				// line's variation was always the first level's, so it comes
+				// first; then the level the variation is linked to; then the
+				// variation's name, for an order made on WooCommerce's own
+				// product page before the variations were linked.
 				'tier' => [
-					'source'    => 'attribute',
-					'key'       => 'membership-level',
-					'transform' => 'normalize_tier',
+					'source'   => 'item_meta',
+					'key'      => '_skdon_membership_tier',
+					'fallback' => [
+						'source'   => 'product_meta',
+						'key'      => '_skdon_membership_level',
+						'fallback' => [
+							'source'    => 'attribute',
+							'key'       => 'membership-level',
+							'transform' => 'normalize_tier',
+						],
+					],
 				],
 				'membership_type' => [
 					'source' => 'static',

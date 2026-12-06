@@ -60,7 +60,7 @@ final class Record_Edit_Tracker {
 	public const DESCRIBING_EVENTS = [
 		'donation_created', 'membership_created', 'memorial_created',
 		'membership_cancelled', 'membership_extended', 'membership_renewed', 'membership_replaced',
-		'membership_restored', 'logo_approved', 'logo_rejected',
+		'membership_restored', 'membership_level_corrected', 'logo_approved', 'logo_rejected',
 		'family_notified', 'gift_refunded', 'gift_partly_refunded', 'gift_refund_undone',
 		'donor_profile_updated', 'donor_address_updated',
 	];

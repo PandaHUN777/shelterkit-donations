@@ -141,7 +141,7 @@ $skdon_has_dated = (bool) array_filter( (array) $active_memberships, static fn (
 				echo esc_html( sprintf(
 					/* translators: %s: the level of the membership that replaced this one. */
 					__( 'Replaced by a newer membership: %s.', 'shelterkit-donations' ),
-					Helpers\get_tier_label( (string) get_post_meta( $replaced_by, '_skdon_tier', true ) )
+					Helpers\get_tier_label( (string) get_post_meta( $replaced_by, '_skdon_tier', true ), (string) get_post_meta( $replaced_by, '_skdon_membership_type', true ) )
 				) );
 				?>
             </p>

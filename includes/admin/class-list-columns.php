@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator, Membership_Length };
+use Starter_Shelter\Core\{ Entity_Hydrator, Membership_Length, Membership_Levels };
 use Starter_Shelter\Helpers;
 
 /**
@@ -307,21 +307,22 @@ class List_Columns {
                 break;
 
             case 'tier':
-                $tier = $membership['tier'] ?? '';
-                $type = $membership['membership_type'] ?? 'individual';
-                $tiers = Config::get_item( 'tiers', $type, [] );
-                $tier_data = $tiers[ $tier ] ?? null;
+                $tier = (string) ( $membership['tier'] ?? '' );
+                $type = (string) ( $membership['membership_type'] ?? 'individual' );
+                // It read the levels from the wrong place, so it showed the
+                // slug and never the price (#77).
+                $tier_data = Membership_Levels::get( $tier, $type );
 
                 if ( $tier_data ) {
-                    $price = Helpers\format_currency( $tier_data['price'] ?? 0 );
+                    $price = Helpers\format_currency( $tier_data['amount'] );
                     if ( ! Membership_Length::never_ends( (string) ( $membership['end_date'] ?? '' ) ) ) {
                         /* translators: %s: a membership's price. */
                         $price = sprintf( __( '%s/year', 'shelterkit-donations' ), $price );
                     }
-                    echo '<strong>' . esc_html( $tier_data['label'] ?? ucfirst( $tier ) ) . '</strong>';
+                    echo '<strong>' . esc_html( $tier_data['label'] ) . '</strong>';
                     echo '<br><span class="sd-meta">' . esc_html( $price ) . '</span>';
                 } else {
-                    echo esc_html( ucfirst( $tier ) );
+                    echo esc_html( Helpers\get_tier_label( $tier, $type ) );
                 }
                 break;
 
@@ -544,7 +545,7 @@ class List_Columns {
                 ", $post_id, wp_date( 'Y-m-d' ) ) );
 
                 if ( $membership ) {
-                    $tier_label = ucfirst( $membership->tier ?? '' );
+                    $tier_label = Helpers\get_tier_label( (string) ( $membership->tier ?? '' ), (string) ( $membership->type ?? '' ) );
                     printf(
                         '<a href="%s" class="sd-badge sd-badge--success">%s</a>',
                         esc_url( get_edit_post_link( $membership->ID ) ),

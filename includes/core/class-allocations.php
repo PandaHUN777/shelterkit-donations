@@ -294,12 +294,16 @@ final class Allocations {
 
         if ( $added ) {
             // A variation's value must be one of the parent attribute's options
-            // for WooCommerce to sell it.
-            $attributes = $product->get_attributes();
-            foreach ( $attributes as $key => $attribute ) {
-                if ( self::ATTRIBUTE === sanitize_title( (string) $key ) ) {
+            // for WooCommerce to sell it. A copy: given back the objects it
+            // holds, changed in place, set_attributes() sees no change, and
+            // the new options were never saved.
+            $attributes = [];
+            foreach ( $product->get_attributes() as $key => $attribute ) {
+                if ( self::ATTRIBUTE === sanitize_title( (string) $key ) && $attribute instanceof \WC_Product_Attribute ) {
+                    $attribute = clone $attribute;
                     $attribute->set_options( array_values( array_unique( array_merge( $attribute->get_options(), $added ) ) ) );
                 }
+                $attributes[ $key ] = $attribute;
             }
             $product->set_attributes( $attributes );
             $product->save();

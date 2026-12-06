@@ -422,9 +422,7 @@ class Logo_Moderation {
             $logo_id = (int) $row['logo_id'];
             $donor = $row['donor_id'] ? Entity_Hydrator::get( 'skdon_donor', (int) $row['donor_id'] ) : null;
 
-            $tier = $row['tier'] ?? '';
-            $tiers = \Starter_Shelter\Core\Config::get_item( 'tiers', 'business', [] );
-            $tier_data = $tiers[ $tier ] ?? null;
+            $tier = (string) ( $row['tier'] ?? '' );
 
             $logos[] = [
                 'membership_id'    => (int) $row['membership_id'],
@@ -433,7 +431,7 @@ class Logo_Moderation {
                 'logo_url_full'    => wp_get_attachment_image_url( $logo_id, 'full' ),
                 'business_name'    => $row['business_name'] ?: __( 'Unnamed Business', 'shelterkit-donations' ),
                 'tier'             => $tier,
-                'tier_label'       => $tier_data['label'] ?? ucfirst( $tier ),
+                'tier_label'       => \Starter_Shelter\Helpers\get_tier_label( $tier, 'business' ),
                 'donor_id'         => (int) $row['donor_id'],
                 'donor_name'       => $donor ? ( $donor['display_name'] ?? $donor['first_name'] . ' ' . $donor['last_name'] ) : '',
                 'upload_date'      => $row['upload_date'],

@@ -174,6 +174,11 @@ final class AllocationsTest extends WP_UnitTestCase {
         $variation_id = Allocations::find_variation_id( $product, 'emergency-fund' );
         $this->assertGreaterThan( 0, $variation_id );
         $this->assertTrue( wc_get_product( $variation_id )->is_purchasable(), 'A created variation can be sold.' );
+        $this->assertSame(
+            [ 'General Fund', 'Medical Care', 'Spay / Neuter Clinic', 'Rescue Ops', 'Facility Improvements', 'Food & Supplies', 'Emergency Fund' ],
+            wc_get_product( $product_id )->get_attributes()['preferred-allocation']->get_options(),
+            'The created ones are on the product\'s list too. They were left off: the changed attribute was never saved.'
+        );
     }
 
     public function test_a_retired_funds_variation_is_not_reported_as_a_problem(): void {

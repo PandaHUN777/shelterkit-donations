@@ -506,9 +506,9 @@ class Reports {
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ( $membership_stats['by_tier'] as $tier => $data ) : ?>
+                <?php foreach ( $membership_stats['by_tier'] as $data ) : ?>
                 <tr>
-                    <td><?php echo esc_html( \Starter_Shelter\Helpers\get_tier_label( $tier ) ); ?></td>
+                    <td><?php echo esc_html( $data['label'] ); ?></td>
                     <td><?php echo esc_html( number_format( $data['count'] ) ); ?></td>
                     <td><?php echo esc_html( '$' . number_format( $data['revenue'], 2 ) ); ?></td>
                 </tr>

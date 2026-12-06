@@ -12,7 +12,6 @@ namespace Starter_Shelter\Helpers;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\Config;
 use Starter_Shelter\Admin\Settings;
 
 /**
@@ -286,31 +285,20 @@ function get_memorial_donor_name( bool $is_anonymous, string $donor_display_name
 }
 
 /**
- * Get membership tier label from slug.
+ * What a membership level is called, as set under Settings → Data.
+ *
+ * Individual and business levels share slugs, so the type picks which:
+ * "Contributing Membership" or "Contributing Business Membership". It read
+ * a `name` the levels don't have, and so gave the slug in words (#77).
  *
  * @since 1.0.0
  *
- * @param string $tier_slug The tier slug.
+ * @param string $tier_slug       The tier slug.
+ * @param string $membership_type individual or business.
  * @return string The tier label.
  */
-function get_tier_label( string $tier_slug ): string {
-    $tiers = Config::get_item( 'tiers', 'tiers', [] );
-
-    // Check individual tiers.
-    foreach ( $tiers['individual'] ?? [] as $tier ) {
-        if ( ( $tier['slug'] ?? '' ) === $tier_slug ) {
-            return $tier['name'] ?? ucwords( str_replace( '-', ' ', $tier_slug ) );
-        }
-    }
-
-    // Check business tiers.
-    foreach ( $tiers['business'] ?? [] as $tier ) {
-        if ( ( $tier['slug'] ?? '' ) === $tier_slug ) {
-            return $tier['name'] ?? ucwords( str_replace( '-', ' ', $tier_slug ) );
-        }
-    }
-
-    return ucwords( str_replace( '-', ' ', $tier_slug ) );
+function get_tier_label( string $tier_slug, string $membership_type = 'individual' ): string {
+    return \Starter_Shelter\Core\Membership_Levels::label( $tier_slug, $membership_type );
 }
 
 /**
@@ -1246,16 +1234,7 @@ function recalculate_donor_lifetime_giving( int $donor_id ): float {
  * @return array Array of benefits.
  */
 function get_tier_benefits( string $tier_slug, string $membership_type = 'individual' ): array {
-    $tiers = Config::get_item( 'tiers', 'tiers', [] );
-    $tier_list = $tiers[ $membership_type ] ?? [];
-
-    foreach ( $tier_list as $tier ) {
-        if ( ( $tier['slug'] ?? '' ) === $tier_slug ) {
-            return $tier['benefits'] ?? [];
-        }
-    }
-
-    return [];
+    return \Starter_Shelter\Core\Membership_Levels::get( $tier_slug, $membership_type )['benefits'] ?? [];
 }
 
 /**
@@ -1268,16 +1247,7 @@ function get_tier_benefits( string $tier_slug, string $membership_type = 'indivi
  * @return float The tier amount or 0.
  */
 function get_tier_amount( string $tier_slug, string $membership_type = 'individual' ): float {
-    $tiers = Config::get_item( 'tiers', 'tiers', [] );
-    $tier_list = $tiers[ $membership_type ] ?? [];
-
-    foreach ( $tier_list as $tier ) {
-        if ( ( $tier['slug'] ?? '' ) === $tier_slug ) {
-            return (float) ( $tier['amount'] ?? 0 );
-        }
-    }
-
-    return 0.0;
+    return \Starter_Shelter\Core\Membership_Levels::get( $tier_slug, $membership_type )['amount'] ?? 0.0;
 }
 
 /**

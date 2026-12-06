@@ -143,6 +143,8 @@ class Activity_Log {
         // current again once that one no longer counts (#99).
         add_action( 'starter_shelter_membership_replaced', [ self::class, 'log_membership_replaced' ], 10, 2 );
         add_action( 'starter_shelter_membership_restored', [ self::class, 'log_membership_restored' ], 10, 2 );
+        // A membership recorded at the level chosen on the form (#86).
+        add_action( 'starter_shelter_membership_level_corrected', [ self::class, 'log_membership_level_corrected' ], 10, 3 );
         add_action( 'starter_shelter_gift_refunded', [ self::class, 'log_gift_refunded' ], 10, 4 );
 
         // Settings kept as Config overrides, and the fund list (#36).
@@ -787,6 +789,22 @@ class Activity_Log {
     }
 
     /**
+     * Log a membership recorded at the level chosen on the form (#86).
+     *
+     * @param int    $membership_id The membership.
+     * @param string $old           The level it had.
+     * @param string $new           The level chosen.
+     */
+    public static function log_membership_level_corrected( int $membership_id, string $old, string $new ): void {
+        self::record( 'membership_level_corrected', 'membership', [
+            'donor_id' => (int) get_post_meta( $membership_id, '_skdon_donor_id', true ),
+            'type'     => (string) get_post_meta( $membership_id, '_skdon_membership_type', true ),
+            'old_tier' => $old,
+            'tier'     => $new,
+        ], 'skdon_membership', $membership_id );
+    }
+
+    /**
      * Log membership cancelled.
      */
     public static function log_membership_cancelled( int $membership_id, array $membership, string $reason ): void {
@@ -1075,8 +1093,8 @@ class Activity_Log {
                 return sprintf( __( '%1$s donated %2$s', 'shelterkit-donations' ), $donor(), $money( 'amount' ) );
 
             case 'membership_created':
-                /* translators: 1: donor's name; 2: membership tier; 3: membership type (individual, business). */
-                return sprintf( __( '%1$s joined as %2$s %3$s member', 'shelterkit-donations' ), $donor(), ucfirst( $text( 'tier' ) ), $text( 'type' ) );
+                /* translators: 1: donor's name; 2: membership level, such as "Patron Membership". */
+                return sprintf( __( '%1$s joined: %2$s', 'shelterkit-donations' ), $donor(), Helpers\get_tier_label( $text( 'tier' ), $text( 'type' ) ) );
 
             case 'memorial_created':
                 /* translators: 1: donor's name; 2: the name the memorial honours. */
@@ -1208,7 +1226,11 @@ class Activity_Log {
 
             case 'membership_replaced':
                 /* translators: 1: donor's name; 2: the ID of the membership that replaced it; 3: its membership level. */
-                return sprintf( __( '%1$s\'s membership ended: replaced by their newer one, #%2$d (%3$s)', 'shelterkit-donations' ), $donor(), (int) ( $d['by'] ?? 0 ), Helpers\get_tier_label( $text( 'by_tier' ) ) );
+                return sprintf( __( '%1$s\'s membership ended: replaced by their newer one, #%2$d (%3$s)', 'shelterkit-donations' ), $donor(), (int) ( $d['by'] ?? 0 ), Helpers\get_tier_label( $text( 'by_tier' ), $text( 'type' ) ) );
+
+            case 'membership_level_corrected':
+                /* translators: 1: donor's name; 2: the level chosen, such as "Patron Membership"; 3: the level it was recorded at. */
+                return sprintf( __( '%1$s\'s membership recorded at the level chosen: %2$s, not %3$s', 'shelterkit-donations' ), $donor(), Helpers\get_tier_label( $text( 'tier' ), $text( 'type' ) ), Helpers\get_tier_label( $text( 'old_tier' ), $text( 'type' ) ) );
 
             case 'membership_restored':
                 /* translators: 1: donor's name; 2: the ID of the membership that had replaced it. */
@@ -1732,6 +1754,7 @@ class Activity_Log {
             'merge_repair'      => __( 'Repair merged records', 'shelterkit-donations' ),
             'apply_refunds'     => __( 'Apply past refunds', 'shelterkit-donations' ),
             'void_orphans'      => __( 'Gifts whose order was deleted', 'shelterkit-donations' ),
+            'correct_levels'    => __( 'Memberships recorded at the wrong level', 'shelterkit-donations' ),
             'memberships_no_expiry' => __( 'Make memberships not expire', 'shelterkit-donations' ),
             'assign_refund'     => __( 'Match a refund', 'shelterkit-donations' ),
             'product_repair'    => __( 'Product Sync repair', 'shelterkit-donations' ),
@@ -1773,6 +1796,12 @@ class Activity_Log {
                 return sprintf(
                     /* translators: %d: number of gifts. */
                     _n( 'Gifts whose order was deleted: %d no longer counts', 'Gifts whose order was deleted: %d no longer count', $n( 'changed' ), 'shelterkit-donations' ),
+                    $n( 'changed' )
+                );
+            case 'correct_levels':
+                return sprintf(
+                    /* translators: %d: number of memberships. */
+                    _n( 'Recorded %d membership at the level chosen on the form', 'Recorded %d memberships at the level chosen on the form', $n( 'changed' ), 'shelterkit-donations' ),
                     $n( 'changed' )
                 );
             case 'memberships_no_expiry':
