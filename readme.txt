@@ -3,7 +3,7 @@ Contributors: jeromewincek
 Tags: donations, memberships, memorials, animal-shelter, nonprofit
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 4.1.0
+Stable tag: 4.2.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ ShelterKit Donations gives an animal shelter (or any small nonprofit with simila
 * **Campaigns** — time-boxed donation or membership drives with goals, live progress bars, and campaign-filterable reporting.
 * **Donor accounts** — donors see their giving history in My Account, manage contact details and memberships, control their public recognition, and print an itemized annual contribution statement for tax time.
 * **Gifts received offline** — Quick Add enters donations, memberships and memorials that arrive by mail, in person or at an event, one or several at once, finding or creating each donor. No one is emailed unless you tick it.
-* **Reporting & data tools** — an admin dashboard with campaign- and type-aware reports, CSV import/export, and a full-backup ZIP export for pre-uninstall safety.
+* **Reporting & data tools** — an admin dashboard with campaign- and type-aware reports, year-end giving statements emailed to every donor at once, CSV import/export (Square's sales export included), and a full-backup ZIP export for pre-uninstall safety.
 
 = Blocks =
 
@@ -129,6 +129,24 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 
 == Changelog ==
 
+= 4.2.0 =
+* Renewal reminders are sent. A membership bought at checkout never got one. So that members aren't all emailed at once, those whose memberships end less than 30 days after updating aren't reminded.
+* A member who renews early keeps the time they had left: the renewal starts when the current membership ends, and the new Membership Renewed email thanks them.
+* Fixed: every membership bought through the form was recorded at the first level, whatever level was paid for. Data Tools → Order Records lists those recorded at the wrong level and corrects them.
+* Membership levels are called by the names set under Settings → Data, not their slugs.
+* A trashed or deleted order's gifts stop counting. For orders trashed or deleted before updating, use Data Tools → Order Records.
+* Gift forms on a page served from a cache, such as LiteSpeed Cache, kept failing with "Could not add to cart." once the page was a day old. They now work.
+* New: memberships that don't expire, under Settings → General → Membership Length.
+* New: Quick Add for donations and memberships, as for memorials.
+* New: Send Year-End Statements emails every donor who gave in a year their statement. Send Statement sends the year that has ended, and a statement with a donation in it no longer fails.
+* New: Import Donations from Square reads Square's sales export as it is, and the donation import takes other point-of-sale exports.
+* Imports skip rows already imported, list every row they couldn't import with the reason, and keep an imported membership's dates.
+* Members can turn renewal reminders off, in My Account or from the reminder.
+* Renewal reminders and statements to everyone wait on a copy of the site, such as a staging site or a restored backup.
+* Membership and campaign end dates follow the site's time zone, so a membership no longer shows as Expired the evening before its last day.
+* The Donor Dashboard's Recent Gifts lists memberships and memorial gifts, each with what it was for.
+* My Memberships no longer has an "Automatic renewal" switch: nothing read it.
+
 = 4.1.0 =
 * The Contribution Tabs, Donation Form, Membership Form and Memorial Form blocks keep their look on WordPress 7.2, which would have added a border and padding to them.
 * Typography → Size now sizes the whole block, headings, amounts and buttons included, in the Campaign Card, Campaign Progress, Donation Form, Members Wall, Membership Form, Memorial Form and Memorial Wall blocks.
@@ -201,6 +219,9 @@ Even when you opt in, the WooCommerce products the plugin created (and their ima
 Full changelog: https://github.com/jwincek/shelterkit-donations/blob/main/CHANGELOG.md
 
 == Upgrade Notice ==
+
+= 4.2.0 =
+Renewal reminders start going out, though not to members whose memberships end less than 30 days after updating. Afterwards, open Data Tools → Order Records to stop trashed or deleted orders' gifts counting and to correct membership levels, then purge any page cache.
 
 = 4.1.0 =
 Update before WordPress 7.2: it keeps the Contribution Tabs and the Donation, Membership and Memorial Forms from gaining a border and padding.
