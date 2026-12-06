@@ -672,7 +672,9 @@ function action_items( array $input = [] ): array {
  *
  * @since 1.1.3
  *
- * @param array $input Optional. `limit` (default 5).
+ * @param array $input Optional. `limit` (default 5); `donor_id`, one
+ *                     donor's gifts only, as the Donor Dashboard block
+ *                     lists them (#92).
  * @return array{ items: array<int, array{
  *     type: string,
  *     id: int,
@@ -681,21 +683,27 @@ function action_items( array $input = [] ): array {
  *     donor_id: int,
  *     donor_name: ?string,
  *     is_anonymous: bool,
+ *     allocation: ?string,
  *     tier: ?string,
- *     honoree_name: ?string
+ *     membership_type: ?string,
+ *     honoree_name: ?string,
+ *     dedication_type: ?string
  * }> }
  */
 function recent_activity( array $input = [] ): array {
-    $limit = max( 1, (int) ( $input['limit'] ?? 5 ) );
+    $limit    = max( 1, (int) ( $input['limit'] ?? 5 ) );
+    $donor_id = (int) ( $input['donor_id'] ?? 0 );
 
     // Fetch the most recent N from each CPT (ordered by post_date), then
     // merge + re-sort + slice in PHP. The per-type fetch is cheap because
     // each is a single primed WP_Query under the hood.
     $merged = [];
     foreach ( [ 'skdon_donation', 'skdon_membership', 'skdon_memorial' ] as $post_type ) {
-        $entities = Query::for( $post_type )
-            ->orderBy( 'date', 'DESC' )
-            ->get( $limit );
+        $query = Query::for( $post_type );
+        if ( $donor_id > 0 ) {
+            $query->where( 'donor_id', $donor_id );
+        }
+        $entities = $query->orderBy( 'date', 'DESC' )->get( $limit );
 
         foreach ( $entities as $entity ) {
             $post_id = (int) ( $entity['id'] ?? 0 );
@@ -709,19 +717,22 @@ function recent_activity( array $input = [] ): array {
             }
 
             $merged[] = [
-                'type'         => $post_type,
-                'id'           => $post_id,
-                'post_date'    => $post->post_date,
+                'type'            => $post_type,
+                'id'              => $post_id,
+                'post_date'       => $post->post_date,
                 // UTC epoch — safe to compare against time() regardless of
                 // server PHP TZ vs WP TZ mismatch. strtotime($post_date)
                 // parses in server PHP TZ which can be wrong; get_post_time
                 // 'U' true returns the canonical GMT timestamp.
-                'created_ts'   => (int) get_post_time( 'U', true, $post_id ),
-                'amount'       => (float) ( $entity['amount'] ?? 0 ),
-                'donor_id'     => (int) ( $entity['donor_id'] ?? 0 ),
-                'is_anonymous' => (bool) ( $entity['is_anonymous'] ?? false ),
-                'tier'         => $entity['tier'] ?? null,           // memberships only
-                'honoree_name' => $entity['honoree_name'] ?? null,   // memorials only
+                'created_ts'      => (int) get_post_time( 'U', true, $post_id ),
+                'amount'          => (float) ( $entity['amount'] ?? 0 ),
+                'donor_id'        => (int) ( $entity['donor_id'] ?? 0 ),
+                'is_anonymous'    => (bool) ( $entity['is_anonymous'] ?? false ),
+                'allocation'      => 'skdon_donation' === $post_type ? (string) ( $entity['allocation'] ?? '' ) : null,
+                'tier'            => $entity['tier'] ?? null,         // memberships only
+                'membership_type' => 'skdon_membership' === $post_type ? (string) ( $entity['membership_type'] ?? 'individual' ) : null,
+                'honoree_name'    => $entity['honoree_name'] ?? null, // memorials only
+                'dedication_type' => 'skdon_memorial' === $post_type ? (string) ( $entity['dedication_type'] ?? 'memory' ) : null,
             ];
         }
     }

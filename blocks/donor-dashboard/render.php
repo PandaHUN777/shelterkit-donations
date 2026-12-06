@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
+use Starter_Shelter\Abilities\Reports;
 use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Query;
 use Starter_Shelter\Helpers;
@@ -59,29 +60,28 @@ if ( $donor_id ) {
         'first_gift_date' => $first_gift,
     ];
 
-    // Get recent donations.
-    $recent_query = new WP_Query( [
-        'post_type'      => 'skdon_donation',
-        'posts_per_page' => $recent_count,
-        'meta_query'     => [
-            [
-                'key'   => '_skdon_donor_id',
-                'value' => $donor_id,
-            ],
+    // Recent gifts: donations, memberships and memorial gifts, newest
+    // first, as the gift count and lifetime giving beside them count them.
+    // It listed donations only, each labelled "General" from a field
+    // nothing writes (#92). A refunded gift isn't listed, as it isn't
+    // counted.
+    //
+    // Called directly, as the Members Wall calls its ability: the report is
+    // an admin ability, and this lists only the signed-in donor's own
+    // gifts. wp_get_ability() loads the abilities' callback files.
+    $recent_items = [];
+    if ( function_exists( 'wp_get_ability' ) && wp_get_ability( 'shelter-reports/recent-activity' ) ) {
+        $recent_items = Reports\recent_activity( [ 'limit' => (int) $recent_count, 'donor_id' => $donor_id ] )['items'];
+    }
+    $recent_gifts = array_map(
+        static fn( array $item ): array => [
+            'id'     => (int) $item['id'],
+            'amount' => (float) $item['amount'],
+            'date'   => mysql2date( get_option( 'date_format' ), (string) $item['post_date'] ),
+            'label'  => Helpers\gift_label( $item ),
         ],
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-    ] );
-
-    $recent_gifts = array_map( function ( $post ) {
-        return [
-            'id'         => $post->ID,
-            'amount'     => (float) get_post_meta( $post->ID, '_skdon_amount', true ),
-            'date'       => get_the_date( get_option( 'date_format' ), $post ),
-            'allocation' => get_post_meta( $post->ID, '_skdon_allocation', true ),
-            'type'       => get_post_meta( $post->ID, '_skdon_donation_type', true ) ?: 'general',
-        ];
-    }, $recent_query->posts );
+        $recent_items
+    );
 
     // Get membership status.
     if ( $show_membership ) {
@@ -266,7 +266,7 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                 <?php foreach ( $recent_gifts as $gift ) : ?>
                 <li class="sd-gift-item">
                     <span class="sd-gift-amount"><?php echo esc_html( Helpers\format_currency( $gift['amount'] ) ); ?></span>
-                    <span class="sd-gift-type"><?php echo esc_html( ucfirst( $gift['type'] ) ); ?></span>
+                    <span class="sd-gift-type"><?php echo esc_html( $gift['label'] ); ?></span>
                     <span class="sd-gift-date"><?php echo esc_html( $gift['date'] ); ?></span>
                 </li>
                 <?php endforeach; ?>

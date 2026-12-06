@@ -599,6 +599,45 @@ function get_dedication_type_label( string $type ): string {
 }
 
 /**
+ * What a gift was for, in a few words: a donation's fund, a membership's
+ * level, or "In memory of Bella" for a memorial gift (#92).
+ *
+ * @since 4.2.0
+ *
+ * @param array $gift A gift as the recent-activity report gives it:
+ *                    `type` (the post type), and `allocation`, `tier` and
+ *                    `membership_type`, or `honoree_name` and
+ *                    `dedication_type`.
+ * @return string The description.
+ */
+function gift_label( array $gift ): string {
+    switch ( (string) ( $gift['type'] ?? '' ) ) {
+        case 'skdon_membership':
+            return get_tier_label( (string) ( $gift['tier'] ?? '' ), (string) ( $gift['membership_type'] ?? 'individual' ) );
+
+        case 'skdon_memorial':
+            $name = trim( (string) ( $gift['honoree_name'] ?? '' ) );
+            if ( '' === $name ) {
+                return __( 'Memorial gift', 'shelterkit-donations' );
+            }
+            if ( 'honor' === normalize_dedication_type( (string) ( $gift['dedication_type'] ?? '' ) ) ) {
+                /* translators: %s: the name of the person or pet the gift honors. */
+                return sprintf( __( 'In honor of %s', 'shelterkit-donations' ), $name );
+            }
+            /* translators: %s: the name of the person or pet the gift remembers. */
+            return sprintf( __( 'In memory of %s', 'shelterkit-donations' ), $name );
+
+        default:
+            $allocation = (string) ( $gift['allocation'] ?? '' );
+            if ( '' === $allocation ) {
+                return __( 'Donation', 'shelterkit-donations' );
+            }
+            // A renamed or retired fund keeps its label.
+            return \Starter_Shelter\Core\Allocations::label( \Starter_Shelter\Core\Allocations::canonical( $allocation ) ?: $allocation );
+    }
+}
+
+/**
  * Resolve a memorial's family-notification settings as a nested array.
  *
  * Storage is five flat `_skdon_notify_family_*` meta keys. Rows written
