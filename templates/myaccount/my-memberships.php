@@ -8,7 +8,10 @@
  * @package Starter_Shelter
  * @subpackage Templates
  *
- * @var array $active_memberships  Hydrated active memberships.
+ * @var array $active_memberships  Hydrated active memberships, by start date. Each
+ *                                 has starts_later, true for a renewal that
+ *                                 hasn't started, and renewed_until, the end
+ *                                 of a renewal that has yet to start, or '' (#87).
  * @var array $expired_memberships Hydrated past memberships.
  * @var bool  $list_publicly       Whether the member is currently listed on the public wall.
  * @var bool  $renewal_reminders   Whether the member gets renewal reminders (#93).
@@ -66,7 +69,10 @@ $skdon_has_dated = (bool) array_filter( (array) $active_memberships, static fn (
 			// Days to the end date, its last day, in the site's time zone (#93).
 			$m_days     = Helpers\get_days_until( (string) ( $m['end_date'] ?? '' ) );
 			$m_lasting  = Helpers\membership_never_ends( (string) ( $m['end_date'] ?? '' ) );
-			$m_expiring = ! $m_lasting && $m_days >= 0 && $m_days <= 30;
+			// A renewal that hasn't started, or a membership already renewed (#87).
+			$m_later    = ! empty( $m['starts_later'] );
+			$m_renewed  = (string) ( $m['renewed_until'] ?? '' );
+			$m_expiring = ! $m_lasting && ! $m_later && '' === $m_renewed && $m_days >= 0 && $m_days <= 30;
 			?>
     <div class="sd-membership-card sd-active <?php echo $m_expiring ? 'sd-expiring' : ''; ?>">
         <div class="sd-membership-info">
@@ -88,10 +94,15 @@ $skdon_has_dated = (bool) array_filter( (array) $active_memberships, static fn (
                     </span>
                 <?php elseif ( $m_lasting ) : ?>
                     <?php echo esc_html( sprintf( /* translators: %s: the day the membership started. */ __( 'Member since %s. Doesn\'t expire.', 'shelterkit-donations' ), Helpers\format_date( (string) ( $m['start_date'] ?? '' ) ) ) ); ?>
+                <?php elseif ( $m_later ) : ?>
+                    <?php echo esc_html( sprintf( /* translators: 1: the day the renewal starts; 2: the day it ends. */ __( 'Renewal: starts %1$s, valid until %2$s', 'shelterkit-donations' ), Helpers\format_date( (string) ( $m['start_date'] ?? '' ) ), Helpers\format_date( (string) ( $m['end_date'] ?? '' ) ) ) ); ?>
                 <?php else : ?>
                     <?php echo esc_html( sprintf( /* translators: %s: expiration date */ __( 'Valid until: %s', 'shelterkit-donations' ), Helpers\format_date( $m['end_date'] ) ) ); ?>
                 <?php endif; ?>
             </p>
+				<?php if ( '' !== $m_renewed ) : ?>
+            <p class="sd-membership-renewed"><?php echo esc_html( sprintf( /* translators: %s: the day the renewal ends. */ __( 'Renewed until %s', 'shelterkit-donations' ), Helpers\format_date( $m_renewed ) ) ); ?></p>
+            <?php endif; ?>
 				<?php if ( ! empty( $m['amount'] ) ) : ?>
             <p class="sd-membership-amount"><?php echo esc_html( Helpers\format_currency( (float) $m['amount'] ) . ( $m_lasting ? '' : '/' . __( 'year', 'shelterkit-donations' ) ) ); ?></p>
             <?php endif; ?>

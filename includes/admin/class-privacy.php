@@ -152,7 +152,7 @@ final class Privacy {
 				'item_id'     => 'skdon-gift-' . $gift->ID,
 				'data'        => self::pairs( [
 					__( 'Type', 'shelterkit-donations' )   => get_post_type_object( $gift->post_type )->labels->singular_name ?? $gift->post_type,
-					__( 'Date', 'shelterkit-donations' )   => $meta( 'donation_date' ) ?: $meta( 'start_date' ) ?: $gift->post_date,
+					__( 'Date', 'shelterkit-donations' )   => $meta( 'donation_date' ) ?: $meta( 'paid_date' ) ?: $meta( 'start_date' ) ?: $gift->post_date,
 					__( 'Amount', 'shelterkit-donations' ) => $meta( 'amount' ),
 					__( 'Fund', 'shelterkit-donations' )   => $meta( 'allocation' ),
 					__( 'Tier', 'shelterkit-donations' )   => $meta( 'tier' ),

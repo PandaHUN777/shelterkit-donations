@@ -153,10 +153,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     members whose memberships end 30 days later, not everyone ending
     sooner, who would otherwise all be emailed at once. Members ending
     sooner aren't reminded, as before.
-  - A member who has already renewed, or bought another membership that
-    ends later, isn't reminded (#87). Nor is a cancelled or ended
-    membership, a member who turned reminders off, or one with no email
-    address.
+  - A member who has already renewed, or bought another membership of the
+    same type that ends later, isn't reminded (#87). Nor is a cancelled or
+    ended membership, a member who turned reminders off, or one with no
+    email address.
   - Send Renewal Reminder on the Memberships list, and its bulk action,
     send through the same path as the daily job, so the job doesn't remind
     those members a second time, and they say why a reminder wasn't sent.
@@ -167,6 +167,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     or the membership product's page when none is chosen. It linked to
     `/membership/`, which a site may not have. My Account's Renew and Join
     links use the product's page the same way.
+- **A member who renews early keeps the time they had left** (#87). Every
+  membership bought started on the day it was paid, so a member who renewed
+  a month early lost that month and had two memberships at once. Now:
+  - A membership bought before the member's current one of the same type
+    ends is a renewal. It starts the day after the current one ends and runs
+    a year from then, at the level bought, so a change of level takes effect
+    then too. An individual and a business membership each renew only
+    themselves.
+  - Bought after the last one has ended, a membership starts the day it's
+    paid, as before.
+  - The member is thanked for renewing, and told when the renewal starts,
+    rather than welcomed. The new **Membership Renewed** email is under
+    WooCommerce → Settings → Emails. The Activity Log says "Pat renewed:
+    Patron Membership, from June 2, 2027".
+  - A renewal counts on the day it was paid: on the year-end giving
+    statement, in the reports and in a campaign's progress. A renewal paid
+    in December counts for that year, though it starts in the next.
+  - Until it starts, a renewal isn't on the Members Wall or in the business
+    directory, and isn't counted as an active member. My Memberships says
+    when it starts, and says the current membership has been renewed instead
+    of offering Renew. The donor dashboard says "Renewed until", and the
+    Memberships list shows the renewal as "Starts June 2, 2027".
+  - A renewal keeps the member's choice not to be listed publicly, and a
+    business's name, website, description and approved logo, so the
+    business stays in the directory without its logo being reviewed again.
+  - Quick Add renews the same way, says when a row is a renewal, and sends
+    the renewal thanks when ticked. Its "Email the welcome" box is now
+    "Email the member".
+  - The Members Wall and the business directory list each member once. A
+    member who renewed early under an earlier release has two memberships
+    that overlap, and was listed twice; the one that started last is listed.
+  - Imports and Legacy Order Sync record memberships with their own dates,
+    as history, so they don't renew. Syncing an order again no longer sets a
+    membership's start date to the order's date.
+  - For developers: `shelter-memberships/create` returns `renews`, the
+    membership renewed, or 0. A renewal stores `_skdon_renews` and
+    `_skdon_paid_date`, and a hydrated membership has `renews`, `paid_date`
+    and `gift_date`, the day it counts as given. An email's `condition` can
+    be negated with a leading `!`.
 - **Membership and campaign end dates are read in the site's time zone**
   (#93). An end date is the last day a membership or campaign is active,
   as My Account's "Valid until" says. Most checks read it as midnight UTC,

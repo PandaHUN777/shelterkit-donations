@@ -427,9 +427,10 @@ final class MembershipNoExpiryTest extends WP_UnitTestCase {
 		$ended   = $this->membership( 'ended@example.test', '2020-04-01' );
 		$gone    = $this->membership( 'gone@example.test', $this->day( -50 ) );
 		$this->assertIsArray( wp_get_ability( 'shelter-memberships/cancel' )->execute( [ 'membership_id' => $gone ] ) );
-		// One member with two of the same type: the later one is kept.
+		// One member with two of the same type, as releases before 4.2.0
+		// recorded an early renewal (#87): the later one is kept.
 		$earlier = $this->membership( 'two@example.test', $this->day( -200 ) );
-		$later   = $this->membership( 'two@example.test', $this->day( -20 ) );
+		$later   = $this->membership( 'two@example.test', $this->day( -20 ), [ 'start_date' => $this->day( -20 ) ] );
 		$this->set_length( Membership_Length::NO_EXPIRY );
 		$this->clear_log();
 

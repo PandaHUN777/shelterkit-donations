@@ -137,6 +137,10 @@ class Legacy_Input_Builder {
 		if ( 'business' === $input['membership_type'] ) {
 			$input['business_name'] = $order->get_billing_company() ?: $input['donor_name'];
 		}
+
+		// An old order's membership is history: it started on the order's
+		// day, not as a renewal after one the member has now (#87).
+		$input['start_date'] = substr( (string) $input['date'], 0, 10 );
 	}
 
 	/**

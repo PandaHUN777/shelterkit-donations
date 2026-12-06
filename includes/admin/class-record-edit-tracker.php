@@ -46,9 +46,9 @@ final class Record_Edit_Tracker {
 		'family_notified_date', 'first_donation_date', 'first_gift_date', 'import_hash', 'import_line',
 		'import_source', 'last_donation_date', 'last_gift_date', 'legacy_sync_results',
 		'legacy_synced', 'lifetime_giving', 'logo_approved_by', 'logo_approved_date', 'logo_rejected_by',
-		'logo_rejected_date', 'logo_rejection_reason', 'logo_status', 'processed', 'processing_results',
+		'logo_rejected_date', 'logo_rejection_reason', 'logo_status', 'paid_date', 'processed', 'processing_results',
 		'refunded_amount', 'refunds', 'reminder_sent_date', 'renewal_orders', 'renewal_reminder_sent',
-		'replaced_by', 'statements_sent', 'wc_order_item_id',
+		'renews', 'replaced_by', 'statements_sent', 'wc_order_item_id',
 	];
 
 	/**

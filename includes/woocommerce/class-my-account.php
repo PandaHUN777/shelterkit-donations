@@ -190,7 +190,8 @@ class My_Account {
         }
         foreach ( $summary['memberships']['items'] ?? [] as $m ) {
             $rows[] = [
-                'date'  => (string) ( $m['start_date'] ?? '' ),
+                // A renewal by the day it was paid (#87).
+                'date'  => (string) ( $m['gift_date'] ?? $m['start_date'] ?? '' ),
                 'desc'  => sprintf( /* translators: %s: tier */ __( 'Membership — %s', 'shelterkit-donations' ), (string) ( $m['tier_label'] ?? $m['tier'] ?? '' ) ),
                 'amount' => (string) ( $m['amount_formatted'] ?? Helpers\format_currency( (float) ( $m['amount'] ?? 0 ) ) ),
             ];
@@ -758,11 +759,8 @@ class My_Account {
             ->orderBy( 'donation_date', 'DESC' )
             ->paginate( 1, 5 );
 
-        $membership = Query::for( 'skdon_membership' )
-            ->where( 'donor_id', $donor_id )
-            ->whereCompare( 'end_date', wp_date( 'Y-m-d' ), '>=', 'DATE' )
-            ->orderBy( 'end_date', 'DESC' )
-            ->first();
+        // The one in effect today, not a renewal that starts later (#87).
+        $membership = Helpers\current_membership( $donor_id );
 
         $stats = [
             'lifetime_giving' => $donor['lifetime_giving'] ?? 0,
@@ -825,6 +823,24 @@ class My_Account {
 
         $active = array_filter( $memberships, fn( $m ) => $m['is_active'] ?? false );
         $expired = array_filter( $memberships, fn( $m ) => ! ( $m['is_active'] ?? false ) );
+
+        // A renewal bought early starts when the membership it renews ends
+        // (#87). It's listed after that one, which says it's been renewed.
+        $today = Helpers\site_today();
+        $later = [];
+        foreach ( $active as $i => $m ) {
+            $starts                       = Helpers\local_date( (string) ( $m['start_date'] ?? '' ) )?->format( 'Y-m-d' ) ?? '';
+            $type                         = (string) ( $m['membership_type'] ?? '' ) ?: 'individual';
+            $active[ $i ]['starts_later'] = $starts > $today;
+            if ( $starts > $today && (string) ( $m['end_date'] ?? '' ) > ( $later[ $type ] ?? '' ) ) {
+                $later[ $type ] = (string) $m['end_date'];
+            }
+        }
+        foreach ( $active as $i => $m ) {
+            $type                          = (string) ( $m['membership_type'] ?? '' ) ?: 'individual';
+            $active[ $i ]['renewed_until'] = $m['starts_later'] ? '' : ( $later[ $type ] ?? '' );
+        }
+        uasort( $active, static fn ( array $a, array $b ): int => [ (string) ( $a['start_date'] ?? '' ), $a['id'] ] <=> [ (string) ( $b['start_date'] ?? '' ), $b['id'] ] );
 
         self::render_template( 'my-memberships', [
             'active_memberships'  => $active,

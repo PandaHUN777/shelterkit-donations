@@ -73,6 +73,18 @@ final class RenewalRemindersTest extends WP_UnitTestCase {
 		return $id;
 	}
 
+	/** Bought again today, before the current one ends: a renewal (#87). */
+	private function renew( int $donor_id, int $current ): int {
+		$result = wp_get_ability( 'shelter-memberships/create' )->execute( [
+			'donor_id' => $donor_id,
+			'tier'     => 'single',
+			'amount'   => 45,
+		] );
+		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
+		$this->assertSame( $current, $result['renews'] );
+		return (int) $result['membership_id'];
+	}
+
 	private function member( string $email, string $ends ): int {
 		$donor_id = (int) Helpers\get_or_create_donor( $email, 'Member ' . strtok( $email, '@' ) );
 		return $this->membership( $donor_id, $ends );
@@ -161,7 +173,7 @@ final class RenewalRemindersTest extends WP_UnitTestCase {
 	public function test_a_member_who_renewed_early_is_not_reminded(): void {
 		$old      = $this->member( 'early@example.test', $this->day( 30 ) );
 		$donor_id = (int) get_post_meta( $old, '_skdon_donor_id', true );
-		$this->membership( $donor_id, $this->day( 365 ) ); // Bought again today.
+		$this->renew( $donor_id, $old );
 		$this->sent = [];
 		$this->clear_log();
 
@@ -241,7 +253,7 @@ final class RenewalRemindersTest extends WP_UnitTestCase {
 	public function test_the_list_says_why_a_reminder_was_not_sent(): void {
 		$old      = $this->member( 'renewed@example.test', $this->day( 30 ) );
 		$donor_id = (int) get_post_meta( $old, '_skdon_donor_id', true );
-		$this->membership( $donor_id, $this->day( 365 ) );
+		$this->renew( $donor_id, $old );
 
 		$query = $this->send_from_list( $old );
 		$this->assertSame( 'reminder_not_sent', $query['sd_action'] );

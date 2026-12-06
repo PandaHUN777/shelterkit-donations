@@ -83,34 +83,19 @@ if ( $donor_id ) {
         $recent_items
     );
 
-    // Get membership status.
+    // Get membership status: the one in effect today, not a renewal that
+    // starts later (#87).
     if ( $show_membership ) {
-        $membership_query = new WP_Query( [
-            'post_type'      => 'skdon_membership',
-            'posts_per_page' => 1,
-            'meta_query'     => [
-                [
-                    'key'   => '_skdon_donor_id',
-                    'value' => $donor_id,
-                ],
-                [
-                    'key'     => '_skdon_end_date',
-                    'value'   => wp_date( 'Y-m-d' ),
-                    'compare' => '>=',
-                    'type'    => 'DATE',
-                ],
-            ],
-        ] );
-
-        if ( $membership_query->have_posts() ) {
-            $mem_post = $membership_query->posts[0];
+        $current = Helpers\current_membership( $donor_id );
+        if ( $current ) {
             $membership = [
-                'id'        => $mem_post->ID,
-                'tier'      => get_post_meta( $mem_post->ID, '_skdon_tier', true ),
-                'type'      => get_post_meta( $mem_post->ID, '_skdon_membership_type', true ),
-                'start'     => get_post_meta( $mem_post->ID, '_skdon_start_date', true ),
-                'end'       => get_post_meta( $mem_post->ID, '_skdon_end_date', true ),
-                'is_active' => true,
+                'id'            => (int) $current['id'],
+                'tier'          => (string) ( $current['tier'] ?? '' ),
+                'type'          => (string) ( $current['membership_type'] ?? '' ),
+                'start'         => (string) ( $current['start_date'] ?? '' ),
+                'end'           => (string) ( $current['end_date'] ?? '' ),
+                'renewed_until' => (string) ( $current['renewed_until'] ?? '' ),
+                'is_active'     => true,
             ];
         }
     }
@@ -235,6 +220,13 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                         if ( \Starter_Shelter\Helpers\membership_never_ends( (string) $membership['end'] ) ) {
                             // No renewal date to give (#99).
                             esc_html_e( 'Doesn\'t expire', 'shelterkit-donations' );
+                        } elseif ( '' !== $membership['renewed_until'] ) {
+                            // Already renewed: the renewal starts when this one ends (#87).
+                            printf(
+                                /* translators: %s: the day the renewal ends. */
+                                esc_html__( 'Renewed until %s', 'shelterkit-donations' ),
+                                esc_html( \Starter_Shelter\Helpers\format_date( $membership['renewed_until'] ) )
+                            );
                         } else {
                             printf(
                                 /* translators: %s: expiration date */

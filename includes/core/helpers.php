@@ -343,6 +343,86 @@ function is_membership_active( string $expiration_date ): bool {
 }
 
 /**
+ * Of memberships that haven't ended, those in effect today, one per member
+ * and type: not a renewal that starts later (#87), and of two that overlap,
+ * such as an early renewal recorded before 4.2.0 started a new membership
+ * the day it was paid, the one that started last.
+ *
+ * @param array<int, array> $memberships Hydrated memberships.
+ * @return array<int, array> In the order given.
+ */
+function memberships_in_effect( array $memberships ): array {
+    $today  = site_today();
+    $latest = [];
+    foreach ( $memberships as $index => $m ) {
+        $start = local_date( (string) ( $m['start_date'] ?? '' ) )?->format( 'Y-m-d' ) ?? '';
+        if ( $start > $today ) {
+            continue;
+        }
+        $donor_id = (int) ( $m['donor_id'] ?? 0 );
+        $key      = $donor_id > 0
+            ? $donor_id . ':' . ( (string) ( $m['membership_type'] ?? '' ) ?: 'individual' )
+            : 'membership:' . (int) ( $m['id'] ?? 0 );
+        $rank     = [ $start, (int) ( $m['id'] ?? 0 ) ];
+        if ( ! isset( $latest[ $key ] ) || $rank > $latest[ $key ]['rank'] ) {
+            $latest[ $key ] = [ 'rank' => $rank, 'index' => $index ];
+        }
+    }
+
+    $keep = array_flip( array_column( $latest, 'index' ) );
+    return array_values( array_filter( $memberships, static fn ( $index ) => isset( $keep[ $index ] ), ARRAY_FILTER_USE_KEY ) );
+}
+
+/**
+ * The membership a member has today, for the dashboards: of those in effect,
+ * the one that ends last, with `renewed_until`, the end date of a renewal of
+ * the same type that starts later, or '' (#87).
+ *
+ * @param int $donor_id The member.
+ * @return array|null The hydrated membership, or null without one.
+ */
+function current_membership( int $donor_id ): ?array {
+    if ( $donor_id <= 0 ) {
+        return null;
+    }
+    $not_ended = \Starter_Shelter\Core\Query::for( 'skdon_membership' )
+        ->where( 'donor_id', $donor_id )
+        ->whereCompare( 'end_date', site_today(), '>=', 'DATE' )
+        ->orderBy( 'end_date', 'DESC' )
+        ->get();
+
+    $membership = memberships_in_effect( $not_ended )[0] ?? null;
+    if ( null === $membership ) {
+        return null;
+    }
+
+    $type    = (string) ( $membership['membership_type'] ?? '' ) ?: 'individual';
+    $renewed = '';
+    foreach ( $not_ended as $m ) {
+        $start = local_date( (string) ( $m['start_date'] ?? '' ) )?->format( 'Y-m-d' ) ?? '';
+        if ( $start > site_today() && ( (string) ( $m['membership_type'] ?? '' ) ?: 'individual' ) === $type
+            && (string) ( $m['end_date'] ?? '' ) > $renewed ) {
+            $renewed = (string) $m['end_date'];
+        }
+    }
+    $membership['renewed_until'] = $renewed;
+    return $membership;
+}
+
+/**
+ * The day a membership counts as given, in giving statements and reports:
+ * the day a renewal was paid, since it starts later (#87), or else the day
+ * it began.
+ *
+ * @param string $paid_date  A renewal's paid date, or ''.
+ * @param string $start_date The day it began.
+ * @return string Y-m-d.
+ */
+function membership_gift_date( string $paid_date, string $start_date ): string {
+    return '' !== trim( $paid_date ) ? $paid_date : $start_date;
+}
+
+/**
  * Whether a membership's end date says it doesn't expire (#99).
  *
  * @param string $end_date A stored end date.
@@ -722,20 +802,21 @@ function send_donation_receipt( int $donation_id ): bool|\WP_Error {
 }
 
 /**
- * Email a new member the welcome, now.
+ * Email a member the welcome, or for a renewal the renewal thanks (#87), now.
  *
- * The welcome goes out by itself when a membership is bought at checkout.
- * This sends it on request, for a membership staff entered (Quick Add).
+ * Either goes out by itself when a membership is bought at checkout. This
+ * sends it on request, for a membership staff entered (Quick Add).
  *
  * @param int $membership_id Membership post ID.
  * @return bool|\WP_Error True when sent, or why it wasn't.
  */
-function send_membership_welcome( int $membership_id ): bool|\WP_Error {
+function send_membership_email( int $membership_id ): bool|\WP_Error {
     $donor_id = (int) get_post_meta( $membership_id, '_skdon_donor_id', true );
     if ( ! donor_can_be_emailed( $donor_id ) ) {
         return new \WP_Error( 'no_donor_email', __( 'The member has no email address.', 'shelterkit-donations' ) );
     }
-    return send_record_email( 'membership-welcome', [
+    $email = get_post_meta( $membership_id, '_skdon_renews', true ) ? 'membership-renewed' : 'membership-welcome';
+    return send_record_email( $email, [
         'membership_id' => $membership_id,
         'donor_id'      => $donor_id,
     ] );
@@ -830,7 +911,8 @@ function statement_sent_on( int $donor_id, int $year ): string {
 
 /**
  * The gifts a giving statement counts for one year, by kind: donations and
- * memorials by the day they were given, memberships by the day they began.
+ * memorials by the day they were given, memberships by the day they began,
+ * or a renewal, which starts later, by the day it was paid (#87).
  *
  * The statement itself (shelter-reports/annual-summary) and sending
  * everyone's statements both read these, so they agree on who gave.
@@ -845,7 +927,7 @@ function statement_gift_queries( int $year, int $donor_id = 0 ): array {
     $queries = [
         'donations'   => \Starter_Shelter\Core\Query::for( 'skdon_donation' )->whereDateBetween( 'donation_date', $from, $to ),
         'memorials'   => \Starter_Shelter\Core\Query::for( 'skdon_memorial' )->whereDateBetween( 'donation_date', $from, $to ),
-        'memberships' => \Starter_Shelter\Core\Query::for( 'skdon_membership' )->whereDateBetween( 'start_date', $from, $to ),
+        'memberships' => \Starter_Shelter\Core\Query::for( 'skdon_membership' )->whereDateBetweenEither( 'paid_date', 'start_date', $from, $to ),
     ];
     if ( $donor_id > 0 ) {
         foreach ( $queries as $query ) {

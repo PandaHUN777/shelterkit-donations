@@ -91,6 +91,10 @@ Each member gets one reminder, 30 days before their membership ends unless you c
 
 Members turn reminders off in My Account → My Memberships, or with the link at the end of each reminder, which works without an account. You can send one yourself with Send Renewal Reminder on the Memberships list.
 
+= What happens when a member renews early? =
+
+They keep the time they have left. A membership bought before the member's current one of the same type ends is a renewal: it starts the day after the current one ends and runs a year from then, at the level bought. The member is sent a thank-you for renewing rather than the welcome. A renewal counts on the day it was paid, in reports and on the year-end giving statement. A membership bought after the last one has ended starts the day it's paid.
+
 = Can memberships last until they are cancelled? =
 
 Yes. Under Settings → General, set Membership Length to Doesn't expire. New memberships then stay current until they are cancelled, and no renewal reminders are sent for them. If a member buys another membership, the newer one replaces the earlier one, so the Members Wall lists them once.

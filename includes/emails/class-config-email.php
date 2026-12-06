@@ -141,12 +141,8 @@ class Config_Email extends WC_Email {
         // Store args for placeholder access.
         $this->entity_data['args'] = $this->trigger_args;
 
-        // Check condition if specified.
-        if ( isset( $this->config['condition'] ) ) {
-            $condition_result = $this->resolve_path( $this->config['condition'] );
-            if ( ! $condition_result ) {
-                return;
-            }
+        if ( ! $this->condition_met() ) {
+            return;
         }
 
         // Resolve placeholders.
@@ -210,11 +206,8 @@ class Config_Email extends WC_Email {
         $this->hydrate_entities();
         $this->entity_data['args'] = $this->trigger_args;
 
-        // Check condition.
-        if ( isset( $this->config['condition'] ) ) {
-            if ( ! $this->resolve_path( $this->config['condition'] ) ) {
-                return false;
-            }
+        if ( ! $this->condition_met() ) {
+            return false;
         }
 
         $this->resolve_placeholders();
@@ -309,6 +302,25 @@ class Config_Email extends WC_Email {
             $value = $this->resolve_path( $path );
             $this->placeholders[ '{' . $key . '}' ] = $this->format_placeholder_value( $value );
         }
+    }
+
+    /**
+     * Whether the email's `condition`, if it has one, holds: the value at a
+     * dot path is truthy, or with a leading "!", falsy. The welcome goes to
+     * a membership that renews nothing, the renewal thanks to one that
+     * renews another (#87).
+     *
+     * @return bool
+     */
+    protected function condition_met(): bool {
+        $condition = (string) ( $this->config['condition'] ?? '' );
+        if ( '' === $condition ) {
+            return true;
+        }
+        if ( str_starts_with( $condition, '!' ) ) {
+            return ! $this->resolve_path( substr( $condition, 1 ) );
+        }
+        return (bool) $this->resolve_path( $condition );
     }
 
     /**
