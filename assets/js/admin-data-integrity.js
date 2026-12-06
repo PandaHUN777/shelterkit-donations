@@ -400,6 +400,18 @@
 		} );
 	} );
 
+	$( '#sd-void-orphans' ).on( 'click', function() {
+		var $btn = $( this ).prop( 'disabled', true );
+		post( 'skdon_integrity_void_orphans' ).done( function( response ) {
+			if ( ! showResult( response, true ) ) {
+				$btn.prop( 'disabled', false );
+			}
+		} ).fail( function() {
+			$btn.prop( 'disabled', false );
+			$results.html( '<div class="notice notice-error"><p>Request failed.</p></div>' );
+		} );
+	} );
+
 	// ── Recalculate Donors ──────────────────────────────────────
 
 	$( '#sd-recalc-btn' ).on( 'click', function() {
