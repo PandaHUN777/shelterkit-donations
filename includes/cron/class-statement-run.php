@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace Starter_Shelter\Cron;
 
 use Starter_Shelter\Admin\Activity_Log;
+use Starter_Shelter\Emails\Live_Site;
 use Starter_Shelter\Helpers;
 
 defined( 'ABSPATH' ) || exit;
@@ -29,6 +30,10 @@ defined( 'ABSPATH' ) || exit;
  * makes a send that stopped part-way safe to start again.
  *
  * The whole send is one entry in the Activity Log, with each email under it.
+ *
+ * On a copy of the site the send waits (#98): it can't start, and one under
+ * way stops before its next batch until the site is confirmed as the live
+ * one, then carries on.
  */
 final class Statement_Run {
 
@@ -92,7 +97,7 @@ final class Statement_Run {
     /**
      * The current or last send.
      *
-     * @return array{run?: string, year?: int, donors?: int[], next?: int, sent?: int, skipped?: int, failed?: int, started?: string, finished?: string}
+     * @return array{run?: string, year?: int, donors?: int[], next?: int, sent?: int, skipped?: int, failed?: int, started?: string, finished?: string, paused?: string}
      */
     public static function state(): array {
         $state = get_option( self::OPTION, [] );
@@ -126,6 +131,9 @@ final class Statement_Run {
         }
         if ( self::in_progress() ) {
             return new \WP_Error( 'in_progress', __( 'Statements are already being sent. Wait for them to finish.', 'shelterkit-donations' ) );
+        }
+        if ( Live_Site::paused() ) {
+            return new \WP_Error( 'paused', __( 'Statements to everyone go out in the background, and automatic emails are paused on this site.', 'shelterkit-donations' ) );
         }
 
         $plan = self::plan( $year );
@@ -164,6 +172,23 @@ final class Statement_Run {
         $state = self::state();
         if ( ( $state['run'] ?? '' ) !== $run || '' !== (string) ( $state['finished'] ?? '' ) ) {
             return; // Replaced by a newer send, or already done.
+        }
+
+        // On a copy of the site, stop before sending. Nothing is queued, so
+        // the send waits until resume() carries it on.
+        $paused = Live_Site::paused();
+        if ( $paused ) {
+            if ( empty( $state['paused'] ) ) {
+                $state['paused'] = current_time( 'mysql' );
+                update_option( self::OPTION, $state, false );
+                Activity_Log::record_in_run( $run, 'automatic_emails_paused', 'email', $paused + [
+                    'emails' => 'statements',
+                    'year'   => (int) $state['year'],
+                    'done'   => (int) $state['next'],
+                    'total'  => count( (array) $state['donors'] ),
+                ] );
+            }
+            return;
         }
 
         /**
@@ -213,6 +238,22 @@ final class Statement_Run {
 
         if ( ! $finished ) {
             as_enqueue_async_action( self::HOOK, [ $run ], self::GROUP );
+        }
+    }
+
+    /**
+     * Carry on a send that paused on a copy of the site, once the site is
+     * confirmed as the live one.
+     */
+    public static function resume(): void {
+        $state = self::state();
+        if ( empty( $state['paused'] ) || '' !== (string) ( $state['finished'] ?? '' ) || ! self::available() ) {
+            return;
+        }
+        unset( $state['paused'] );
+        update_option( self::OPTION, $state, false );
+        if ( ! as_has_scheduled_action( self::HOOK ) ) {
+            as_enqueue_async_action( self::HOOK, [ (string) $state['run'] ], self::GROUP );
         }
     }
 

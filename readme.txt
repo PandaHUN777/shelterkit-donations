@@ -91,6 +91,12 @@ Each member gets one reminder, 30 days before their membership ends unless you c
 
 Members turn reminders off in My Account → My Memberships, or with the link at the end of each reminder, which works without an account. You can send one yourself with Send Renewal Reminder on the Memberships list.
 
+= Why does my staging site say automatic emails are paused? =
+
+Renewal reminders and year-end statements sent to everyone go out on their own, so a copy of your site, such as a staging site or a restored backup, would email your members too. The plugin records your live site's address and sends these emails only from there, and also holds them on any site WordPress calls local, development or staging. Receipts, and emails you send yourself, still go.
+
+If your site has moved to a new address, press "This is the live site" in the notice. Reminders still due go out at the next daily run, and a paused statement send carries on.
+
 = Does uninstalling delete my data? =
 
 No — uninstall preserves all data by default. Deletion is an explicit opt-in, and the admin tools include a full-backup CSV ZIP export you can take first.

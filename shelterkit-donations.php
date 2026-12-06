@@ -383,6 +383,9 @@ function starter_shelter_cron_init(): void {
 
     // Year-end giving statements, sent in the background (#94).
     Starter_Shelter\Cron\Statement_Run::init();
+
+    // Automatic emails wait on a copy of the site (#98).
+    Starter_Shelter\Emails\Live_Site::init();
 }
 add_action( 'plugins_loaded', 'starter_shelter_cron_init', 25 );
 

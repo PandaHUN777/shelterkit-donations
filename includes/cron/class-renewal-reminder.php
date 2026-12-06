@@ -15,6 +15,7 @@ use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Query;
+use Starter_Shelter\Emails\Live_Site;
 use Starter_Shelter\Helpers;
 
 /**
@@ -127,7 +128,12 @@ class Renewal_Reminder {
             return;
         }
 
-        [ $from, $to ] = self::window();
+        // On a copy of the site, the reminders wait (#98). They are counted
+        // for the log but not marked sent, so the live site still sends
+        // them, and so does this one once confirmed as the live site.
+        $paused = Live_Site::paused();
+
+        [ $from, $to ] = self::window( null === $paused );
 
         $due     = [];
         $skipped = 0;
@@ -137,6 +143,16 @@ class Renewal_Reminder {
             } else {
                 $due[] = $membership;
             }
+        }
+
+        if ( $paused ) {
+            if ( $due ) {
+                Activity_Log::record( 'automatic_emails_paused', 'email', $paused + [
+                    'emails' => 'renewal_reminders',
+                    'due'    => count( $due ),
+                ] );
+            }
+            return;
         }
 
         // One log entry for the day's reminders, only on a day that sends any (#36).
@@ -172,9 +188,12 @@ class Renewal_Reminder {
      * The last is the reminder period from today. The first is today, or
      * the first run's last end date while that is still ahead.
      *
+     * @param bool $record Whether a first run may record where reminders
+     *                     start. Not on a copy of the site, whose date would
+     *                     reach the live site if the copy were pushed to it.
      * @return array{0: string, 1: string}
      */
-    private static function window(): array {
+    private static function window( bool $record = true ): array {
         $days  = max( 0, (int) Settings::get( 'renewal_reminder_days', 30 ) );
         $today = Helpers\site_today();
         $to    = ( new \DateTimeImmutable( $today, wp_timezone() ) )->modify( "+{$days} days" )->format( 'Y-m-d' );
@@ -182,7 +201,9 @@ class Renewal_Reminder {
         $start = (string) get_option( self::START_OPTION, '' );
         if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) ) {
             $start = $to;
-            update_option( self::START_OPTION, $start, false );
+            if ( $record ) {
+                update_option( self::START_OPTION, $start, false );
+            }
         }
 
         return [ max( $today, $start ), $to ];

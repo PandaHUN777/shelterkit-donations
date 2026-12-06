@@ -298,6 +298,7 @@ final class Statements_Page {
             'in_progress'     => __( 'Statements are already being sent. Wait for them to finish.', 'shelterkit-donations' ),
             'nothing_to_send' => __( 'No one was waiting for a statement, so none were sent.', 'shelterkit-donations' ),
             'no_queue'        => __( 'Sending everyone\'s statements needs WooCommerce, which sends them in the background.', 'shelterkit-donations' ),
+            'paused'          => __( 'Nothing was sent: statements to everyone go out in the background, and automatic emails are paused on this site.', 'shelterkit-donations' ),
         ];
         $reason  = sanitize_key( Helpers\query_param( 'skdon_reason' ) );
         if ( isset( $reasons[ $reason ] ) ) {
@@ -340,6 +341,15 @@ final class Statements_Page {
             $message = sprintf(
                 /* translators: 1: a year; 2: donors done; 3: donors in all. */
                 __( 'Sending the %1$d statements: %2$d of %3$d done. Reload this page to see how far they have got.', 'shelterkit-donations' ),
+                $year,
+                $done,
+                $total
+            );
+        } elseif ( ! empty( $state['paused'] ) ) {
+            $class   = 'notice-warning';
+            $message = sprintf(
+                /* translators: 1: a year; 2: donors done; 3: donors in all. */
+                __( 'Sending the %1$d statements paused after %2$d of %3$d, because automatic emails are paused on this site. It carries on once this is confirmed as the live site.', 'shelterkit-donations' ),
                 $year,
                 $done,
                 $total

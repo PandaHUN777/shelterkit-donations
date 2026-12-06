@@ -64,6 +64,7 @@ final class Stored_Names {
 		'skdon_family_notified_reoffered',
 		'skdon_family_notified_repaired',
 		'skdon_legacy_sync_last_scan',
+		'skdon_live_site',
 		'skdon_membership_product_id',
 		'skdon_memorial_product_id',
 		'skdon_memorial_year_children',

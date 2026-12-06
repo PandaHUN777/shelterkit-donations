@@ -12,6 +12,7 @@ declare( strict_types = 1 );
 namespace Starter_Shelter\Admin;
 
 use Starter_Shelter\Core\Entity_Hydrator;
+use Starter_Shelter\Emails\Live_Site;
 use Starter_Shelter\Helpers;
 
 /**
@@ -1132,6 +1133,29 @@ class Activity_Log {
             case 'renewal_reminder_sent':
                 /* translators: 1: donor's name; 2: membership end date. */
                 return sprintf( __( 'Renewal reminder sent to %1$s (membership ends %2$s)', 'shelterkit-donations' ), $donor(), $text( 'end_date' ) );
+
+            case 'automatic_emails_paused':
+                // On a copy of the site (#98). Worded from what was true then.
+                if ( 'statements' === $text( 'emails' ) ) {
+                    return sprintf(
+                        /* translators: 1: a year; 2: statements sent so far; 3: statements in the send; 4: why automatic emails are paused. */
+                        __( 'Sending the %1$d statements paused after %2$d of %3$d. %4$s', 'shelterkit-donations' ),
+                        (int) ( $d['year'] ?? 0 ),
+                        (int) ( $d['done'] ?? 0 ),
+                        (int) ( $d['total'] ?? 0 ),
+                        Live_Site::explain( $d )
+                    );
+                }
+                return sprintf(
+                    /* translators: 1: number of renewal reminders; 2: why automatic emails are paused. */
+                    _n( 'Renewal reminders paused: %1$d was due. %2$s', 'Renewal reminders paused: %1$d were due. %2$s', (int) ( $d['due'] ?? 0 ), 'shelterkit-donations' ),
+                    (int) ( $d['due'] ?? 0 ),
+                    Live_Site::explain( $d )
+                );
+
+            case 'live_site_confirmed':
+                /* translators: %s: the site's address. */
+                return sprintf( __( 'Confirmed as the live site: automatic emails go from %s', 'shelterkit-donations' ), $text( 'address' ) );
 
             case 'membership_extended':
                 /* translators: 1: donor's name; 2: new end date. */
