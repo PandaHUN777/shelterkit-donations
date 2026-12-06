@@ -132,20 +132,9 @@ class Quick_Actions {
 
         update_post_meta( $membership_id, '_skdon_end_date', $new_end_date );
 
+        // The Activity Log records the extension and who made it. A note
+        // it also added to the membership was shown nowhere (#93).
         do_action( 'starter_shelter_membership_extended', $membership_id, $new_end_date );
-
-        // Add note.
-        $note = sprintf(
-            /* translators: 1: new end date, 2: admin user */
-            __( 'Membership extended to %1$s by %2$s', 'shelterkit-donations' ),
-            Helpers\format_date( $new_end_date ),
-            wp_get_current_user()->display_name
-        );
-        add_post_meta( $membership_id, '_skdon_admin_notes', [
-            'date' => current_time( 'mysql' ),
-            'note' => $note,
-            'user' => get_current_user_id(),
-        ] );
 
         wp_safe_redirect( add_query_arg( [
             'post_type' => 'skdon_membership',

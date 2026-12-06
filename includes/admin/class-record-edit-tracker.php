@@ -44,7 +44,7 @@ final class Record_Edit_Tracker {
 		'ability_result', 'address_last_updated', 'address_update_source', 'amount_original', 'candle_count',
 		'candles', 'created_date', 'current_membership_id', 'donation_count', 'donor_level',
 		'family_notified_date', 'first_donation_date', 'first_gift_date', 'import_hash', 'import_line',
-		'import_source', 'is_member', 'last_donation_date', 'last_gift_date', 'legacy_sync_results',
+		'import_source', 'last_donation_date', 'last_gift_date', 'legacy_sync_results',
 		'legacy_synced', 'lifetime_giving', 'logo_approved_by', 'logo_approved_date', 'logo_rejected_by',
 		'logo_rejected_date', 'logo_rejection_reason', 'logo_status', 'processed', 'processing_results',
 		'refunded_amount', 'refunds', 'reminder_sent_date', 'renewal_orders', 'renewal_reminder_sent',

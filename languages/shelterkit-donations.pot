@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T19:05:59+00:00\n"
+"POT-Creation-Date: 2026-12-06T19:35:24+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -228,7 +228,7 @@ msgid "Direct Your Gift"
 msgstr ""
 
 #: blocks/donation-form/render.php:147
-#: includes/admin/class-quick-actions.php:393
+#: includes/admin/class-quick-actions.php:382
 #: includes/woocommerce/class-cart-handler.php:606
 #: includes/woocommerce/class-cart-handler.php:640
 #: templates/emails/donation-receipt.php:58
@@ -304,28 +304,28 @@ msgstr ""
 
 #: blocks/donor-dashboard/render.php:172
 #: includes/admin/class-list-columns.php:519
-#: includes/admin/class-quick-actions.php:798
+#: includes/admin/class-quick-actions.php:787
 #: includes/blocks/register-stores.php:127
 msgid "Bronze"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:173
 #: includes/admin/class-list-columns.php:520
-#: includes/admin/class-quick-actions.php:799
+#: includes/admin/class-quick-actions.php:788
 #: includes/blocks/register-stores.php:128
 msgid "Silver"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:174
 #: includes/admin/class-list-columns.php:521
-#: includes/admin/class-quick-actions.php:800
+#: includes/admin/class-quick-actions.php:789
 #: includes/blocks/register-stores.php:129
 msgid "Gold"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:175
 #: includes/admin/class-list-columns.php:522
-#: includes/admin/class-quick-actions.php:801
+#: includes/admin/class-quick-actions.php:790
 #: includes/blocks/register-stores.php:130
 msgid "Platinum"
 msgstr ""
@@ -335,7 +335,7 @@ msgstr ""
 #: includes/admin/class-data-integrity.php:682
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-list-columns.php:153
-#: includes/admin/class-quick-actions.php:376
+#: includes/admin/class-quick-actions.php:365
 #: includes/admin/class-quick-add.php:186
 #: includes/admin/class-reports.php:400
 #: includes/admin/class-reports.php:684
@@ -451,7 +451,7 @@ msgstr ""
 #: blocks/membership-form/render.php:128
 #: includes/admin/class-list-columns.php:332
 #: includes/admin/class-membership-quick-add.php:300
-#: includes/admin/class-quick-actions.php:736
+#: includes/admin/class-quick-actions.php:725
 #: includes/admin/legacy-sync/class-order-scanner.php:441
 #: blocks/membership-form/edit.js:38
 msgid "Individual"
@@ -460,7 +460,7 @@ msgstr ""
 #: blocks/membership-form/render.php:134
 #: includes/admin/class-list-columns.php:334
 #: includes/admin/class-membership-quick-add.php:301
-#: includes/admin/class-quick-actions.php:738
+#: includes/admin/class-quick-actions.php:727
 #: includes/admin/legacy-sync/class-order-scanner.php:440
 msgid "Business"
 msgstr ""
@@ -576,7 +576,7 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:100
 #: blocks/memorial-wall/render.php:306
-#: includes/admin/class-quick-actions.php:755
+#: includes/admin/class-quick-actions.php:744
 #: includes/blocks/register-stores.php:115
 #: includes/core/helpers.php:596
 #: includes/woocommerce/class-cart-handler.php:600
@@ -597,7 +597,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:502
 #: includes/admin/class-list-columns.php:426
 #: includes/admin/class-memorial-quick-add.php:347
-#: includes/admin/class-quick-actions.php:753
+#: includes/admin/class-quick-actions.php:742
 #: includes/blocks/register-stores.php:120
 #: includes/core/helpers.php:541
 #: includes/woocommerce/class-cart-handler.php:613
@@ -611,7 +611,7 @@ msgstr ""
 #: blocks/memorial-wall/render.php:502
 #: includes/admin/class-list-columns.php:427
 #: includes/admin/class-memorial-quick-add.php:347
-#: includes/admin/class-quick-actions.php:754
+#: includes/admin/class-quick-actions.php:743
 #: includes/blocks/register-stores.php:119
 #: includes/blocks/register-stores.php:121
 #: includes/core/helpers.php:540
@@ -710,8 +710,8 @@ msgid "Search"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:291
-#: includes/admin/class-quick-actions.php:735
-#: includes/admin/class-quick-actions.php:752
+#: includes/admin/class-quick-actions.php:724
+#: includes/admin/class-quick-actions.php:741
 #: assets/js/admin-legacy-sync.js:101
 msgid "All Types"
 msgstr ""
@@ -844,8 +844,8 @@ msgid "Proceed to Checkout"
 msgstr ""
 
 #: includes/abilities/donations.php:108
-#: includes/admin/class-quick-actions.php:297
-#: includes/admin/class-quick-actions.php:333
+#: includes/admin/class-quick-actions.php:286
+#: includes/admin/class-quick-actions.php:322
 msgid "Donation not found."
 msgstr ""
 
@@ -1856,7 +1856,7 @@ msgstr ""
 #: includes/admin/class-list-columns.php:145
 #: includes/admin/class-privacy.php:155
 #: includes/admin/class-privacy.php:189
-#: includes/admin/class-quick-actions.php:372
+#: includes/admin/class-quick-actions.php:361
 #: includes/admin/class-reports.php:399
 #: includes/admin/class-reports.php:685
 #: includes/admin/class-reports.php:1098
@@ -2067,7 +2067,7 @@ msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:367
 #: includes/admin/class-list-columns.php:233
-#: includes/admin/class-quick-actions.php:380
+#: includes/admin/class-quick-actions.php:369
 #: includes/admin/class-reports.php:413
 #: includes/admin/class-reports.php:697
 #: includes/admin/class-reports.php:1104
@@ -2684,7 +2684,7 @@ msgid "No orders specified."
 msgstr ""
 
 #: includes/admin/class-list-columns.php:116
-#: includes/admin/class-quick-actions.php:388
+#: includes/admin/class-quick-actions.php:377
 #: includes/admin/class-reports.php:342
 #: includes/admin/class-reports.php:402
 #: includes/admin/class-reports.php:1102
@@ -2792,7 +2792,7 @@ msgid "%s/year"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:333
-#: includes/admin/class-quick-actions.php:737
+#: includes/admin/class-quick-actions.php:726
 msgid "Family"
 msgstr ""
 
@@ -2803,7 +2803,7 @@ msgid "Expiring Soon"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:346
-#: includes/admin/class-quick-actions.php:729
+#: includes/admin/class-quick-actions.php:718
 #: includes/admin/class-reports.php:504
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:832
@@ -2818,7 +2818,7 @@ msgid "Replaced"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:352
-#: includes/admin/class-quick-actions.php:731
+#: includes/admin/class-quick-actions.php:720
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:1227
 #: includes/admin/class-reports.php:1393
@@ -2852,24 +2852,24 @@ msgid "Review"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:482
-#: includes/admin/class-quick-actions.php:762
+#: includes/admin/class-quick-actions.php:751
 msgid "Not Requested"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:484
-#: includes/admin/class-quick-actions.php:761
+#: includes/admin/class-quick-actions.php:750
 msgid "Sent"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:487
 #: includes/admin/class-logo-moderation.php:196
-#: includes/admin/class-quick-actions.php:760
+#: includes/admin/class-quick-actions.php:749
 #: includes/admin/class-reports.php:703
 msgid "Pending"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:518
-#: includes/admin/class-quick-actions.php:797
+#: includes/admin/class-quick-actions.php:786
 msgid "New"
 msgstr ""
 
@@ -2892,7 +2892,7 @@ msgid "Send Reminder"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:724
-#: includes/admin/class-quick-actions.php:468
+#: includes/admin/class-quick-actions.php:457
 msgid "Extend 30 Days"
 msgstr ""
 
@@ -3541,105 +3541,99 @@ msgstr ""
 
 #: includes/admin/class-quick-actions.php:84
 #: includes/admin/class-quick-actions.php:109
-#: includes/admin/class-quick-actions.php:172
-#: includes/admin/class-quick-actions.php:222
-#: includes/admin/class-quick-actions.php:292
-#: includes/admin/class-quick-actions.php:328
+#: includes/admin/class-quick-actions.php:161
+#: includes/admin/class-quick-actions.php:211
+#: includes/admin/class-quick-actions.php:281
+#: includes/admin/class-quick-actions.php:317
 msgid "Invalid request."
 msgstr ""
 
-#. translators: 1: new end date, 2: admin user
-#: includes/admin/class-quick-actions.php:140
-#, php-format
-msgid "Membership extended to %1$s by %2$s"
-msgstr ""
-
-#: includes/admin/class-quick-actions.php:257
+#: includes/admin/class-quick-actions.php:246
 msgid "The donor"
 msgstr ""
 
 #. translators: 1: a year, 2: donor name.
-#: includes/admin/class-quick-actions.php:264
+#: includes/admin/class-quick-actions.php:253
 #, php-format
 msgid "The %1$d giving statement was sent to %2$s."
 msgstr ""
 
 #. translators: 1: donor name, 2: a year.
-#: includes/admin/class-quick-actions.php:271
+#: includes/admin/class-quick-actions.php:260
 #, php-format
 msgid "%1$s has no gifts recorded in %2$d, so no statement was sent."
 msgstr ""
 
 #. translators: %s: donor name.
-#: includes/admin/class-quick-actions.php:273
+#: includes/admin/class-quick-actions.php:262
 #, php-format
 msgid "%s has no email address, so no statement was sent."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:274
+#: includes/admin/class-quick-actions.php:263
 msgid "No statement was sent: the Annual Giving Summary email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/admin/class-quick-actions.php:277
+#: includes/admin/class-quick-actions.php:266
 #, php-format
 msgid "The %d giving statement could not be sent. Check that the Annual Giving Summary email is turned on under WooCommerce → Settings → Emails, and that the site can send email."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:343
-#: includes/admin/class-quick-actions.php:359
+#: includes/admin/class-quick-actions.php:332
+#: includes/admin/class-quick-actions.php:348
 msgid "Donation Receipt"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:368
+#: includes/admin/class-quick-actions.php:357
 msgid "Receipt #"
 msgstr ""
 
 #. translators: %s: EIN number
-#: includes/admin/class-quick-actions.php:405
+#: includes/admin/class-quick-actions.php:394
 #, php-format
 msgid "Tax ID (EIN): %s"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:411
+#: includes/admin/class-quick-actions.php:400
 msgid "Thank you for your generous support!"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:414
+#: includes/admin/class-quick-actions.php:403
 msgid "Print Receipt"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:440
+#: includes/admin/class-quick-actions.php:429
 msgid "Export Selected"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:467
+#: includes/admin/class-quick-actions.php:456
 msgid "Send Renewal Reminders"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:521
+#: includes/admin/class-quick-actions.php:510
 msgid "Send Family Notifications"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:545
+#: includes/admin/class-quick-actions.php:534
 msgid "Resend Receipts"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:588
+#: includes/admin/class-quick-actions.php:577
 #: includes/core/class-family-notification.php:63
 msgid "The memorial has no family email address."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:589
+#: includes/admin/class-quick-actions.php:578
 msgid "The Memorial Family Notification email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:591
+#: includes/admin/class-quick-actions.php:580
 msgid "Check that the Memorial Family Notification email is turned on under WooCommerce → Settings → Emails, and that the site can send email."
 msgstr ""
 
 #. translators: %d: number of families.
-#: includes/admin/class-quick-actions.php:596
+#: includes/admin/class-quick-actions.php:585
 #, php-format
 msgid "The family email couldn't be sent for %d memorial."
 msgid_plural "The family email couldn't be sent for %d memorials."
@@ -3647,7 +3641,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships.
-#: includes/admin/class-quick-actions.php:620
+#: includes/admin/class-quick-actions.php:609
 #, php-format
 msgid "%d membership doesn't expire, so it wasn't extended."
 msgid_plural "%d memberships don't expire, so they weren't extended."
@@ -3655,8 +3649,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of renewal reminders sent.
-#: includes/admin/class-quick-actions.php:637
-#: includes/admin/class-quick-actions.php:639
+#: includes/admin/class-quick-actions.php:626
+#: includes/admin/class-quick-actions.php:628
 #, php-format
 msgid "%d renewal reminder sent."
 msgid_plural "%d renewal reminders sent."
@@ -3664,7 +3658,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships extended.
-#: includes/admin/class-quick-actions.php:641
+#: includes/admin/class-quick-actions.php:630
 #, php-format
 msgid "%d membership extended by 30 days."
 msgid_plural "%d memberships extended by 30 days."
@@ -3672,31 +3666,31 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships extended.
-#: includes/admin/class-quick-actions.php:643
+#: includes/admin/class-quick-actions.php:632
 #, php-format
 msgid "%d membership extended."
 msgid_plural "%d memberships extended."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:644
+#: includes/admin/class-quick-actions.php:633
 msgid "Family notification sent."
 msgstr ""
 
 #. translators: %d: number of family notifications sent.
-#: includes/admin/class-quick-actions.php:646
+#: includes/admin/class-quick-actions.php:635
 #, php-format
 msgid "%d family notification sent."
 msgid_plural "%d family notifications sent."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:647
+#: includes/admin/class-quick-actions.php:636
 msgid "Donation receipt sent."
 msgstr ""
 
 #. translators: %d: number of receipts sent.
-#: includes/admin/class-quick-actions.php:649
+#: includes/admin/class-quick-actions.php:638
 #, php-format
 msgid "%d receipt sent."
 msgid_plural "%d receipts sent."
@@ -3704,52 +3698,52 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: why, e.g. "The member has already renewed."
-#: includes/admin/class-quick-actions.php:679
+#: includes/admin/class-quick-actions.php:668
 #, php-format
 msgid "The renewal reminder wasn't sent. %s"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:680
+#: includes/admin/class-quick-actions.php:669
 msgid "Check that the site can send email."
 msgstr ""
 
 #. translators: %d: number of memberships.
-#: includes/admin/class-quick-actions.php:685
+#: includes/admin/class-quick-actions.php:674
 #, php-format
 msgid "%d member wasn't sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended, was cancelled or doesn't expire."
 msgid_plural "%d members weren't sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended, was cancelled or doesn't expire."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-quick-actions.php:728
+#: includes/admin/class-quick-actions.php:717
 msgid "All Statuses"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:730
+#: includes/admin/class-quick-actions.php:719
 msgid "Expiring Soon (30 days)"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:759
+#: includes/admin/class-quick-actions.php:748
 msgid "All Notifications"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:777
+#: includes/admin/class-quick-actions.php:766
 msgid "All Allocations"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:796
+#: includes/admin/class-quick-actions.php:785
 msgid "All Levels"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:805
+#: includes/admin/class-quick-actions.php:794
 msgid "All Donors"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:806
+#: includes/admin/class-quick-actions.php:795
 msgid "With Membership"
 msgstr ""
 
-#: includes/admin/class-quick-actions.php:807
+#: includes/admin/class-quick-actions.php:796
 msgid "Without Membership"
 msgstr ""
 

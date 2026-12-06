@@ -332,6 +332,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   from the wrong place. The new `starter_shelter_membership_level_corrected`
   action fires for each membership Data Tools records at the level chosen.
 
+### Removed
+- Data saved that nothing read (#93). Values already stored are left as
+  they are.
+  - Cancelling a membership no longer stores the reason on it. The
+    Activity Log records the reason and shows it in the membership's
+    History, as before, and the `starter_shelter_membership_cancelled`
+    hook still receives it.
+  - Cancelling no longer sets the donor's `_skdon_is_member` to false.
+    Nothing set it to true or read it.
+  - **Extend 30 days** no longer adds a note to the membership, which
+    nothing showed. The Activity Log records the extension and who made
+    it.
+
 ## [4.1.0] - 2026-12-02
 
 ### Added
