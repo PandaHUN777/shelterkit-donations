@@ -60,7 +60,19 @@ export function debounce( fn, delay = 300 ) {
 }
 
 /**
- * Make an authenticated REST API request.
+ * The REST nonce fetched to replace the page's once it has died, or '' when
+ * WordPress gave none, so later requests go without it; null until then (#88).
+ */
+let freshRestNonce = null;
+
+/**
+ * Make a REST API request, authenticated when the visitor is logged in.
+ *
+ * Only a logged-in visitor's page carries a nonce. A page served from a
+ * cache keeps its nonce after it dies, a day later, and WordPress refuses a
+ * request with a dead nonce ("Cookie check failed"). Then a logged-in
+ * visitor gets a fresh nonce, and a read is made again without one, as any
+ * visitor's would be (#88).
  *
  * @param {string} endpoint - API endpoint path.
  * @param {Object} options  - Fetch options.
@@ -69,16 +81,39 @@ export function debounce( fn, delay = 300 ) {
 export async function apiRequest( endpoint, options = {} ) {
     const config = getSharedConfig();
     const url = `${ config.restUrl }${ endpoint }`;
-    
-    const response = await fetch( url, {
+    const send = ( nonce ) => fetch( url, {
         method: 'GET',
+        credentials: 'same-origin',
         ...options,
         headers: {
             'Content-Type': 'application/json',
-            'X-WP-Nonce': config.nonce,
+            ...( nonce ? { 'X-WP-Nonce': nonce } : {} ),
             ...( options.headers || {} ),
         },
     } );
+
+    const nonce = null !== freshRestNonce ? freshRestNonce : ( config.nonce || '' );
+    let response = await send( nonce );
+
+    if ( nonce && 403 === response.status ) {
+        const refused = await response.clone().json().catch( () => ( {} ) );
+        if ( 'rest_cookie_invalid_nonce' === refused.code ) {
+            // WordPress's own action, by GET only; it answers only a
+            // logged-in visitor, and admin-ajax.php sends no-cache headers.
+            const ajaxUrl = new URL( config.ajaxUrl || '/wp-admin/admin-ajax.php', window.location.href );
+            ajaxUrl.searchParams.set( 'action', 'rest-nonce' );
+            const fresh = await fetch( ajaxUrl, { credentials: 'same-origin', cache: 'no-store' } )
+                .then( ( r ) => ( r.ok ? r.text() : '' ) )
+                .catch( () => '' );
+
+            freshRestNonce = /^[a-f0-9]{10}$/.test( fresh.trim() ) ? fresh.trim() : '';
+            // Without a nonce, only a read is made again: anything else
+            // would be made as a visitor who isn't logged in.
+            if ( freshRestNonce || 'GET' === ( options.method || 'GET' ).toUpperCase() ) {
+                response = await send( freshRestNonce );
+            }
+        }
+    }
 
     if ( ! response.ok ) {
         const error = await response.json().catch( () => ( {} ) );

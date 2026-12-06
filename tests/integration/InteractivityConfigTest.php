@@ -24,7 +24,8 @@ final class InteractivityConfigTest extends WP_UnitTestCase {
 		$config = wp_interactivity_config( 'shelterkit-donations' );
 
 		$this->assertSame( rest_url( 'shelter-donations/v1/' ), $config['restUrl'] ?? null );
-		$this->assertNotEmpty( $config['nonce'] ?? '' );
+		$this->assertNotEmpty( $config['cartNonce'] ?? '' );
+		$this->assertSame( '', $config['nonce'] ?? null, 'A REST nonce only for a logged-in visitor: a cached page keeps it after it dies (#88).' );
 		$this->assertSame( '%1$s%2$s', $config['currency']['format'] ?? null, 'Without WooCommerce: "$1,234.50".' );
 	}
 

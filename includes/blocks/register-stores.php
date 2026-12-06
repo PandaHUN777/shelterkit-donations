@@ -49,8 +49,13 @@ function register_interactivity_config(): void {
     wp_interactivity_config( 'shelterkit-donations', [
         // API.
         'restUrl'   => rest_url( 'shelter-donations/v1/' ),
-        'nonce'     => wp_create_nonce( 'wp_rest' ),
+        // Only for a logged-in visitor, whose requests it authenticates.
+        // WordPress refuses a request carrying a dead nonce even from a
+        // visitor who isn't logged in, and a page served from a cache keeps
+        // its nonce after it dies, a day later (#88).
+        'nonce'     => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
         'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+        // The forms ask for a fresh one when this has died (#88).
         'cartNonce' => wp_create_nonce( 'sd_add_to_cart' ),
 
         // User context.
@@ -106,6 +111,7 @@ function register_interactivity_config(): void {
             'errorBusinessName' => __( 'Please enter your business name.', 'shelterkit-donations' ),
             'errorGeneric'     => __( 'Could not add to cart. Please try again.', 'shelterkit-donations' ),
             'errorNetwork'     => __( 'Network error. Please check your connection.', 'shelterkit-donations' ),
+            'errorStalePage'   => __( 'This page is out of date. Please reload it and try again.', 'shelterkit-donations' ),
             'inHonorOf'        => __( 'In Honor Of', 'shelterkit-donations' ),
             'inMemoryOf'       => __( 'In Memory Of', 'shelterkit-donations' ),
             'personName'       => __( "Person's Name", 'shelterkit-donations' ),

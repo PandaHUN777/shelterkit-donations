@@ -20,7 +20,7 @@
  * @since   2.1.0
  */
 
-import { store, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
+import { store, getConfig, getContext, getElement, withSyncEvent } from '@wordpress/interactivity';
 
 /**
  * Monotonically increasing navigation counter.
@@ -512,6 +512,12 @@ const { state, actions } = store( 'shelter-donations/memorials', {
 // ─── Private helpers ──────────────────────────────────────────────────
 
 /**
+ * The REST nonce fetched to replace the page's once it has died, or '' when
+ * WordPress gave none, so later requests go without it; null until then (#88).
+ */
+let freshRestNonce = null;
+
+/**
  * Fetch a page of memorials from the Abilities REST endpoint.
  *
  * REST base + nonce come from the block context (server-provided in
@@ -525,7 +531,7 @@ const { state, actions } = store( 'shelter-donations/memorials', {
  */
 async function fetchList( ctx, input ) {
     const restRoot  = ctx.config?.restRoot ?? '/wp-json/';
-    const restNonce = ctx.config?.restNonce ?? '';
+    const restNonce = null !== freshRestNonce ? freshRestNonce : ( ctx.config?.restNonce ?? '' );
 
     // shelter-memorials/list is a read-only ability, so the Abilities REST
     // run endpoint requires GET with input as `input[...]` query params
@@ -536,12 +542,34 @@ async function fetchList( ctx, input ) {
         params.append( `input[${ key }]`, value );
     }
 
-    const url = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
-    const response = await fetch( url, {
+    const url  = `${ restRoot }wp-abilities/v1/abilities/shelter-memorials/list/run?${ params.toString() }`;
+    const send = ( nonce ) => fetch( url, {
         method:      'GET',
         credentials: 'same-origin',
-        headers:     { 'X-WP-Nonce': restNonce },
+        headers:     nonce ? { 'X-WP-Nonce': nonce } : {},
     } );
+
+    let response = await send( restNonce );
+
+    // Only a logged-in visitor's page carries a nonce. One served from a
+    // cache keeps it after it dies, a day later, and WordPress refuses the
+    // request ("Cookie check failed"). Get a fresh nonce from WordPress,
+    // which answers only a logged-in visitor, or else read as any visitor
+    // does (#88). Kept here rather than imported from utils.js: the store
+    // modules load without a version, so an updated file can meet an
+    // older cached one, and a missing export would stop the whole store.
+    if ( restNonce && 403 === response.status ) {
+        const refused = await response.clone().json().catch( () => ( {} ) );
+        if ( 'rest_cookie_invalid_nonce' === refused.code ) {
+            const ajaxUrl = new URL( getConfig( 'shelterkit-donations' )?.ajaxUrl || '/wp-admin/admin-ajax.php', window.location.href );
+            ajaxUrl.searchParams.set( 'action', 'rest-nonce' );
+            const fresh = await fetch( ajaxUrl, { credentials: 'same-origin', cache: 'no-store' } )
+                .then( ( r ) => ( r.ok ? r.text() : '' ) )
+                .catch( () => '' );
+            freshRestNonce = /^[a-f0-9]{10}$/.test( fresh.trim() ) ? fresh.trim() : '';
+            response = await send( freshRestNonce );
+        }
+    }
 
     if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
 

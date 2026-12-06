@@ -26,6 +26,9 @@ use WP_Error;
  */
 class Cart_Handler {
 
+    /** The add-to-cart nonce's action, which the forms' pages are given. */
+    public const NONCE_ACTION = 'sd_add_to_cart';
+
     /**
      * Initialize the cart handler.
      *
@@ -35,6 +38,8 @@ class Cart_Handler {
         // AJAX handlers.
         add_action( 'wp_ajax_skdon_add_to_cart', [ self::class, 'ajax_add_to_cart' ] );
         add_action( 'wp_ajax_nopriv_skdon_add_to_cart', [ self::class, 'ajax_add_to_cart' ] );
+        add_action( 'wp_ajax_skdon_cart_nonce', [ self::class, 'ajax_cart_nonce' ] );
+        add_action( 'wp_ajax_nopriv_skdon_cart_nonce', [ self::class, 'ajax_cart_nonce' ] );
 
         // Modify cart item data.
         add_filter( 'woocommerce_add_cart_item_data', [ self::class, 'add_cart_item_data' ], 10, 3 );
@@ -53,15 +58,41 @@ class Cart_Handler {
     }
 
     /**
+     * A fresh add-to-cart nonce, for a form on a page served from a cache
+     * (#88).
+     *
+     * The forms write a nonce into the page, so a cached page carries one
+     * that dies after a day, and every gift was refused until the cache was
+     * purged. The form asks here when its nonce is refused, and tries again.
+     * This gives nothing away: the nonce is on every form page, the same for
+     * every visitor who isn't logged in, and a logged-in visitor's can't be
+     * read from another site. admin-ajax.php already sends no-cache headers;
+     * the form asks by POST, which page caches pass through.
+     */
+    public static function ajax_cart_nonce(): void {
+        nocache_headers();
+        wp_send_json_success( [ 'nonce' => wp_create_nonce( self::NONCE_ACTION ) ] );
+    }
+
+    /**
      * AJAX handler for adding donation to cart.
      *
      * @since 2.0.0
      */
     public static function ajax_add_to_cart(): void {
-        check_ajax_referer( 'sd_add_to_cart', 'nonce' );
+        // A page served from a cache carries the nonce it was built with,
+        // and a nonce dies after a day: the form then asks ajax_cart_nonce()
+        // for a fresh one and tries again. It used to get a bare -1, and
+        // said only "Could not add to cart." until the cache was purged (#88).
+        if ( ! check_ajax_referer( self::NONCE_ACTION, 'nonce', false ) ) {
+            wp_send_json_error( [
+                'code'    => 'stale_nonce',
+                'message' => __( 'This page is out of date. Please reload it and try again.', 'shelterkit-donations' ),
+            ], 403 );
+        }
 
         // Rate limit: 1 add-to-cart per 3 seconds per user/IP.
-        // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- check_ajax_referer( 'sd_add_to_cart' ) runs on the first line; the flagged read is REMOTE_ADDR, hashed into a rate-limit key rather than rendered or stored as text.
+        // phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- the nonce is checked on the first line; the flagged read is REMOTE_ADDR, hashed into a rate-limit key rather than rendered or stored as text.
         $rate_key = 'skdon_cart_rate_' . ( get_current_user_id() ?: wp_hash( $_SERVER['REMOTE_ADDR'] ?? '' ) );
         // phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
         if ( false !== get_transient( $rate_key ) ) {
