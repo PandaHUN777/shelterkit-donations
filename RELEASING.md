@@ -124,3 +124,11 @@ business membership includes a logo. It is guarded by the add-to-cart nonce, a
 rate limit, `wp_check_filetype_and_ext()` against a PNG/JPEG allowlist (SVG is
 deliberately excluded, since SVGs can carry script), a 2 MB cap, and
 admin moderation before the logo appears anywhere public.
+
+The nonce stops cross-site requests made in a logged-in visitor's name. It is
+not a barrier to a logged-out client: that nonce is the same for every
+logged-out visitor and is printed on every form page. The forms can also fetch
+a fresh one from `Cart_Handler::ajax_cart_nonce()` (`skdon_cart_nonce`), because
+a page cache keeps a page long after the nonce in it has died (#88). That
+endpoint gives nothing the form page doesn't; the rate limit, the file checks
+and moderation are what stand between a logged-out client and the site.

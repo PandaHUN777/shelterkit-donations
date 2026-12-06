@@ -208,10 +208,13 @@ $context = [
         // REST base + nonce for the Abilities list endpoint (filtering,
         // pagination, load-more). Server-provided so we don't depend on a
         // wpApiSettings global that isn't enqueued on the frontend. The
-        // nonce is needed only for logged-in cookie auth; logged-out
-        // (incl. cached) requests run the public ability without it.
+        // nonce is needed only for logged-in cookie auth, so only a
+        // logged-in visitor gets one. It was given to everyone, and
+        // WordPress refuses a dead nonce even from a visitor who isn't
+        // logged in: on a page served from a cache for over a day, the
+        // filters, search and Load More did nothing (#88).
         'restRoot'        => esc_url_raw( rest_url( '/' ) ),
-        'restNonce'       => wp_create_nonce( 'wp_rest' ),
+        'restNonce'       => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
         'perPage'         => $per_page,
         'paginationStyle' => $pagination_style,
         'truncateLength'  => $truncate_length,

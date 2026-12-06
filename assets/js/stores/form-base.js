@@ -110,6 +110,59 @@ function capitalize( str ) {
 	return str.charAt( 0 ).toUpperCase() + str.slice( 1 );
 }
 
+// ── Stale page nonce (#88) ──────────────────────────────────────────
+
+/**
+ * The add-to-cart nonce fetched to replace the page's, once it has died.
+ * Kept for the page's later gifts.
+ */
+let freshCartNonce = '';
+
+/**
+ * Whether the server refused the request's nonce.
+ *
+ * A page served from a cache carries the nonce it was built with, which
+ * dies after a day. The handler answers `stale_nonce`; before 4.2.0 it
+ * answered a bare -1.
+ *
+ * @param {*} result The parsed reply.
+ * @returns {boolean} Whether the nonce was refused.
+ */
+function isStaleNonce( result ) {
+	return -1 === result || 'stale_nonce' === result?.data?.code;
+}
+
+/**
+ * Ask the server for a fresh add-to-cart nonce.
+ *
+ * By POST, which page caches pass through, to an endpoint that sends
+ * no-cache headers.
+ *
+ * @param {string}      ajaxUrl admin-ajax.php.
+ * @param {AbortSignal} signal  The submission's timeout.
+ * @returns {Promise<string>} The nonce, or '' when none came.
+ */
+async function fetchCartNonce( ajaxUrl, signal ) {
+	const body = new FormData();
+	body.append( 'action', 'skdon_cart_nonce' );
+	try {
+		const response = await fetch( ajaxUrl, {
+			method: 'POST',
+			body,
+			credentials: 'same-origin',
+			cache: 'no-store',
+			signal,
+		} );
+		const result = await response.json();
+		return result?.success && result.data?.nonce ? String( result.data.nonce ) : '';
+	} catch ( error ) {
+		if ( error.name === 'AbortError' ) {
+			throw error;
+		}
+		return '';
+	}
+}
+
 // ── Submit handler ───────────────────────────────────────────────────
 
 /**
@@ -130,7 +183,7 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 	const config = {
 		...getSharedConfig(),
 		ajaxUrl:   ctx.ajaxUrl,
-		cartNonce: ctx.cartNonce,
+		cartNonce: freshCartNonce || ctx.cartNonce,
 	};
 
 	if ( ! form || form.isProcessing ) return;
@@ -167,14 +220,25 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 		// success handler fires wc-blocks_added_to_cart.
 		signalAddingToCart();
 
-		const response = yield fetch( config.ajaxUrl, {
+		const send = () => fetch( config.ajaxUrl, {
 			method: 'POST',
 			body: formData,
 			credentials: 'same-origin',
 			signal: controller.signal,
 		} );
 
-		const result = yield response.json();
+		let result = yield ( yield send() ).json();
+
+		// The page's nonce has died, as it does a day after a cache stored
+		// the page: get a fresh one and try once more (#88).
+		if ( isStaleNonce( result ) ) {
+			const fresh = yield fetchCartNonce( config.ajaxUrl, controller.signal );
+			if ( fresh ) {
+				freshCartNonce = fresh;
+				formData.set( 'nonce', fresh );
+				result = yield ( yield send() ).json();
+			}
+		}
 
 		if ( result.success ) {
 			form.success = result.data?.message || __( 'addedToCart', 'Added to cart!' );
@@ -191,6 +255,8 @@ export function* submitToCart( stateRef, validate, buildFormData, resetForm ) {
 			if ( resetForm ) {
 				resetForm( form, ctx );
 			}
+		} else if ( isStaleNonce( result ) ) {
+			form.error = result.data?.message || __( 'errorStalePage', 'This page is out of date. Please reload it and try again.' );
 		} else {
 			form.error = result.data?.message || __( 'errorGeneric', 'Could not add to cart.' );
 		}

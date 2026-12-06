@@ -294,6 +294,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A fund added under Settings → Data is offered on the donation product's
   own page.** Its variation was created, but not added to the product's
   list of funds, which WooCommerce's product page offers.
+- **Gift forms keep working on a page served from a cache** (#88). The
+  Donation, Membership and Memorial Forms write a security token into the
+  page, and a token lasts a day at most. A page cache, such as LiteSpeed
+  Cache, which keeps public pages for a week, kept serving the page after
+  its token had died: every gift was refused with "Could not add to cart."
+  until the cache was purged. Now a form whose token has died fetches a
+  fresh one and adds the gift. If even that fails, it says the page is out
+  of date and asks the visitor to reload it.
+  - The Memorial Wall's filters, search and Load More, and Campaign
+    Progress's refresh when it is set to refresh, failed the same way:
+    WordPress refuses a dead token even from a visitor who isn't logged in. Only logged-in visitors
+    are given one now, and a logged-in visitor's page fetches a fresh one
+    when it has died.
+  - For developers: the add-to-cart handler answers a dead nonce with JSON,
+    `{ "code": "stale_nonce" }` and a 403, not a bare `-1`. The new
+    `skdon_cart_nonce` AJAX action returns a fresh add-to-cart nonce. The
+    shared config's REST `nonce`, and the Memorial Wall's `restNonce`, are
+    empty for a visitor who isn't logged in.
 - For developers: `Helpers\get_tier_label()` takes the membership type as a
   second argument. Reports' `memberships.by_tier` is keyed by type and
   slug ("business:contributing"), and each entry carries its `type`,
