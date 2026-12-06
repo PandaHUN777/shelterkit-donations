@@ -278,4 +278,20 @@ class Menu {
     public static function get_menu_slug(): string {
         return self::MENU_SLUG;
     }
+
+    /**
+     * Whether the current screen shows the plugin's site-wide notices: the
+     * Dashboard, the plugin's own pages, and the lists and edit screens of
+     * its records.
+     *
+     * @since 4.2.0
+     *
+     * @return bool
+     */
+    public static function is_notice_screen(): bool {
+        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+        return $screen && ( 'dashboard' === $screen->id
+            || str_contains( (string) $screen->id, self::MENU_SLUG )
+            || str_starts_with( (string) $screen->post_type, 'skdon_' ) );
+    }
 }

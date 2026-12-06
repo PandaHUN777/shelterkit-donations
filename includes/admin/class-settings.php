@@ -1179,13 +1179,7 @@ class Settings {
      */
     public static function upgrade_notice(): void {
         $keys = get_option( self::NOTICE_OPTION );
-        if ( ! is_array( $keys ) || ! $keys || ! current_user_can( 'manage_options' ) ) {
-            return;
-        }
-        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-        if ( ! $screen || ! ( 'dashboard' === $screen->id
-            || str_contains( (string) $screen->id, 'shelterkit-donations' )
-            || str_starts_with( (string) $screen->post_type, 'skdon_' ) ) ) {
+        if ( ! is_array( $keys ) || ! $keys || ! current_user_can( 'manage_options' ) || ! Menu::is_notice_screen() ) {
             return;
         }
 

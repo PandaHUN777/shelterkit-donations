@@ -80,6 +80,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     account. It opens a page with a button; opening the link changes
     nothing, so mail filters that check the links in a message can't turn
     anyone's reminders off. The same page turns them back on.
+- **Automatic emails wait on a copy of the site** (#98). Renewal reminders
+  go out every day, and a statement send carries on batch after batch,
+  with no one pressing a button. A staging copy or a restored backup has
+  the same members and the same queue, so it would have emailed them too:
+  a second time, with links to the copy, where opting out changes nothing
+  on the live site.
+  - The plugin records the live site's address the first time it sees a
+    site WordPress calls production. Renewal reminders and statements to
+    everyone go only from that address. At another address, or on a site
+    WordPress calls local, development or staging, they wait.
+  - A notice on the Dashboard and the plugin's screens says why, with a
+    "This is the live site" button for a site that has moved. Confirming
+    sends the reminders still due and carries on a paused statement send.
+  - Receipts, and reminders and statements an administrator sends, still
+    go. Each pause is written in the Activity Log.
 
 ### Changed
 - **The "Automatic renewal" switch is gone from My Memberships** (#87).
