@@ -460,10 +460,9 @@ function cancel( array $input ): array|WP_Error {
     update_post_meta( $membership_id, '_skdon_status', 'cancelled' );
     update_post_meta( $membership_id, '_skdon_cancelled_at', $cancelled_at );
 
-    // Store cancellation reason if provided.
-    if ( ! empty( $input['reason'] ) ) {
-        update_post_meta( $membership_id, '_skdon_cancellation_reason', sanitize_textarea_field( $input['reason'] ) );
-    }
+    // The reason goes to the hook below, and so to the Activity Log, which
+    // shows it in the membership's History. A copy in its meta was read
+    // nowhere (#93).
 
     // Clear the end date to stop renewal reminders.
     update_post_meta( $membership_id, '_skdon_end_date', '' );
@@ -474,7 +473,6 @@ function cancel( array $input ): array|WP_Error {
         $current_membership_id = (int) get_post_meta( $donor_id, '_skdon_current_membership_id', true );
         if ( $current_membership_id === $membership_id ) {
             delete_post_meta( $donor_id, '_skdon_current_membership_id' );
-            update_post_meta( $donor_id, '_skdon_is_member', false );
         }
     }
 
