@@ -134,6 +134,10 @@ function starter_shelter_init(): void {
     // refunded records always display correctly (#34).
     Starter_Shelter\WooCommerce\Refund_Handler::register();
 
+    // Memberships that don't expire: one replacing another, and making the
+    // current ones not expire (#99).
+    Starter_Shelter\Core\Membership_Length::init();
+
     // Initialize helpers.
     require_once STARTER_SHELTER_PATH . 'includes/core/helpers.php';
     require_once STARTER_SHELTER_PATH . 'includes/core/internal-processing.php';

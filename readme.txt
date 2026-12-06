@@ -15,7 +15,7 @@ Donations, memberships, and memorials for animal shelters, built on WooCommerce 
 ShelterKit Donations gives an animal shelter (or any small nonprofit with similar needs) a complete contribution system on top of the WooCommerce checkout it may already use:
 
 * **Donations** — allocation-based giving tiers (general fund, medical fund, etc.) plus "In Memoriam" tribute donations, all processed through standard WooCommerce checkout, so every payment gateway you already have keeps working.
-* **Memberships** — tiered annual memberships for individuals and businesses, with renewal reminders, self-service auto-renew and cancellation, and an opt-out public recognition wall. Business members can submit a logo (admin-moderated) and appear in a rotating showcase.
+* **Memberships** — tiered memberships for individuals and businesses, renewed each year or set not to expire, with renewal reminders, self-service cancellation, and an opt-out public recognition wall. Business members can submit a logo (admin-moderated) and appear in a rotating showcase.
 * **Memorials** — a public memorial wall honoring people and pets, "in memory of" and "in honor of" dedications, visitor candle-lighting, and family notification emails.
 * **Campaigns** — time-boxed donation or membership drives with goals, live progress bars, and campaign-filterable reporting.
 * **Donor accounts** — donors see their giving history in My Account, manage contact details and memberships, control their public recognition, and print an itemized annual contribution statement for tax time.
@@ -90,6 +90,12 @@ Each donor is sent one statement for a year, so sending again later reaches only
 Each member gets one reminder, 30 days before their membership ends unless you change it under Settings. If a day is missed because no one visited the site, the next day's run catches up. Members who have already renewed, cancelled or turned reminders off aren't sent one.
 
 Members turn reminders off in My Account → My Memberships, or with the link at the end of each reminder, which works without an account. You can send one yourself with Send Renewal Reminder on the Memberships list.
+
+= Can memberships last until they are cancelled? =
+
+Yes. Under Settings → General, set Membership Length to Doesn't expire. New memberships then stay current until they are cancelled, and no renewal reminders are sent for them. If a member buys another membership, the newer one replaces the earlier one, so the Members Wall lists them once.
+
+Memberships already recorded keep their end dates. The General tab says how many current memberships still end on a date and offers to make them not expire too.
 
 = Why does my staging site say automatic emails are paused? =
 

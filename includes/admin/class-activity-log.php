@@ -138,6 +138,11 @@ class Activity_Log {
         add_action( 'starter_shelter_membership_extended', [ self::class, 'log_membership_extended' ], 10, 2 );
         add_action( 'starter_shelter_family_notified', [ self::class, 'log_family_notified' ], 10, 2 );
         add_action( 'starter_shelter_membership_cancelled', [ self::class, 'log_membership_cancelled' ], 10, 3 );
+
+        // A membership that doesn't expire replaced by a newer one, or
+        // current again once that one no longer counts (#99).
+        add_action( 'starter_shelter_membership_replaced', [ self::class, 'log_membership_replaced' ], 10, 2 );
+        add_action( 'starter_shelter_membership_restored', [ self::class, 'log_membership_restored' ], 10, 2 );
         add_action( 'starter_shelter_gift_refunded', [ self::class, 'log_gift_refunded' ], 10, 4 );
 
         // Settings kept as Config overrides, and the fund list (#36).
@@ -752,6 +757,36 @@ class Activity_Log {
     }
 
     /**
+     * Log a membership that doesn't expire ended by a newer one (#99).
+     *
+     * @param int $membership_id The membership that ended.
+     * @param int $by            The one that replaced it.
+     */
+    public static function log_membership_replaced( int $membership_id, int $by ): void {
+        self::record( 'membership_replaced', 'membership', [
+            'donor_id' => (int) get_post_meta( $membership_id, '_skdon_donor_id', true ),
+            'tier'     => (string) get_post_meta( $membership_id, '_skdon_tier', true ),
+            'type'     => (string) get_post_meta( $membership_id, '_skdon_membership_type', true ),
+            'by'       => $by,
+            'by_tier'  => (string) get_post_meta( $by, '_skdon_tier', true ),
+        ], 'skdon_membership', $membership_id );
+    }
+
+    /**
+     * Log a replaced membership current again (#99).
+     *
+     * @param int $membership_id The membership brought back.
+     * @param int $by            The one that had replaced it.
+     */
+    public static function log_membership_restored( int $membership_id, int $by ): void {
+        self::record( 'membership_restored', 'membership', [
+            'donor_id' => (int) get_post_meta( $membership_id, '_skdon_donor_id', true ),
+            'tier'     => (string) get_post_meta( $membership_id, '_skdon_tier', true ),
+            'by'       => $by,
+        ], 'skdon_membership', $membership_id );
+    }
+
+    /**
      * Log membership cancelled.
      */
     public static function log_membership_cancelled( int $membership_id, array $membership, string $reason ): void {
@@ -1164,8 +1199,20 @@ class Activity_Log {
                 return sprintf( __( 'Confirmed as the live site: automatic emails go from %s', 'shelterkit-donations' ), $text( 'address' ) );
 
             case 'membership_extended':
+                if ( \Starter_Shelter\Core\Membership_Length::never_ends( $text( 'new_end_date' ) ) ) {
+                    /* translators: %s: donor's name. */
+                    return sprintf( __( 'Membership for %s set not to expire', 'shelterkit-donations' ), $donor() );
+                }
                 /* translators: 1: donor's name; 2: new end date. */
                 return sprintf( __( 'Membership for %1$s extended to %2$s', 'shelterkit-donations' ), $donor(), $text( 'new_end_date' ) );
+
+            case 'membership_replaced':
+                /* translators: 1: donor's name; 2: the ID of the membership that replaced it; 3: its membership level. */
+                return sprintf( __( '%1$s\'s membership ended: replaced by their newer one, #%2$d (%3$s)', 'shelterkit-donations' ), $donor(), (int) ( $d['by'] ?? 0 ), Helpers\get_tier_label( $text( 'by_tier' ) ) );
+
+            case 'membership_restored':
+                /* translators: 1: donor's name; 2: the ID of the membership that had replaced it. */
+                return sprintf( __( '%1$s\'s membership is current again: #%2$d, which replaced it, no longer counts', 'shelterkit-donations' ), $donor(), (int) ( $d['by'] ?? 0 ) );
 
             case 'membership_cancelled':
                 if ( '' !== $text( 'reason' ) ) {
@@ -1685,6 +1732,7 @@ class Activity_Log {
             'merge_repair'      => __( 'Repair merged records', 'shelterkit-donations' ),
             'apply_refunds'     => __( 'Apply past refunds', 'shelterkit-donations' ),
             'void_orphans'      => __( 'Gifts whose order was deleted', 'shelterkit-donations' ),
+            'memberships_no_expiry' => __( 'Make memberships not expire', 'shelterkit-donations' ),
             'assign_refund'     => __( 'Match a refund', 'shelterkit-donations' ),
             'product_repair'    => __( 'Product Sync repair', 'shelterkit-donations' ),
             'reprocess_order'   => __( 'Reprocess order', 'shelterkit-donations' ),
@@ -1725,6 +1773,12 @@ class Activity_Log {
                 return sprintf(
                     /* translators: %d: number of gifts. */
                     _n( 'Gifts whose order was deleted: %d no longer counts', 'Gifts whose order was deleted: %d no longer count', $n( 'changed' ), 'shelterkit-donations' ),
+                    $n( 'changed' )
+                );
+            case 'memberships_no_expiry':
+                return sprintf(
+                    /* translators: %d: number of memberships. */
+                    _n( 'Made %d current membership not expire', 'Made %d current memberships not expire', $n( 'changed' ), 'shelterkit-donations' ),
                     $n( 'changed' )
                 );
             case 'assign_refund':

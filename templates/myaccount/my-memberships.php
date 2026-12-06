@@ -20,6 +20,10 @@ use Starter_Shelter\Helpers;
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<?php
+// Reminders are only for memberships that end (#99).
+$skdon_has_dated = (bool) array_filter( (array) $active_memberships, static fn ( $m ) => ! Helpers\membership_never_ends( (string) ( $m['end_date'] ?? '' ) ) );
+?>
 <div class="sd-my-memberships">
     <?php if ( ! empty( $active_memberships ) ) : ?>
     <div class="sd-recognition-pref">
@@ -38,6 +42,7 @@ defined( 'ABSPATH' ) || exit;
         </form>
     </div>
 
+		<?php if ( $skdon_has_dated ) : ?>
     <div class="sd-reminders-pref">
         <h3><?php esc_html_e( 'Renewal Reminders', 'shelterkit-donations' ); ?></h3>
         <form method="post" class="sd-reminders-form">
@@ -53,13 +58,15 @@ defined( 'ABSPATH' ) || exit;
             <button type="submit" class="button"><?php esc_html_e( 'Save preference', 'shelterkit-donations' ); ?></button>
         </form>
     </div>
+    <?php endif; ?>
 
     <h3><?php esc_html_e( 'Active Memberships', 'shelterkit-donations' ); ?></h3>
 		<?php
 		foreach ( $active_memberships as $m ) :
 			// Days to the end date, its last day, in the site's time zone (#93).
 			$m_days     = Helpers\get_days_until( (string) ( $m['end_date'] ?? '' ) );
-			$m_expiring = $m_days >= 0 && $m_days <= 30;
+			$m_lasting  = Helpers\membership_never_ends( (string) ( $m['end_date'] ?? '' ) );
+			$m_expiring = ! $m_lasting && $m_days >= 0 && $m_days <= 30;
 			?>
     <div class="sd-membership-card sd-active <?php echo $m_expiring ? 'sd-expiring' : ''; ?>">
         <div class="sd-membership-info">
@@ -79,12 +86,14 @@ defined( 'ABSPATH' ) || exit;
                         }
                         ?>
                     </span>
+                <?php elseif ( $m_lasting ) : ?>
+                    <?php echo esc_html( sprintf( /* translators: %s: the day the membership started. */ __( 'Member since %s. Doesn\'t expire.', 'shelterkit-donations' ), Helpers\format_date( (string) ( $m['start_date'] ?? '' ) ) ) ); ?>
                 <?php else : ?>
                     <?php echo esc_html( sprintf( /* translators: %s: expiration date */ __( 'Valid until: %s', 'shelterkit-donations' ), Helpers\format_date( $m['end_date'] ) ) ); ?>
                 <?php endif; ?>
             </p>
 				<?php if ( ! empty( $m['amount'] ) ) : ?>
-            <p class="sd-membership-amount"><?php echo esc_html( Helpers\format_currency( (float) $m['amount'] ) ); ?>/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></p>
+            <p class="sd-membership-amount"><?php echo esc_html( Helpers\format_currency( (float) $m['amount'] ) . ( $m_lasting ? '' : '/' . __( 'year', 'shelterkit-donations' ) ) ); ?></p>
             <?php endif; ?>
         </div>
         <div class="sd-membership-actions">
@@ -108,7 +117,11 @@ defined( 'ABSPATH' ) || exit;
 
     <?php if ( ! empty( $expired_memberships ) ) : ?>
     <h3><?php esc_html_e( 'Past Memberships', 'shelterkit-donations' ); ?></h3>
-		<?php foreach ( $expired_memberships as $m ) : ?>
+		<?php
+		foreach ( $expired_memberships as $m ) :
+			$rejoin_url  = Helpers\get_membership_page_url();
+			$replaced_by = (int) ( $m['replaced_by'] ?? 0 );
+			?>
     <div class="sd-membership-card sd-expired">
         <div class="sd-membership-info">
             <h4><?php echo esc_html( $m['tier_label'] ?? $m['tier'] ); ?></h4>
@@ -122,9 +135,19 @@ defined( 'ABSPATH' ) || exit;
             ) );
 			?>
             </p>
+			<?php if ( $replaced_by ) : ?>
+            <p class="sd-membership-replaced">
+				<?php
+				echo esc_html( sprintf(
+					/* translators: %s: the level of the membership that replaced this one. */
+					__( 'Replaced by a newer membership: %s.', 'shelterkit-donations' ),
+					Helpers\get_tier_label( (string) get_post_meta( $replaced_by, '_skdon_tier', true ) )
+				) );
+				?>
+            </p>
+			<?php endif; ?>
         </div>
-			<?php $rejoin_url = Helpers\get_membership_page_url(); ?>
-			<?php if ( $rejoin_url ) : ?>
+			<?php if ( $rejoin_url && empty( $active_memberships ) ) : ?>
         <div class="sd-membership-actions">
             <a href="<?php echo esc_url( $rejoin_url ); ?>" class="button button-small"><?php esc_html_e( 'Rejoin', 'shelterkit-donations' ); ?></a>
         </div>

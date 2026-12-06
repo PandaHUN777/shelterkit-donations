@@ -14,6 +14,7 @@ namespace Starter_Shelter\Cron;
 use Starter_Shelter\Admin\Activity_Log;
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Entity_Hydrator;
+use Starter_Shelter\Core\Membership_Length;
 use Starter_Shelter\Core\Query;
 use Starter_Shelter\Emails\Live_Site;
 use Starter_Shelter\Helpers;
@@ -270,6 +271,7 @@ class Renewal_Reminder {
             'not_found'      => __( 'The membership could not be found.', 'shelterkit-donations' ),
             'cancelled'      => __( 'The membership was cancelled.', 'shelterkit-donations' ),
             'expired'        => __( 'The membership has already ended.', 'shelterkit-donations' ),
+            'does_not_expire' => __( 'The membership doesn\'t expire.', 'shelterkit-donations' ),
             'already_sent'   => __( 'The member was already sent a reminder.', 'shelterkit-donations' ),
             'renewed'        => __( 'The member has already renewed.', 'shelterkit-donations' ),
             'opted_out'      => __( 'The member turned off renewal reminders.', 'shelterkit-donations' ),
@@ -296,6 +298,9 @@ class Renewal_Reminder {
 
         if ( 'cancelled' === ( $membership['status'] ?? '' ) ) {
             return self::error( 'cancelled' );
+        }
+        if ( Membership_Length::never_ends( $end_date ) ) {
+            return self::error( 'does_not_expire' );
         }
         if ( ! Helpers\is_membership_active( $end_date ) ) {
             return self::error( 'expired' );

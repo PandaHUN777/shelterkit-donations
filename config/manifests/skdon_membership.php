@@ -72,7 +72,7 @@ return [
 		'end_date' => [
 			'type'        => 'string',
 			'format'      => 'date',
-			'description' => 'Membership expiration date',
+			'description' => 'Membership expiration date: the last day it is current. 9999-12-31 when it doesn\'t expire (#99).',
 			'form'        => [
 				'label'      => 'End Date',
 				'input_type' => 'date',
@@ -140,6 +140,10 @@ return [
 			'enum'        => [ 'active', 'cancelled', 'expired' ],
 			'default'     => 'active',
 			'description' => 'Lifecycle status of the membership',
+		],
+		'replaced_by' => [
+			'type'        => 'integer',
+			'description' => 'The membership that replaced this one, when neither expires and the member bought another (#99)',
 		],
 		'cancelled_at' => [
 			'type'        => 'string',
@@ -273,7 +277,15 @@ return [
 					],
 					'date' => [
 						'type'        => 'string',
-						'description' => 'When the membership was paid, in the site\'s time zone ("Y-m-d H:i:s" or "Y-m-d"). It starts that day and ends a year later. Defaults to now.',
+						'description' => 'When the membership was paid, in the site\'s time zone ("Y-m-d H:i:s" or "Y-m-d"). It starts that day unless start_date says otherwise. Defaults to now.',
+					],
+					'start_date' => [
+						'$entity'     => 'start_date',
+						'description' => 'The day it starts (Y-m-d), as an import gives it. Defaults to the day of date.',
+					],
+					'end_date' => [
+						'$entity'     => 'end_date',
+						'description' => 'The day it ends (Y-m-d); 9999-12-31 when it doesn\'t expire. Defaults to the Membership Length setting: a year after it starts, or no end.',
 					],
 				],
 			],

@@ -49,6 +49,10 @@ final class Membership_Quick_Add extends Quick_Add {
 	}
 
 	protected static function intro(): string {
+		// As long as Settings → General says (#99).
+		if ( ! \Starter_Shelter\Core\Membership_Length::memberships_expire() ) {
+			return __( 'For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and doesn\'t expire, and counts toward the member\'s lifetime giving, as a membership bought online does. A member who already has one has it replaced by the new one. No one is emailed unless you tick it.', 'shelterkit-donations' );
+		}
 		return __( 'For memberships paid by mail, in person or at an event. Each one starts on the day it was paid and runs a year, and counts toward the member\'s lifetime giving, as a membership bought online does. No one is emailed unless you tick it.', 'shelterkit-donations' );
 	}
 
@@ -78,6 +82,9 @@ final class Membership_Quick_Add extends Quick_Add {
 	}
 
 	protected static function donor_hint(): string {
+		if ( ! \Starter_Shelter\Core\Membership_Length::memberships_expire() ) {
+			return __( 'Without an email address, the welcome email can\'t reach them.', 'shelterkit-donations' );
+		}
 		return __( 'Without an email address, neither the welcome email nor the renewal reminder can reach them.', 'shelterkit-donations' );
 	}
 
@@ -108,9 +115,27 @@ final class Membership_Quick_Add extends Quick_Add {
 	 * @param array $result A row's result.
 	 */
 	protected static function describe( array $result ): string {
-		$amount = Helpers\format_currency( (float) $result['amount'] );
-		$until  = Helpers\format_date( (string) ( $result['end_date'] ?? '' ) );
-		if ( '' !== ( $result['business_name'] ?? '' ) ) {
+		$amount  = Helpers\format_currency( (float) $result['amount'] );
+		$until   = Helpers\format_date( (string) ( $result['end_date'] ?? '' ) );
+		$lasting = Helpers\membership_never_ends( (string) ( $result['end_date'] ?? '' ) );
+		if ( $lasting && '' !== ( $result['business_name'] ?? '' ) ) {
+			$text = sprintf(
+				/* translators: 1: membership level; 2: business's name; 3: member's name; 4: amount. */
+				__( '%1$s for %2$s (%3$s), %4$s, not expiring', 'shelterkit-donations' ),
+				$result['level_label'],
+				$result['business_name'],
+				$result['donor_name'] ?? '',
+				$amount
+			);
+		} elseif ( $lasting ) {
+			$text = sprintf(
+				/* translators: 1: membership level; 2: member's name; 3: amount. */
+				__( '%1$s for %2$s, %3$s, not expiring', 'shelterkit-donations' ),
+				$result['level_label'],
+				$result['donor_name'] ?? '',
+				$amount
+			);
+		} elseif ( '' !== ( $result['business_name'] ?? '' ) ) {
 			$text = sprintf(
 				/* translators: 1: membership level; 2: business's name; 3: member's name; 4: amount; 5: the day it ends. */
 				__( '%1$s for %2$s (%3$s), %4$s, until %5$s', 'shelterkit-donations' ),
@@ -140,7 +165,7 @@ final class Membership_Quick_Add extends Quick_Add {
 			$text . '.',
 			self::email_outcome( $result, 'donor_email', __( 'Welcome emailed.', 'shelterkit-donations' ), $not_sent ),
 		];
-		if ( empty( $result['has_email'] ) ) {
+		if ( empty( $result['has_email'] ) && ! $lasting ) {
 			$parts[] = __( 'No email address, so no renewal reminder can reach them.', 'shelterkit-donations' );
 		}
 		return implode( ' ', array_filter( $parts ) );

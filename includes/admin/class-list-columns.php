@@ -11,7 +11,7 @@ declare( strict_types = 1 );
 
 namespace Starter_Shelter\Admin;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator };
+use Starter_Shelter\Core\{ Config, Entity_Hydrator, Membership_Length };
 use Starter_Shelter\Helpers;
 
 /**
@@ -314,8 +314,12 @@ class List_Columns {
 
                 if ( $tier_data ) {
                     $price = Helpers\format_currency( $tier_data['price'] ?? 0 );
+                    if ( ! Membership_Length::never_ends( (string) ( $membership['end_date'] ?? '' ) ) ) {
+                        /* translators: %s: a membership's price. */
+                        $price = sprintf( __( '%s/year', 'shelterkit-donations' ), $price );
+                    }
                     echo '<strong>' . esc_html( $tier_data['label'] ?? ucfirst( $tier ) ) . '</strong>';
-                    echo '<br><span class="sd-meta">' . esc_html( $price ) . '/year</span>';
+                    echo '<br><span class="sd-meta">' . esc_html( $price ) . '</span>';
                 } else {
                     echo esc_html( ucfirst( $tier ) );
                 }
@@ -340,6 +344,9 @@ class List_Columns {
                     } else {
                         echo '<span class="sd-badge sd-badge--success">' . esc_html__( 'Active', 'shelterkit-donations' ) . '</span>';
                     }
+                } elseif ( ! empty( $membership['replaced_by'] ) ) {
+                    // Ended by a newer membership of the member's (#99).
+                    echo '<span class="sd-badge">' . esc_html__( 'Replaced', 'shelterkit-donations' ) . '</span>';
                 } else {
                     echo '<span class="sd-badge sd-badge--error">' . esc_html__( 'Expired', 'shelterkit-donations' ) . '</span>';
                 }
@@ -348,7 +355,7 @@ class List_Columns {
             case 'expiry':
                 $end_date = $membership['end_date'] ?? '';
                 if ( $end_date ) {
-                    $formatted = Helpers\format_date( $end_date );
+                    $formatted = Helpers\format_membership_end( (string) $end_date );
                     $class     = Helpers\end_date_has_passed( (string) $end_date ) ? 'sd-date--expired' : '';
                     echo '<span class="' . esc_attr( $class ) . '">' . esc_html( $formatted ) . '</span>';
                 } else {
@@ -692,6 +699,11 @@ class List_Columns {
                     break;
 
                 case 'send_reminder':
+                    // Nothing to remind a member of when it doesn't expire,
+                    // or when a newer membership replaced it (#99).
+                    if ( Membership_Length::never_ends( (string) ( $entity['end_date'] ?? '' ) ) || ! empty( $entity['replaced_by'] ) ) {
+                        break;
+                    }
                     $new_actions['send_reminder'] = sprintf(
                         '<a href="%s" class="sd-action-link">%s</a>',
                         esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=skdon_send_reminder&id=' . $post->ID ), 'sd_send_reminder_' . $post->ID ) ),
@@ -700,6 +712,11 @@ class List_Columns {
                     break;
 
                 case 'extend_membership':
+                    // Extending a replaced membership would give the member
+                    // two current ones.
+                    if ( Membership_Length::never_ends( (string) ( $entity['end_date'] ?? '' ) ) || ! empty( $entity['replaced_by'] ) ) {
+                        break;
+                    }
                     $new_actions['extend'] = sprintf(
                         '<a href="%s" class="sd-action-link">%s</a>',
                         esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=skdon_extend_membership&id=' . $post->ID ), 'sd_extend_' . $post->ID ) ),

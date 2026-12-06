@@ -355,6 +355,27 @@ function is_membership_active( string $expiration_date ): bool {
 }
 
 /**
+ * Whether a membership's end date says it doesn't expire (#99).
+ *
+ * @param string $end_date A stored end date.
+ * @return bool
+ */
+function membership_never_ends( string $end_date ): bool {
+    return \Starter_Shelter\Core\Membership_Length::never_ends( $end_date );
+}
+
+/**
+ * A membership's end date for display: the date, or "Doesn't expire" for
+ * one that doesn't, rather than December 31, 9999 (#99).
+ *
+ * @param string $end_date A stored end date.
+ * @return string
+ */
+function format_membership_end( string $end_date ): string {
+    return membership_never_ends( $end_date ) ? __( 'Doesn\'t expire', 'shelterkit-donations' ) : format_date( $end_date );
+}
+
+/**
  * Whether a campaign is running: through its end date, or always with none.
  *
  * @param string $end_date The campaign's end date (Y-m-d), or ''.

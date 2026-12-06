@@ -70,7 +70,7 @@ do_action( 'woocommerce_email_header', $heading, $email );
         </tr>
         <tr>
             <th scope="row" style="text-align: left; padding: 12px; background-color: #f8f8f8;"><?php esc_html_e( 'Expiration Date', 'shelterkit-donations' ); ?></th>
-            <td style="padding: 12px;"><?php echo esc_html( Helpers\format_date( $membership['end_date'] ?? '' ) ); ?></td>
+            <td style="padding: 12px;"><?php echo esc_html( Helpers\format_membership_end( (string) ( $membership['end_date'] ?? '' ) ) ); ?></td>
         </tr>
         <tr>
             <th scope="row" style="text-align: left; padding: 12px; background-color: #f8f8f8;"><?php esc_html_e( 'Member ID', 'shelterkit-donations' ); ?></th>

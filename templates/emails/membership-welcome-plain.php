@@ -41,7 +41,7 @@ if ( 'business' === ( $membership['membership_type'] ?? '' ) && ! empty( $member
 }
 
 echo esc_html__( 'Start Date:', 'shelterkit-donations' ) . ' ' . esc_html( Helpers\format_date( $membership['start_date'] ?? '' ) ) . "\n";
-echo esc_html__( 'Expiration Date:', 'shelterkit-donations' ) . ' ' . esc_html( Helpers\format_date( $membership['end_date'] ?? '' ) ) . "\n";
+echo esc_html__( 'Expiration Date:', 'shelterkit-donations' ) . ' ' . esc_html( Helpers\format_membership_end( (string) ( $membership['end_date'] ?? '' ) ) ) . "\n";
 echo esc_html__( 'Member ID:', 'shelterkit-donations' ) . ' #' . esc_html( $membership['id'] ?? '' ) . "\n\n";
 
 if ( ! empty( $membership['benefits'] ) ) {

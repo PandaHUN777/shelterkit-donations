@@ -14,6 +14,8 @@ namespace Starter_Shelter\Admin;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Activator;
+use Starter_Shelter\Core\Membership_Length;
+use Starter_Shelter\Helpers;
 
 /**
  * Handles plugin settings using the WordPress Settings API.
@@ -171,6 +173,8 @@ class Settings {
             echo '<p>' . esc_html__( 'Configure general plugin settings.', 'shelterkit-donations' ) . '</p>';
         }, self::PAGE_SLUG . '_general' );
 
+        add_settings_section( 'skdon_memberships', __( 'Memberships', 'shelterkit-donations' ), '__return_null', self::PAGE_SLUG . '_general' );
+
         add_settings_section( 'sd_pages', __( 'Pages', 'shelterkit-donations' ), function () {
             echo '<p>' . esc_html__( 'Map donate and join CTAs to specific pages on your site. When unset, those buttons are hidden rather than emit broken /donate/ links.', 'shelterkit-donations' ) . '</p>';
         }, self::PAGE_SLUG . '_general' );
@@ -197,7 +201,16 @@ class Settings {
             'description' => __( 'The fiscal year starts on the 1st of this month. It is what Reports and Donor Stats mean by "Fiscal Year", and it is named after the calendar year it starts in.', 'shelterkit-donations' ),
         ], 'general' );
 
-        self::add_field( 'renewal_reminder_days', __( 'Membership Renewal Reminder (days)', 'shelterkit-donations' ), 'sd_general', 'number', [
+        // How long a membership lasts, and the reminders before it ends (#99).
+        self::add_field( Membership_Length::SETTING, __( 'Membership Length', 'shelterkit-donations' ), 'skdon_memberships', 'select', [
+            'options'     => Membership_Length::lengths(),
+            'default'     => Membership_Length::ONE_YEAR,
+            'description' => __( 'How long a new membership lasts, whether it is bought at checkout, added with Quick Add or imported without an end date. One that doesn\'t expire lasts until it is cancelled, and gets no renewal reminder. A member who buys another has it replace the one they had. Changing this doesn\'t change the memberships already recorded.', 'shelterkit-donations' ),
+        ], 'general' );
+        self::add_field( 'feature_renewal_reminders', __( 'Send Membership Renewal Reminders', 'shelterkit-donations' ), 'skdon_memberships', 'checkbox', [
+            'default' => true,
+        ], 'general' );
+        self::add_field( 'renewal_reminder_days', __( 'Membership Renewal Reminder (days)', 'shelterkit-donations' ), 'skdon_memberships', 'number', [
             'default' => 30, 'min' => 7, 'max' => 90,
         ], 'general' );
 
@@ -225,10 +238,6 @@ class Settings {
             'default'     => true,
             'description' => __( 'Let donors ask for the honoree\'s family to be told about a tribute gift, on the memorial form. Staff can still notify a family from the memorial\'s screen.', 'shelterkit-donations' ),
         ], 'general' );
-        self::add_field( 'feature_renewal_reminders', __( 'Send Membership Renewal Reminders', 'shelterkit-donations' ), 'sd_features', 'checkbox', [
-            'default' => true,
-        ], 'general' );
-
         // Activity log retention (#38). Routine entries can go sooner; admin
         // actions are kept longer, because the log is the only record of who
         // did them.
@@ -382,6 +391,8 @@ class Settings {
                 return min( 12, max( 1, absint( $raw ?? 7 ) ) );
             case 'renewal_reminder_days':
                 return min( 90, max( 7, absint( $raw ?? 30 ) ) );
+            case Membership_Length::SETTING:
+                return array_key_exists( (string) $raw, Membership_Length::lengths() ) ? (string) $raw : Membership_Length::ONE_YEAR;
             case 'donation_page':
             case 'membership_page':
                 return absint( $raw ?? 0 );
@@ -437,6 +448,7 @@ class Settings {
         return [
             'fiscal_year_start_month'       => 7,
             'renewal_reminder_days'         => 30,
+            'membership_length'             => Membership_Length::ONE_YEAR,
             'org_name'                      => get_bloginfo( 'name' ),
             'org_ein'                       => '',
             'org_address'                   => '',
@@ -490,6 +502,9 @@ class Settings {
                 } elseif ( 'emails' === $current_tab ) {
                     self::render_emails_tab();
                 } else {
+                    if ( 'general' === $current_tab ) {
+                        self::render_no_expiry_box();
+                    }
                     ?>
                     <form action="options.php" method="post">
                         <?php
@@ -504,6 +519,63 @@ class Settings {
                 }
                 ?>
             </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * General tab: while memberships don't expire, the current ones that
+     * still end on a date, with a button to make them not expire too (#99).
+     * And what the button did.
+     */
+    private static function render_no_expiry_box(): void {
+        if ( 'done' === Helpers\query_param( Membership_Length::DONE_ARG ) ) {
+            $count = absint( Helpers\query_param( Membership_Length::COUNT_ARG ) );
+            printf(
+                '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+                esc_html( sprintf(
+                    /* translators: %d: number of memberships. */
+                    _n( '%d membership no longer expires.', '%d memberships no longer expire.', $count, 'shelterkit-donations' ),
+                    $count
+                ) )
+            );
+        }
+
+        if ( Membership_Length::memberships_expire() ) {
+            return;
+        }
+        $dated = Membership_Length::dated_current();
+        if ( ! $dated ) {
+            return;
+        }
+        $first = min( array_map( static fn ( int $id ) => (string) get_post_meta( $id, '_skdon_end_date', true ), $dated ) );
+        ?>
+        <div class="notice notice-warning inline sd-no-expiry-box">
+            <p>
+                <?php
+                echo esc_html( sprintf(
+                    /* translators: 1: number of memberships; 2: the first end date. */
+                    _n(
+                        'New memberships don\'t expire, but %1$d current membership still ends on a date, %2$s. Its member will be sent a renewal reminder before then.',
+                        'New memberships don\'t expire, but %1$d current memberships still end on a date, the first on %2$s. Their members will be sent renewal reminders before then.',
+                        count( $dated ),
+                        'shelterkit-donations'
+                    ),
+                    count( $dated ),
+                    Helpers\format_date( $first )
+                ) );
+                ?>
+            </p>
+            <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                <input type="hidden" name="action" value="<?php echo esc_attr( Membership_Length::MAKE_LASTING ); ?>">
+                <?php wp_nonce_field( Membership_Length::MAKE_LASTING ); ?>
+                <p>
+                    <button type="submit" class="button">
+                        <?php echo esc_html( _n( 'Make it not expire', 'Make them not expire', count( $dated ), 'shelterkit-donations' ) ); ?>
+                    </button>
+                </p>
+            </form>
+            <p class="description"><?php esc_html_e( 'Memberships that have already ended, or were cancelled, are left as they are. Each change is listed in the Activity Log.', 'shelterkit-donations' ); ?></p>
         </div>
         <?php
     }
