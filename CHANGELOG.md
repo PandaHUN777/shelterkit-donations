@@ -294,6 +294,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A fund added under Settings → Data is offered on the donation product's
   own page.** Its variation was created, but not added to the product's
   list of funds, which WooCommerce's product page offers.
+- **An import reports every row it couldn't import** (#84). Under **Skip
+  rows with errors**, ticked by default, a failed row was counted as
+  skipped, together with rows already imported, and left out of the error
+  report, so nothing said which rows failed or why. Unticking it didn't
+  stop the import either. The box is gone.
+  - A row that can't be imported is left out and counted as "not
+    imported", apart from rows already imported. The error report lists
+    each one with its row number, the reason and the row as it was in the
+    file, under the file's own column names.
+  - A row with more values than the file has columns stopped the preview
+    and the import with an error. It is now reported as not imported. A
+    row that only ends with a comma, as a spreadsheet can leave it, is
+    imported.
+  - A blank line is not counted as a row.
+- **Square's sale times are moved to the site's time zone** (#89). The
+  Square import read each sale's date and time in the site's time zone,
+  though Square writes them in the seller's and names it in its Time Zone
+  column. When the two differed, every gift was hours off, and a late sale
+  could fall on the next or previous day, or month, in Reports. The preview
+  says when times are converted, and when it doesn't recognise the time
+  zone, which leaves them as they are.
+- **A campaign ID that names no campaign is ignored** (#89). An
+  add-to-cart link with `sd_campaign=-5`, a form's request sent by hand,
+  or `?campaign=-5` on the donation page filed the gift under campaign 5,
+  a real and unrelated campaign.
+- **Activating WooCommerce and this plugin together from WP-CLI logs no
+  notices** (#89). The products were made before WooCommerce had started,
+  and each logged "wc_get_product was called incorrectly". They are made
+  once it has, or on the next admin page.
+- For developers: `CSV_Importer::process()` and the import AJAX actions
+  ignore a `skip_errors` option. Every `error_details` entry has `row`,
+  `message` and `row_data`. The saved error report is stored with the
+  file's columns, as `headers` and `rows`. `Helpers\campaign_id()` checks
+  a campaign ID a visitor sent.
 - **Gift forms keep working on a page served from a cache** (#88). The
   Donation, Membership and Memorial Forms write a security token into the
   page, and a token lasts a day at most. A page cache, such as LiteSpeed

@@ -17,7 +17,7 @@ use WP_UnitTestCase;
 final class ImportDuplicatesTest extends WP_UnitTestCase {
 
 	/** What a card posts with its options left as they are. */
-	private const SCREEN_OPTIONS = [ 'create_donors' => true, 'skip_errors' => true, 'skip_duplicates' => true, 'file_name' => 'records.csv' ];
+	private const SCREEN_OPTIONS = [ 'create_donors' => true, 'skip_duplicates' => true, 'file_name' => 'records.csv' ];
 
 	private string $path = '';
 

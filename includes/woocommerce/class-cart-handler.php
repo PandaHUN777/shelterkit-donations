@@ -17,6 +17,7 @@ use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Membership_Levels;
+use Starter_Shelter\Helpers;
 use WP_Error;
 
 /**
@@ -265,8 +266,9 @@ class Cart_Handler {
             $data['skdon_allocation'] = Allocations::canonical( $allocation ) ?: sanitize_key( $allocation );
         }
 
-        if ( ! empty( $post_data['campaign_id'] ) ) {
-            $data['skdon_campaign_id'] = absint( $post_data['campaign_id'] );
+        $campaign_id = Helpers\campaign_id( $post_data['campaign_id'] ?? '' );
+        if ( $campaign_id ) {
+            $data['skdon_campaign_id'] = $campaign_id;
         }
 
         // Only while the site offers it (#49): the form hides the choice, and
@@ -551,8 +553,9 @@ class Cart_Handler {
             }
         }
 
-        if ( isset( $_REQUEST['sd_campaign'] ) ) {
-            $cart_item_data['skdon_campaign_id'] = absint( $_REQUEST['sd_campaign'] );
+        $campaign_id = Helpers\campaign_id( sanitize_text_field( wp_unslash( $_REQUEST['sd_campaign'] ?? '' ) ) );
+        if ( $campaign_id ) {
+            $cart_item_data['skdon_campaign_id'] = $campaign_id;
         }
 
         if ( isset( $_REQUEST['sd_anonymous'] ) && Settings::is_feature_enabled( 'anonymous_donations' ) ) {

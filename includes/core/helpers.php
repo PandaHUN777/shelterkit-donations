@@ -1527,19 +1527,26 @@ function accent_style( array $attributes ): string {
  * @return int Validated term ID, or 0.
  */
 function resolve_campaign_id_from_request(): int {
-    $raw = query_param( 'campaign' );
-    if ( '' === $raw ) {
+    return campaign_id( query_param( 'campaign' ) );
+}
+
+/**
+ * A campaign's ID from a value a visitor sent, or 0 when it names none.
+ *
+ * Only a whole number naming a campaign counts. absint() made "-5"
+ * campaign 5, a real and unrelated campaign (#89).
+ *
+ * @since 4.2.0
+ *
+ * @param mixed $raw The value, such as a link's `sd_campaign`.
+ * @return int The campaign's term ID, or 0.
+ */
+function campaign_id( mixed $raw ): int {
+    if ( ! is_scalar( $raw ) || ! preg_match( '/^\d+$/', trim( (string) $raw ) ) ) {
         return 0;
     }
-    $candidate = absint( $raw );
-    if ( $candidate <= 0 ) {
-        return 0;
-    }
-    $term = get_term( $candidate, 'skdon_campaign' );
-    if ( ! $term || is_wp_error( $term ) ) {
-        return 0;
-    }
-    return (int) $term->term_id;
+    $term = get_term( (int) $raw, 'skdon_campaign' );
+    return $term instanceof \WP_Term ? (int) $term->term_id : 0;
 }
 
 /**
