@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T03:59:45+00:00\n"
+"POT-Creation-Date: 2026-12-06T04:31:31+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -119,7 +119,7 @@ msgid "Goal"
 msgstr ""
 
 #: blocks/campaign-card/render.php:252
-#: includes/admin/class-dashboard-widget.php:451
+#: includes/admin/class-dashboard-widget.php:455
 #: assets/js/admin-import-export.js:1035
 msgid "Donors"
 msgstr ""
@@ -195,15 +195,15 @@ msgstr ""
 
 #: blocks/donation-form/render.php:50
 #: includes/blocks/register-editor.php:106
-#: includes/core/helpers.php:1458
-#: includes/rest/class-rest-controller.php:575
+#: includes/core/helpers.php:1428
+#: includes/rest/class-rest-controller.php:569
 msgid "General Fund"
 msgstr ""
 
 #: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:107
-#: includes/core/helpers.php:1459
-#: includes/rest/class-rest-controller.php:576
+#: includes/core/helpers.php:1429
+#: includes/rest/class-rest-controller.php:570
 msgid "Medical Care"
 msgstr ""
 
@@ -229,8 +229,8 @@ msgstr ""
 
 #: blocks/donation-form/render.php:147
 #: includes/admin/class-quick-actions.php:393
-#: includes/woocommerce/class-cart-handler.php:542
-#: includes/woocommerce/class-cart-handler.php:576
+#: includes/woocommerce/class-cart-handler.php:575
+#: includes/woocommerce/class-cart-handler.php:609
 #: templates/emails/donation-receipt.php:58
 #: assets/js/memorial-panel.js:128
 msgid "Dedication"
@@ -303,36 +303,36 @@ msgid "New Donor"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:172
-#: includes/admin/class-list-columns.php:518
+#: includes/admin/class-list-columns.php:519
 #: includes/admin/class-quick-actions.php:798
 #: includes/blocks/register-stores.php:121
 msgid "Bronze"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:173
-#: includes/admin/class-list-columns.php:519
+#: includes/admin/class-list-columns.php:520
 #: includes/admin/class-quick-actions.php:799
 #: includes/blocks/register-stores.php:122
 msgid "Silver"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:174
-#: includes/admin/class-list-columns.php:520
+#: includes/admin/class-list-columns.php:521
 #: includes/admin/class-quick-actions.php:800
 #: includes/blocks/register-stores.php:123
 msgid "Gold"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:175
-#: includes/admin/class-list-columns.php:521
+#: includes/admin/class-list-columns.php:522
 #: includes/admin/class-quick-actions.php:801
 #: includes/blocks/register-stores.php:124
 msgid "Platinum"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:177
-#: includes/admin/class-activity-log.php:1694
-#: includes/admin/class-data-integrity.php:612
+#: includes/admin/class-activity-log.php:1716
+#: includes/admin/class-data-integrity.php:682
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-list-columns.php:153
 #: includes/admin/class-quick-actions.php:376
@@ -342,7 +342,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1099
 #: includes/admin/class-reports.php:1245
 #: includes/admin/class-reports.php:1345
-#: includes/admin/class-settings.php:630
+#: includes/admin/class-settings.php:631
 #: includes/blocks/register-stores.php:119
 #: assets/js/admin-legacy-sync.js:301
 msgid "Donor"
@@ -367,7 +367,8 @@ msgid "Donor Since"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:219
-#: includes/admin/class-activity-log.php:1692
+#: includes/admin/class-activity-log.php:1714
+#: includes/admin/class-data-integrity.php:641
 #: includes/admin/class-list-columns.php:126
 #: includes/admin/class-list-columns.php:157
 #: includes/admin/class-membership-quick-add.php:305
@@ -381,7 +382,7 @@ msgstr ""
 
 #: blocks/donor-dashboard/render.php:237
 #: includes/core/class-membership-length.php:79
-#: includes/core/helpers.php:375
+#: includes/core/helpers.php:363
 msgid "Doesn't expire"
 msgstr ""
 
@@ -448,7 +449,7 @@ msgid "Membership form not configured."
 msgstr ""
 
 #: blocks/membership-form/render.php:128
-#: includes/admin/class-list-columns.php:331
+#: includes/admin/class-list-columns.php:332
 #: includes/admin/class-membership-quick-add.php:300
 #: includes/admin/class-quick-actions.php:736
 #: includes/admin/legacy-sync/class-order-scanner.php:441
@@ -457,7 +458,7 @@ msgid "Individual"
 msgstr ""
 
 #: blocks/membership-form/render.php:134
-#: includes/admin/class-list-columns.php:333
+#: includes/admin/class-list-columns.php:334
 #: includes/admin/class-membership-quick-add.php:301
 #: includes/admin/class-quick-actions.php:738
 #: includes/admin/legacy-sync/class-order-scanner.php:440
@@ -502,7 +503,7 @@ msgid "Please list all family members to be included in your membership (e.g. \"
 msgstr ""
 
 #: blocks/membership-form/render.php:256
-#: includes/woocommerce/class-cart-handler.php:618
+#: includes/woocommerce/class-cart-handler.php:651
 msgid "Business Logo"
 msgstr ""
 
@@ -564,8 +565,8 @@ msgstr ""
 #: blocks/memorial-form/render.php:92
 #: blocks/memorial-wall/render.php:302
 #: includes/blocks/register-stores.php:110
-#: includes/core/helpers.php:609
-#: includes/woocommerce/class-cart-handler.php:537
+#: includes/core/helpers.php:597
+#: includes/woocommerce/class-cart-handler.php:570
 #: templates/emails/memorial-confirmation.php:62
 #: assets/js/admin-import-export.js:863
 #: assets/js/memorial-panel.js:131
@@ -577,8 +578,8 @@ msgstr ""
 #: blocks/memorial-wall/render.php:303
 #: includes/admin/class-quick-actions.php:755
 #: includes/blocks/register-stores.php:109
-#: includes/core/helpers.php:608
-#: includes/woocommerce/class-cart-handler.php:536
+#: includes/core/helpers.php:596
+#: includes/woocommerce/class-cart-handler.php:569
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
 #: templates/emails/memorial-family-notification.php:89
@@ -594,12 +595,12 @@ msgstr ""
 #: blocks/memorial-form/render.php:115
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
-#: includes/admin/class-list-columns.php:425
+#: includes/admin/class-list-columns.php:426
 #: includes/admin/class-memorial-quick-add.php:347
 #: includes/admin/class-quick-actions.php:753
 #: includes/blocks/register-stores.php:114
-#: includes/core/helpers.php:553
-#: includes/woocommerce/class-cart-handler.php:549
+#: includes/core/helpers.php:541
+#: includes/woocommerce/class-cart-handler.php:582
 #: assets/js/memorial-panel.js:141
 #: blocks/memorial-form/edit.js:71
 msgid "Person"
@@ -608,13 +609,13 @@ msgstr ""
 #: blocks/memorial-form/render.php:123
 #: blocks/memorial-wall/render.php:485
 #: blocks/memorial-wall/render.php:499
-#: includes/admin/class-list-columns.php:426
+#: includes/admin/class-list-columns.php:427
 #: includes/admin/class-memorial-quick-add.php:347
 #: includes/admin/class-quick-actions.php:754
 #: includes/blocks/register-stores.php:113
 #: includes/blocks/register-stores.php:115
-#: includes/core/helpers.php:552
-#: includes/woocommerce/class-cart-handler.php:550
+#: includes/core/helpers.php:540
+#: includes/woocommerce/class-cart-handler.php:583
 #: assets/js/memorial-panel.js:142
 #: blocks/memorial-form/edit.js:72
 msgid "Pet"
@@ -631,7 +632,7 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:145
 #: includes/admin/class-memorial-quick-add.php:297
-#: includes/woocommerce/class-cart-handler.php:560
+#: includes/woocommerce/class-cart-handler.php:593
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
@@ -646,7 +647,7 @@ msgid "Gift Amount"
 msgstr ""
 
 #: blocks/memorial-form/render.php:168
-#: includes/woocommerce/class-cart-handler.php:567
+#: includes/woocommerce/class-cart-handler.php:600
 #: assets/js/memorial-panel.js:163
 msgid "Tribute Message"
 msgstr ""
@@ -746,7 +747,7 @@ msgstr ""
 #. translators: %d: number of memorials
 #. translators: %d: number of memorials created.
 #: blocks/memorial-wall/render.php:345
-#: includes/admin/class-activity-log.php:1317
+#: includes/admin/class-activity-log.php:1339
 #, php-format
 msgid "%d memorial"
 msgid_plural "%d memorials"
@@ -754,7 +755,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: blocks/memorial-wall/render.php:356
-#: includes/admin/class-dashboard-widget.php:453
+#: includes/admin/class-dashboard-widget.php:457
 #: includes/admin/class-reports.php:159
 #: includes/woocommerce/class-my-account.php:1032
 #: templates/myaccount/annual-statement.php:46
@@ -771,7 +772,7 @@ msgid "Loading…"
 msgstr ""
 
 #: blocks/memorial-wall/render.php:514
-#: includes/core/helpers.php:285
+#: includes/core/helpers.php:284
 msgid "A Friend"
 msgstr ""
 
@@ -892,65 +893,65 @@ msgstr ""
 msgid "Memorial not found."
 msgstr ""
 
-#: includes/abilities/reports.php:586
+#: includes/abilities/reports.php:594
 msgid "logo pending review"
 msgstr ""
 
-#: includes/abilities/reports.php:587
+#: includes/abilities/reports.php:595
 msgid "logos pending review"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/abilities/reports.php:606
+#: includes/abilities/reports.php:614
 #, php-format
 msgid "membership expiring in %d days"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/abilities/reports.php:608
+#: includes/abilities/reports.php:616
 #, php-format
 msgid "memberships expiring in %d days"
 msgstr ""
 
-#: includes/abilities/reports.php:622
+#: includes/abilities/reports.php:630
 msgid "family notification pending"
 msgstr ""
 
-#: includes/abilities/reports.php:623
+#: includes/abilities/reports.php:631
 msgid "family notifications pending"
 msgstr ""
 
-#: includes/abilities/reports.php:635
+#: includes/abilities/reports.php:643
 msgid "order with a line not recorded"
 msgstr ""
 
-#: includes/abilities/reports.php:636
+#: includes/abilities/reports.php:644
 msgid "orders with lines not recorded"
 msgstr ""
 
-#: includes/abilities/reports.php:647
+#: includes/abilities/reports.php:655
 msgid "order with a refund to match to a gift"
 msgstr ""
 
-#: includes/abilities/reports.php:648
+#: includes/abilities/reports.php:656
 msgid "orders with a refund to match to a gift"
 msgstr ""
 
-#: includes/abilities/reports.php:772
-#: includes/abilities/reports.php:1038
+#: includes/abilities/reports.php:780
+#: includes/abilities/reports.php:1046
 msgid "Valid campaign ID is required."
 msgstr ""
 
-#: includes/abilities/reports.php:781
-#: includes/abilities/reports.php:1047
+#: includes/abilities/reports.php:789
+#: includes/abilities/reports.php:1055
 #: includes/rest/class-rest-controller.php:267
 msgid "Campaign not found."
 msgstr ""
 
 #. translators: %d: number of members goal.
-#: includes/abilities/reports.php:824
-#: includes/abilities/reports.php:997
-#: includes/abilities/reports.php:1069
+#: includes/abilities/reports.php:832
+#: includes/abilities/reports.php:1005
+#: includes/abilities/reports.php:1077
 #, php-format
 msgid "%d member"
 msgid_plural "%d members"
@@ -958,86 +959,88 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of members remaining to reach the goal.
-#: includes/abilities/reports.php:826
-#: includes/abilities/reports.php:999
+#: includes/abilities/reports.php:834
+#: includes/abilities/reports.php:1007
 #, php-format
 msgid "%d to go"
 msgid_plural "%d to go"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:242
-#: includes/admin/class-activity-log.php:243
-#: includes/admin/class-activity-log.php:1406
+#: includes/admin/class-activity-log.php:244
+#: includes/admin/class-activity-log.php:245
+#: includes/admin/class-activity-log.php:1428
 msgid "Activity Log"
 msgstr ""
 
 #. translators: 1: donor's name; 2: amount.
-#: includes/admin/class-activity-log.php:1075
+#: includes/admin/class-activity-log.php:1093
 #, php-format
 msgid "%1$s donated %2$s"
 msgstr ""
 
-#. translators: 1: donor's name; 2: membership tier; 3: membership type (individual, business).
-#: includes/admin/class-activity-log.php:1079
+#. translators: 1: donor's name; 2: membership level, such as "Patron Membership".
+#. translators: 1: donor name; 2: membership level, such as "Patron Membership".
+#: includes/admin/class-activity-log.php:1097
+#: includes/admin/class-dashboard-widget.php:396
 #, php-format
-msgid "%1$s joined as %2$s %3$s member"
+msgid "%1$s joined: %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: the name the memorial honours.
-#: includes/admin/class-activity-log.php:1083
+#: includes/admin/class-activity-log.php:1101
 #, php-format
 msgid "%1$s created memorial for %2$s"
 msgstr ""
 
 #. translators: %s: donor's name.
-#: includes/admin/class-activity-log.php:1087
+#: includes/admin/class-activity-log.php:1105
 #, php-format
 msgid "%s renewed membership"
 msgstr ""
 
 #. translators: %s: business name.
-#: includes/admin/class-activity-log.php:1091
+#: includes/admin/class-activity-log.php:1109
 #, php-format
 msgid "Logo approved for %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1091
-#: includes/admin/class-activity-log.php:1095
+#: includes/admin/class-activity-log.php:1109
+#: includes/admin/class-activity-log.php:1113
 msgid "Unknown Business"
 msgstr ""
 
 #. translators: 1: business name; 2: reason.
-#: includes/admin/class-activity-log.php:1095
+#: includes/admin/class-activity-log.php:1113
 #, php-format
 msgid "Logo rejected for %1$s: %2$s"
 msgstr ""
 
 #. translators: %d: WooCommerce order ID.
-#: includes/admin/class-activity-log.php:1100
+#: includes/admin/class-activity-log.php:1118
 #, php-format
 msgid "Order #%d processed with errors"
 msgstr ""
 
 #. translators: %d: WooCommerce order ID.
-#: includes/admin/class-activity-log.php:1103
+#: includes/admin/class-activity-log.php:1121
 #, php-format
 msgid "Order #%d processed successfully"
 msgstr ""
 
 #. translators: 1: email type (e.g. Receipt, Renewal reminder); 2: recipient's email address.
-#: includes/admin/class-activity-log.php:1107
+#: includes/admin/class-activity-log.php:1125
 #, php-format
 msgid "%1$s email sent to %2$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1107
-#: includes/admin/class-activity-log.php:1227
+#: includes/admin/class-activity-log.php:1125
+#: includes/admin/class-activity-log.php:1249
 msgid "(removed)"
 msgstr ""
 
 #. translators: %d: number of memorials.
-#: includes/admin/class-activity-log.php:1111
+#: includes/admin/class-activity-log.php:1129
 #, php-format
 msgid "Notify Family had never sent its email: %d memorial marked as notified is waiting to notify the family again"
 msgid_plural "Notify Family had never sent its email: %d memorials marked as notified are waiting to notify the family again"
@@ -1045,19 +1048,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of activity log entries deleted.
-#: includes/admin/class-activity-log.php:1115
+#: includes/admin/class-activity-log.php:1133
 #, php-format
 msgid "Cleanup deleted %d entry past its retention period"
 msgid_plural "Cleanup deleted %d entries past their retention period"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1118
+#: includes/admin/class-activity-log.php:1136
 msgid "an import"
 msgstr ""
 
 #. translators: 1: number of entries; 2: the import, e.g. "CSV import of gifts.csv: 120 rows, 120 created".
-#: includes/admin/class-activity-log.php:1120
+#: includes/admin/class-activity-log.php:1138
 #, php-format
 msgid "Deleted %1$d entry of %2$s"
 msgid_plural "Deleted %1$d entries of %2$s"
@@ -1065,61 +1068,61 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: comma-separated list of setting keys that no longer exist.
-#: includes/admin/class-activity-log.php:1131
+#: includes/admin/class-activity-log.php:1149
 #, php-format
 msgid "removed %s"
 msgstr ""
 
 #. translators: %s: the changes, e.g. "renewal_reminder_days: 30 → 14".
-#: includes/admin/class-activity-log.php:1134
+#: includes/admin/class-activity-log.php:1152
 #, php-format
 msgid "Settings updated: %s"
 msgstr ""
 
 #. translators: %s: name of a setting group, e.g. Membership tiers.
-#: includes/admin/class-activity-log.php:1139
+#: includes/admin/class-activity-log.php:1157
 #, php-format
 msgid "%s reset to the defaults"
 msgstr ""
 
 #. translators: 1: name of a setting group, e.g. Membership tiers; 2: the changes.
-#: includes/admin/class-activity-log.php:1142
+#: includes/admin/class-activity-log.php:1160
 #, php-format
 msgid "%1$s changed: %2$s"
 msgstr ""
 
 #. translators: 1: record type, e.g. Membership; 2: the changes, e.g. "tier: single → family".
-#: includes/admin/class-activity-log.php:1149
+#: includes/admin/class-activity-log.php:1167
 #, php-format
 msgid "%1$s edited: %2$s"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donation.
-#: includes/admin/class-activity-log.php:1156
+#: includes/admin/class-activity-log.php:1174
 #, php-format
 msgid "%s moved to the trash"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donation.
-#: includes/admin/class-activity-log.php:1160
+#: includes/admin/class-activity-log.php:1178
 #, php-format
 msgid "%s restored from the trash"
 msgstr ""
 
 #. translators: 1: donor's name; 2: comma-separated list of the fields changed.
-#: includes/admin/class-activity-log.php:1164
+#: includes/admin/class-activity-log.php:1182
 #, php-format
 msgid "Profile updated for %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: where the address came from (checkout, profile, import…).
-#: includes/admin/class-activity-log.php:1168
+#: includes/admin/class-activity-log.php:1186
 #, php-format
 msgid "Address updated for %1$s (from %2$s)"
 msgstr ""
 
 #. translators: 1: order number; 2: number of lines on it.
-#: includes/admin/class-activity-log.php:1172
+#: includes/admin/class-activity-log.php:1190
 #, php-format
 msgid "Order #%1$d synced: %2$d line"
 msgid_plural "Order #%1$d synced: %2$d lines"
@@ -1127,19 +1130,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: donor's name; 2: membership end date.
-#: includes/admin/class-activity-log.php:1176
+#: includes/admin/class-activity-log.php:1194
 #, php-format
 msgid "Renewal reminder sent to %1$s (membership ends %2$s)"
 msgstr ""
 
 #. translators: 1: a year; 2: statements sent so far; 3: statements in the send; 4: why automatic emails are paused.
-#: includes/admin/class-activity-log.php:1183
+#: includes/admin/class-activity-log.php:1201
 #, php-format
 msgid "Sending the %1$d statements paused after %2$d of %3$d. %4$s"
 msgstr ""
 
 #. translators: 1: number of renewal reminders; 2: why automatic emails are paused.
-#: includes/admin/class-activity-log.php:1192
+#: includes/admin/class-activity-log.php:1210
 #, php-format
 msgid "Renewal reminders paused: %1$d was due. %2$s"
 msgid_plural "Renewal reminders paused: %1$d were due. %2$s"
@@ -1147,136 +1150,142 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the site's address.
-#: includes/admin/class-activity-log.php:1199
+#: includes/admin/class-activity-log.php:1217
 #, php-format
 msgid "Confirmed as the live site: automatic emails go from %s"
 msgstr ""
 
 #. translators: %s: donor's name.
-#: includes/admin/class-activity-log.php:1204
+#: includes/admin/class-activity-log.php:1222
 #, php-format
 msgid "Membership for %s set not to expire"
 msgstr ""
 
 #. translators: 1: donor's name; 2: new end date.
-#: includes/admin/class-activity-log.php:1207
+#: includes/admin/class-activity-log.php:1225
 #, php-format
 msgid "Membership for %1$s extended to %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: the ID of the membership that replaced it; 3: its membership level.
-#: includes/admin/class-activity-log.php:1211
+#: includes/admin/class-activity-log.php:1229
 #, php-format
 msgid "%1$s's membership ended: replaced by their newer one, #%2$d (%3$s)"
 msgstr ""
 
+#. translators: 1: donor's name; 2: the level chosen, such as "Patron Membership"; 3: the level it was recorded at.
+#: includes/admin/class-activity-log.php:1233
+#, php-format
+msgid "%1$s's membership recorded at the level chosen: %2$s, not %3$s"
+msgstr ""
+
 #. translators: 1: donor's name; 2: the ID of the membership that had replaced it.
-#: includes/admin/class-activity-log.php:1215
+#: includes/admin/class-activity-log.php:1237
 #, php-format
 msgid "%1$s's membership is current again: #%2$d, which replaced it, no longer counts"
 msgstr ""
 
 #. translators: 1: donor's name; 2: cancellation reason.
-#: includes/admin/class-activity-log.php:1220
+#: includes/admin/class-activity-log.php:1242
 #, php-format
 msgid "%1$s cancelled membership: %2$s"
 msgstr ""
 
 #. translators: %s: donor's name.
-#: includes/admin/class-activity-log.php:1223
+#: includes/admin/class-activity-log.php:1245
 #, php-format
 msgid "%s cancelled membership"
 msgstr ""
 
 #. translators: 1: the name the memorial honours; 2: family member's email address.
-#: includes/admin/class-activity-log.php:1227
+#: includes/admin/class-activity-log.php:1249
 #, php-format
 msgid "Family notification sent for memorial of %1$s to %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1233
+#: includes/admin/class-activity-log.php:1255
 #, php-format
 msgid "Order #%3$d moved to the trash: %1$s's gift of %2$s no longer counts"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1236
+#: includes/admin/class-activity-log.php:1258
 #, php-format
 msgid "Order #%3$d deleted: %1$s's gift of %2$s no longer counts"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1239
+#: includes/admin/class-activity-log.php:1261
 #, php-format
 msgid "Order #%3$d no longer exists: %1$s's gift of %2$s no longer counts"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1242
+#: includes/admin/class-activity-log.php:1264
 #, php-format
 msgid "Refunded: %1$s's gift of %2$s (order #%3$d)"
 msgstr ""
 
 #. translators: 1: amount refunded; 2: donor's name; 3: gift amount; 4: order number.
-#: includes/admin/class-activity-log.php:1246
+#: includes/admin/class-activity-log.php:1268
 #, php-format
 msgid "Partly refunded: %1$s of %2$s's gift of %3$s (order #%4$d)"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1251
+#: includes/admin/class-activity-log.php:1273
 #, php-format
 msgid "Order #%3$d restored from the trash: %1$s's gift of %2$s counts again"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1254
+#: includes/admin/class-activity-log.php:1276
 #, php-format
 msgid "Refund undone: %1$s's gift of %2$s counts again (order #%3$d)"
 msgstr ""
 
 #. translators: %s: event type identifier.
-#: includes/admin/class-activity-log.php:1266
+#: includes/admin/class-activity-log.php:1288
 #, php-format
 msgid "Event: %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1278
+#: includes/admin/class-activity-log.php:1300
 msgid "CSV import"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1279
+#: includes/admin/class-activity-log.php:1301
 msgid "Legacy memorial import"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1280
+#: includes/admin/class-activity-log.php:1302
 #: includes/admin/class-legacy-sync-page.php:73
 #: includes/admin/class-legacy-sync-page.php:150
 msgid "Legacy Order Sync"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1282
-#: includes/admin/class-activity-log.php:2179
+#: includes/admin/class-activity-log.php:1304
+#: includes/admin/class-activity-log.php:2208
 msgid "Import"
 msgstr ""
 
 #. translators: 1: kind of import (e.g. CSV import); 2: file name.
-#: includes/admin/class-activity-log.php:1287
+#: includes/admin/class-activity-log.php:1309
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
 #. translators: %s: the import, e.g. "CSV import of donations.csv".
 #. translators: %s: tool name, e.g. Purge.
-#: includes/admin/class-activity-log.php:1292
-#: includes/admin/class-activity-log.php:1746
+#: includes/admin/class-activity-log.php:1314
+#: includes/admin/class-activity-log.php:1769
 #, php-format
 msgid "%s started and has not finished"
 msgstr ""
 
 #. translators: %d: number of rows in the file.
-#: includes/admin/class-activity-log.php:1299
+#: includes/admin/class-activity-log.php:1321
 #, php-format
 msgid "%d row"
 msgid_plural "%d rows"
@@ -1284,7 +1293,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of orders read.
-#: includes/admin/class-activity-log.php:1301
+#: includes/admin/class-activity-log.php:1323
 #, php-format
 msgid "%d order"
 msgid_plural "%d orders"
@@ -1292,7 +1301,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records created.
-#: includes/admin/class-activity-log.php:1303
+#: includes/admin/class-activity-log.php:1325
 #, php-format
 msgid "%d created"
 msgid_plural "%d created"
@@ -1300,7 +1309,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records updated.
-#: includes/admin/class-activity-log.php:1305
+#: includes/admin/class-activity-log.php:1327
 #, php-format
 msgid "%d updated"
 msgid_plural "%d updated"
@@ -1308,7 +1317,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows skipped.
-#: includes/admin/class-activity-log.php:1307
+#: includes/admin/class-activity-log.php:1329
 #, php-format
 msgid "%d skipped"
 msgid_plural "%d skipped"
@@ -1316,7 +1325,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of duplicate rows.
-#: includes/admin/class-activity-log.php:1309
+#: includes/admin/class-activity-log.php:1331
 #, php-format
 msgid "%d duplicate"
 msgid_plural "%d duplicates"
@@ -1324,7 +1333,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows or orders that failed.
-#: includes/admin/class-activity-log.php:1311
+#: includes/admin/class-activity-log.php:1333
 #, php-format
 msgid "%d failed"
 msgid_plural "%d failed"
@@ -1332,7 +1341,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donations created.
-#: includes/admin/class-activity-log.php:1313
+#: includes/admin/class-activity-log.php:1335
 #, php-format
 msgid "%d donation"
 msgid_plural "%d donations"
@@ -1340,7 +1349,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships created.
-#: includes/admin/class-activity-log.php:1315
+#: includes/admin/class-activity-log.php:1337
 #, php-format
 msgid "%d membership"
 msgid_plural "%d memberships"
@@ -1348,7 +1357,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donors created.
-#: includes/admin/class-activity-log.php:1319
+#: includes/admin/class-activity-log.php:1341
 #, php-format
 msgid "%d new donor"
 msgid_plural "%d new donors"
@@ -1356,97 +1365,97 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: the import, e.g. "CSV import of donations.csv"; 2: its counts, e.g. "120 rows, 100 created, 20 skipped".
-#: includes/admin/class-activity-log.php:1331
+#: includes/admin/class-activity-log.php:1353
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s: the import, e.g. "CSV import of donations.csv".
-#: includes/admin/class-activity-log.php:1334
+#: includes/admin/class-activity-log.php:1356
 #, php-format
 msgid "%s finished with nothing to do"
 msgstr ""
 
 #. translators: %d: number of activity log entries deleted.
-#: includes/admin/class-activity-log.php:1412
+#: includes/admin/class-activity-log.php:1434
 #, php-format
 msgid "Deleted %d entry. The deletion is recorded in the log."
 msgid_plural "Deleted %d entries. The deletion is recorded in the log."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1423
+#: includes/admin/class-activity-log.php:1445
 msgid "All Categories"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1432
+#: includes/admin/class-activity-log.php:1454
 #: includes/admin/class-reports.php:192
 #: assets/js/admin-import-export.js:1013
 #: blocks/donor-stats/edit.js:36
 msgid "All Time"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1433
+#: includes/admin/class-activity-log.php:1455
 #: includes/admin/class-dashboard-widget.php:133
 #: includes/admin/class-dashboard-widget.php:255
 #: includes/admin/class-reports.php:174
 msgid "Today"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1434
+#: includes/admin/class-activity-log.php:1456
 msgid "Last 7 Days"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1435
+#: includes/admin/class-activity-log.php:1457
 msgid "Last 30 Days"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1439
+#: includes/admin/class-activity-log.php:1461
 msgid "All Sources"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1452
+#: includes/admin/class-activity-log.php:1474
 msgid "Search..."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1454
+#: includes/admin/class-activity-log.php:1476
 #: includes/admin/class-reports.php:217
 msgid "Filter"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1474
+#: includes/admin/class-activity-log.php:1496
 #: includes/admin/class-reports.php:222
 #: assets/js/admin-import-export.js:99
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1486
+#: includes/admin/class-activity-log.php:1508
 msgid "today"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1487
+#: includes/admin/class-activity-log.php:1509
 msgid "this week"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1488
+#: includes/admin/class-activity-log.php:1510
 msgid "total"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1490
+#: includes/admin/class-activity-log.php:1512
 msgid "Showing one import's entries."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1490
-#: includes/admin/class-activity-log.php:1513
+#: includes/admin/class-activity-log.php:1512
+#: includes/admin/class-activity-log.php:1535
 msgid "Show all activity"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1492
+#: includes/admin/class-activity-log.php:1514
 msgid "Delete this import's entries? Its own entry stays, and the deletion is recorded."
 msgstr ""
 
 #. translators: %d: number of entries.
-#: includes/admin/class-activity-log.php:1500
+#: includes/admin/class-activity-log.php:1522
 #, php-format
 msgid "Delete its %d entry"
 msgid_plural "Delete its %d entries"
@@ -1454,59 +1463,59 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: record type, e.g. Membership; 2: its ID.
-#: includes/admin/class-activity-log.php:1511
+#: includes/admin/class-activity-log.php:1533
 #, php-format
 msgid "Showing the history of %1$s #%2$d."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1522
+#: includes/admin/class-activity-log.php:1544
 msgid "No activity logged yet."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1528
+#: includes/admin/class-activity-log.php:1550
 msgid "Time"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1529
-#: includes/admin/class-activity-log.php:2127
+#: includes/admin/class-activity-log.php:1551
+#: includes/admin/class-activity-log.php:2156
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1530
-#: includes/admin/class-activity-log.php:2129
+#: includes/admin/class-activity-log.php:1552
+#: includes/admin/class-activity-log.php:2158
 #: includes/admin/class-privacy.php:190
 msgid "Activity"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1531
-#: includes/admin/class-activity-log.php:2128
+#: includes/admin/class-activity-log.php:1553
+#: includes/admin/class-activity-log.php:2157
 #: includes/admin/class-privacy.php:191
 msgid "Source"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1532
-#: includes/admin/class-activity-log.php:2132
+#: includes/admin/class-activity-log.php:1554
+#: includes/admin/class-activity-log.php:2161
 msgid "User"
 msgstr ""
 
 #. translators: %s: the import or tool run the entry belongs to.
-#: includes/admin/class-activity-log.php:1563
-#: includes/admin/class-activity-log.php:2066
+#: includes/admin/class-activity-log.php:1585
+#: includes/admin/class-activity-log.php:2095
 #, php-format
 msgid "Part of: %s"
 msgstr ""
 
 #. translators: %d: number of log entries the import wrote.
-#: includes/admin/class-activity-log.php:1572
+#: includes/admin/class-activity-log.php:1594
 #, php-format
 msgid "View its %d entry"
 msgid_plural "View its %d entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1584
-#: includes/admin/class-activity-log.php:2090
-#: includes/admin/class-list-columns.php:449
+#: includes/admin/class-activity-log.php:1606
+#: includes/admin/class-activity-log.php:2119
+#: includes/admin/class-list-columns.php:450
 #: includes/admin/class-reports.php:414
 #: includes/admin/class-reports.php:575
 #: includes/admin/class-reports.php:698
@@ -1514,169 +1523,174 @@ msgstr[1] ""
 msgid "Unknown"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1586
-#: includes/admin/class-activity-log.php:2087
+#: includes/admin/class-activity-log.php:1608
+#: includes/admin/class-activity-log.php:2116
 msgid "System"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1627
+#: includes/admin/class-activity-log.php:1649
 msgid "(empty)"
 msgstr ""
 
 #. translators: 1: field name; 2: old value; 3: new value.
-#: includes/admin/class-activity-log.php:1637
+#: includes/admin/class-activity-log.php:1659
 #, php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1649
+#: includes/admin/class-activity-log.php:1671
 msgid "Membership tiers"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1650
+#: includes/admin/class-activity-log.php:1672
 msgid "Pet species"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1651
+#: includes/admin/class-activity-log.php:1673
 msgid "Donor levels"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1666
+#: includes/admin/class-activity-log.php:1688
 #, php-format
 msgid "added %s"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1670
+#: includes/admin/class-activity-log.php:1692
 #, php-format
 msgid "retired %s"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1674
+#: includes/admin/class-activity-log.php:1696
 #, php-format
 msgid "restored %s"
 msgstr ""
 
 #. translators: 1: old fund name; 2: new fund name.
-#: includes/admin/class-activity-log.php:1678
+#: includes/admin/class-activity-log.php:1700
 #, php-format
 msgid "renamed %1$s to %2$s"
 msgstr ""
 
 #. translators: %s: the changes, e.g. "added Medical Care; retired General Fund".
-#: includes/admin/class-activity-log.php:1681
+#: includes/admin/class-activity-log.php:1703
 #, php-format
 msgid "Funds changed: %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1691
+#: includes/admin/class-activity-log.php:1713
 #: includes/admin/class-list-columns.php:113
 #: includes/admin/class-reports.php:806
 msgid "Donation"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1693
+#: includes/admin/class-activity-log.php:1715
 #: includes/admin/class-list-columns.php:140
 #: includes/admin/class-memorial-quick-add.php:278
 msgid "Memorial"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donor.
-#: includes/admin/class-activity-log.php:1710
+#: includes/admin/class-activity-log.php:1732
 #, php-format
 msgid "%s deleted"
 msgstr ""
 
 #. translators: 1: record type, e.g. Donation; 2: amount; 3: donor's name.
-#: includes/admin/class-activity-log.php:1713
+#: includes/admin/class-activity-log.php:1735
 #, php-format
 msgid "%1$s deleted: %2$s from %3$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1728
+#: includes/admin/class-activity-log.php:1750
 msgid "Backfill & Repair"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1729
+#: includes/admin/class-activity-log.php:1751
 msgid "Purge"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1730
+#: includes/admin/class-activity-log.php:1752
 msgid "Recalculate donor totals"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1731
-#: includes/admin/class-data-integrity.php:443
+#: includes/admin/class-activity-log.php:1753
+#: includes/admin/class-data-integrity.php:471
 msgid "Reset Sync Flags"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1732
+#: includes/admin/class-activity-log.php:1754
 msgid "Repair merged records"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1733
-#: includes/admin/class-data-integrity.php:592
+#: includes/admin/class-activity-log.php:1755
+#: includes/admin/class-data-integrity.php:620
 msgid "Apply past refunds"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1734
-#: includes/admin/class-data-integrity.php:606
+#: includes/admin/class-activity-log.php:1756
+#: includes/admin/class-data-integrity.php:676
 msgid "Gifts whose order was deleted"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1735
+#: includes/admin/class-activity-log.php:1757
+#: includes/admin/class-data-integrity.php:635
+msgid "Memberships recorded at the wrong level"
+msgstr ""
+
+#: includes/admin/class-activity-log.php:1758
 msgid "Make memberships not expire"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1736
+#: includes/admin/class-activity-log.php:1759
 msgid "Match a refund"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1737
+#: includes/admin/class-activity-log.php:1760
 msgid "Product Sync repair"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1738
+#: includes/admin/class-activity-log.php:1761
 msgid "Reprocess order"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1739
+#: includes/admin/class-activity-log.php:1762
 #: includes/emails/class-reminder-opt-out.php:96
 msgid "Renewal reminders"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1740
+#: includes/admin/class-activity-log.php:1763
 msgid "Year-end giving statements"
 msgstr ""
 
 #. translators: 1: tool name; 2: error message.
-#: includes/admin/class-activity-log.php:1750
+#: includes/admin/class-activity-log.php:1773
 #, php-format
 msgid "%1$s failed: %2$s"
 msgstr ""
 
 #. translators: 1: number of fields filled in; 2: number of records checked.
-#: includes/admin/class-activity-log.php:1756
+#: includes/admin/class-activity-log.php:1779
 #, php-format
 msgid "Backfill & Repair: %1$d fields filled in across %2$d records"
 msgstr ""
 
 #. translators: 1: number of records; 2: record type, e.g. Memorial.
-#: includes/admin/class-activity-log.php:1759
+#: includes/admin/class-activity-log.php:1782
 #, php-format
 msgid "Purged %1$d records: %2$s"
 msgstr ""
 
 #. translators: 1: number of donors; 2: number whose totals changed.
-#: includes/admin/class-activity-log.php:1762
+#: includes/admin/class-activity-log.php:1785
 #, php-format
 msgid "Recalculated donor totals: %1$d donors, %2$d changed"
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/admin/class-activity-log.php:1765
+#: includes/admin/class-activity-log.php:1788
 #, php-format
 msgid "Reset Legacy Order Sync flags on %d order"
 msgid_plural "Reset Legacy Order Sync flags on %d orders"
@@ -1684,19 +1698,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of records repaired; 2: number that failed.
-#: includes/admin/class-activity-log.php:1768
+#: includes/admin/class-activity-log.php:1791
 #, php-format
 msgid "Repaired records Legacy Order Sync merged: %1$d repaired, %2$d failed"
 msgstr ""
 
 #. translators: 1: orders checked; 2: gifts changed; 3: refunds left to match.
-#: includes/admin/class-activity-log.php:1771
+#: includes/admin/class-activity-log.php:1794
 #, php-format
 msgid "Applied past refunds: %1$d orders checked, %2$d gifts changed, %3$d refunds to match"
 msgstr ""
 
 #. translators: %d: number of gifts.
-#: includes/admin/class-activity-log.php:1775
+#: includes/admin/class-activity-log.php:1798
 #, php-format
 msgid "Gifts whose order was deleted: %d no longer counts"
 msgid_plural "Gifts whose order was deleted: %d no longer count"
@@ -1704,7 +1718,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships.
-#: includes/admin/class-activity-log.php:1781
+#: includes/admin/class-activity-log.php:1804
+#, php-format
+msgid "Recorded %d membership at the level chosen on the form"
+msgid_plural "Recorded %d memberships at the level chosen on the form"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of memberships.
+#: includes/admin/class-activity-log.php:1810
 #, php-format
 msgid "Made %d current membership not expire"
 msgid_plural "Made %d current memberships not expire"
@@ -1712,74 +1734,74 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: refund ID; 2: order number; 3: record ID.
-#: includes/admin/class-activity-log.php:1787
+#: includes/admin/class-activity-log.php:1816
 #, php-format
 msgid "Refund #%1$d on order #%2$d matched to #%3$d"
 msgstr ""
 
 #. translators: 1: refund ID; 2: order number.
-#: includes/admin/class-activity-log.php:1790
+#: includes/admin/class-activity-log.php:1819
 #, php-format
 msgid "Refund #%1$d on order #%2$d marked as returning no gift"
 msgstr ""
 
 #. translators: 1: products repaired; 2: products skipped.
-#: includes/admin/class-activity-log.php:1793
+#: includes/admin/class-activity-log.php:1822
 #, php-format
 msgid "Product Sync repair: %1$d repaired, %2$d skipped"
 msgstr ""
 
 #. translators: 1: order number; 2: lines recorded now; 3: lines already recorded; 4: lines not recorded.
-#: includes/admin/class-activity-log.php:1796
+#: includes/admin/class-activity-log.php:1825
 #, php-format
 msgid "Reprocessed order #%1$d: %2$d recorded, %3$d already recorded, %4$d not recorded"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: the end date.
-#: includes/admin/class-activity-log.php:1802
+#: includes/admin/class-activity-log.php:1831
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s)"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: first end date; 5: last end date.
-#: includes/admin/class-activity-log.php:1805
+#: includes/admin/class-activity-log.php:1834
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s to %5$s)"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: the end date they share.
-#: includes/admin/class-activity-log.php:1808
+#: includes/admin/class-activity-log.php:1837
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped (memberships ending %3$s)"
 msgstr ""
 
 #. translators: 1: a year; 2: statements sent; 3: donors skipped; 4: statements that failed.
-#: includes/admin/class-activity-log.php:1811
+#: includes/admin/class-activity-log.php:1840
 #, php-format
 msgid "Year-end giving statements for %1$d: %2$d sent, %3$d skipped, %4$d failed"
 msgstr ""
 
 #. translators: %s: tool name.
-#: includes/admin/class-activity-log.php:1815
+#: includes/admin/class-activity-log.php:1844
 #, php-format
 msgid "%s finished"
 msgstr ""
 
 #. translators: %d: WooCommerce order number.
-#: includes/admin/class-activity-log.php:1961
+#: includes/admin/class-activity-log.php:1990
 #, php-format
 msgid "order #%d"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2030
+#: includes/admin/class-activity-log.php:2059
 msgid "History"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2052
+#: includes/admin/class-activity-log.php:2081
 msgid "No activity recorded for this record yet."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2066
+#: includes/admin/class-activity-log.php:2095
 #: includes/admin/class-reports.php:428
 #: includes/admin/class-reports.php:583
 #: includes/admin/class-reports.php:715
@@ -1787,20 +1809,21 @@ msgid "View"
 msgstr ""
 
 #. translators: %d: number of activity log entries.
-#: includes/admin/class-activity-log.php:2075
+#: includes/admin/class-activity-log.php:2104
 #, php-format
 msgid "View its %d entry in the Activity Log"
 msgid_plural "View all %d entries in the Activity Log"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:2099
-#: includes/admin/class-activity-log.php:2374
-#: includes/admin/class-data-integrity.php:87
-#: includes/admin/class-data-integrity.php:114
-#: includes/admin/class-data-integrity.php:152
-#: includes/admin/class-data-integrity.php:189
-#: includes/admin/class-data-integrity.php:218
+#: includes/admin/class-activity-log.php:2128
+#: includes/admin/class-activity-log.php:2403
+#: includes/admin/class-data-integrity.php:88
+#: includes/admin/class-data-integrity.php:115
+#: includes/admin/class-data-integrity.php:153
+#: includes/admin/class-data-integrity.php:190
+#: includes/admin/class-data-integrity.php:217
+#: includes/admin/class-data-integrity.php:246
 #: includes/admin/class-import-export-page.php:144
 #: includes/admin/class-import-export-page.php:170
 #: includes/admin/class-legacy-sync-page.php:146
@@ -1811,9 +1834,9 @@ msgstr[1] ""
 #: includes/admin/class-legacy-sync-page.php:406
 #: includes/admin/class-legacy-sync-page.php:417
 #: includes/admin/class-legacy-sync-page.php:449
-#: includes/admin/class-logo-moderation.php:489
-#: includes/admin/class-logo-moderation.php:523
-#: includes/admin/class-logo-moderation.php:584
+#: includes/admin/class-logo-moderation.php:487
+#: includes/admin/class-logo-moderation.php:521
+#: includes/admin/class-logo-moderation.php:582
 #: includes/admin/class-reports.php:1003
 #: includes/admin/import-export/class-import-ajax-handler.php:78
 #: includes/admin/import-export/class-import-ajax-handler.php:133
@@ -1827,7 +1850,7 @@ msgstr[1] ""
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2126
+#: includes/admin/class-activity-log.php:2155
 #: includes/admin/class-list-columns.php:118
 #: includes/admin/class-list-columns.php:145
 #: includes/admin/class-privacy.php:155
@@ -1847,76 +1870,77 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2130
-#: includes/admin/class-data-integrity.php:519
+#: includes/admin/class-activity-log.php:2159
+#: includes/admin/class-data-integrity.php:547
 msgid "Record"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2131
-#: includes/admin/class-data-integrity.php:491
-#: includes/admin/class-data-integrity.php:555
-#: includes/admin/class-data-integrity.php:612
+#: includes/admin/class-activity-log.php:2160
+#: includes/admin/class-data-integrity.php:519
+#: includes/admin/class-data-integrity.php:583
+#: includes/admin/class-data-integrity.php:641
+#: includes/admin/class-data-integrity.php:682
 #: includes/admin/class-privacy.php:161
 #: assets/js/admin-legacy-sync.js:194
 msgid "Order"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2133
+#: includes/admin/class-activity-log.php:2162
 msgid "Part of"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2134
+#: includes/admin/class-activity-log.php:2163
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2135
+#: includes/admin/class-activity-log.php:2164
 msgid "Data"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2176
+#: includes/admin/class-activity-log.php:2205
 msgid "Checkout"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2177
+#: includes/admin/class-activity-log.php:2206
 msgid "Payment webhook"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2178
-#: includes/admin/class-settings.php:631
+#: includes/admin/class-activity-log.php:2207
+#: includes/admin/class-settings.php:632
 msgid "Admin"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2180
+#: includes/admin/class-activity-log.php:2209
 msgid "Admin tool"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2181
+#: includes/admin/class-activity-log.php:2210
 msgid "Scheduled task"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2182
+#: includes/admin/class-activity-log.php:2211
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2183
+#: includes/admin/class-activity-log.php:2212
 msgid "REST API"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2184
+#: includes/admin/class-activity-log.php:2213
 #: includes/shelterkit/class-shelterkit-profile.php:99
 msgid "Website"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2228
-#: includes/admin/class-activity-log.php:2231
+#: includes/admin/class-activity-log.php:2257
+#: includes/admin/class-activity-log.php:2260
 msgid "Unknown Donor"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2396
+#: includes/admin/class-activity-log.php:2425
 msgid "That import was not found in the activity log."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2399
+#: includes/admin/class-activity-log.php:2428
 msgid "Only an import's entries can be deleted. A tool's entries are the record of what an admin did."
 msgstr ""
 
@@ -2046,7 +2070,7 @@ msgstr ""
 #: includes/admin/class-reports.php:413
 #: includes/admin/class-reports.php:697
 #: includes/admin/class-reports.php:1104
-#: includes/woocommerce/class-cart-handler.php:592
+#: includes/woocommerce/class-cart-handler.php:625
 #: assets/js/memorial-panel.js:395
 msgid "Anonymous"
 msgstr ""
@@ -2060,21 +2084,16 @@ msgstr ""
 msgid "donated"
 msgstr ""
 
-#. translators: 1: donor name 2: tier label
-#: includes/admin/class-dashboard-widget.php:395
-msgid "joined as"
-msgstr ""
-
-#: includes/admin/class-dashboard-widget.php:402
+#: includes/admin/class-dashboard-widget.php:406
 msgid "someone special"
 msgstr ""
 
 #. translators: %s: honoree name
-#: includes/admin/class-dashboard-widget.php:406
+#: includes/admin/class-dashboard-widget.php:410
 msgid "Memorial for"
 msgstr ""
 
-#: includes/admin/class-dashboard-widget.php:449
+#: includes/admin/class-dashboard-widget.php:453
 #: includes/admin/class-list-columns.php:158
 #: includes/admin/class-reports.php:151
 #: templates/emails/donor-annual-summary.php:58
@@ -2086,45 +2105,46 @@ msgstr ""
 msgid "Donations"
 msgstr ""
 
-#: includes/admin/class-dashboard-widget.php:450
+#: includes/admin/class-dashboard-widget.php:454
 msgid "Transactions"
 msgstr ""
 
-#: includes/admin/class-dashboard-widget.php:452
+#: includes/admin/class-dashboard-widget.php:456
 msgid "New Members"
 msgstr ""
 
 #. translators: %d: number of order lines given their own record.
-#: includes/admin/class-data-integrity.php:100
+#: includes/admin/class-data-integrity.php:101
 #, php-format
 msgid "Repaired %d merged record."
 msgid_plural "Repaired %d merged records."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-data-integrity.php:123
+#: includes/admin/class-data-integrity.php:124
 msgid "That order or refund was not found."
 msgstr ""
 
 #. translators: 1: record ID; 2: order number.
-#: includes/admin/class-data-integrity.php:136
+#: includes/admin/class-data-integrity.php:137
 #, php-format
 msgid "Refund applied to #%1$d on order #%2$s."
 msgstr ""
 
 #. translators: %s: order number.
-#: includes/admin/class-data-integrity.php:139
+#: includes/admin/class-data-integrity.php:140
 #, php-format
 msgid "Refund on order #%s marked as not returning a gift."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:155
-#: includes/admin/class-data-integrity.php:192
+#: includes/admin/class-data-integrity.php:156
+#: includes/admin/class-data-integrity.php:193
+#: includes/admin/class-data-integrity.php:220
 msgid "WooCommerce is not active."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/admin/class-data-integrity.php:164
+#: includes/admin/class-data-integrity.php:165
 #, php-format
 msgid "Checked %d refunded, cancelled or trashed order with gifts."
 msgid_plural "Checked %d refunded, cancelled or trashed orders with gifts."
@@ -2132,7 +2152,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donations, memberships and memorials.
-#: includes/admin/class-data-integrity.php:168
+#: includes/admin/class-data-integrity.php:169
 #, php-format
 msgid "%d gift changed."
 msgid_plural "%d gifts changed."
@@ -2140,7 +2160,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of refunds.
-#: includes/admin/class-data-integrity.php:174
+#: includes/admin/class-data-integrity.php:175
 #, php-format
 msgid "%d refund needs you to choose its gift below."
 msgid_plural "%d refunds need you to choose their gift below."
@@ -2148,253 +2168,289 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donations, memberships and memorials.
-#: includes/admin/class-data-integrity.php:202
+#: includes/admin/class-data-integrity.php:203
 #, php-format
 msgid "%d gift no longer counts."
 msgid_plural "%d gifts no longer count."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %d: number of memberships.
+#: includes/admin/class-data-integrity.php:230
+#, php-format
+msgid "%d membership is now recorded at the level chosen."
+msgid_plural "%d memberships are now recorded at the level chosen."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %d: number of WooCommerce orders.
-#: includes/admin/class-data-integrity.php:229
+#: includes/admin/class-data-integrity.php:257
 #, php-format
 msgid "Sync flags reset on %d order. Run Legacy Order Sync to process it again."
 msgid_plural "Sync flags reset on %d orders. Run Legacy Order Sync to process them again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-data-integrity.php:246
-#: includes/admin/class-data-integrity.php:247
-#: includes/admin/class-data-integrity.php:297
+#: includes/admin/class-data-integrity.php:274
+#: includes/admin/class-data-integrity.php:275
+#: includes/admin/class-data-integrity.php:325
 msgid "Data Tools"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:274
+#: includes/admin/class-data-integrity.php:302
 msgid "Scanning…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:275
+#: includes/admin/class-data-integrity.php:303
 msgid "Backfilling…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:276
+#: includes/admin/class-data-integrity.php:304
 msgid "Deleting…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:277
+#: includes/admin/class-data-integrity.php:305
 msgid "Recalculating…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:278
+#: includes/admin/class-data-integrity.php:306
 msgid "Complete!"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:279
+#: includes/admin/class-data-integrity.php:307
 msgid "Type the post type slug to confirm:"
 msgstr ""
 
 #. translators: %s: record type label.
-#: includes/admin/class-data-integrity.php:281
+#: includes/admin/class-data-integrity.php:309
 #, php-format
 msgid "This will permanently delete ALL %s records. This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:282
+#: includes/admin/class-data-integrity.php:310
 msgid "All records look good — no missing fields found."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:300
+#: includes/admin/class-data-integrity.php:328
 msgid "Backfill &amp; Repair"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:301
-#: includes/admin/class-data-integrity.php:377
+#: includes/admin/class-data-integrity.php:329
+#: includes/admin/class-data-integrity.php:405
 msgid "Purge Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:302
+#: includes/admin/class-data-integrity.php:330
 msgid "Recalculate"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:303
+#: includes/admin/class-data-integrity.php:331
 msgid "Order Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:341
+#: includes/admin/class-data-integrity.php:369
 msgid "Backfill Missing Fields"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:344
+#: includes/admin/class-data-integrity.php:372
 msgid "Scans all records and reports missing or empty meta fields based on the entity schema. You can then backfill defaults, denormalized fields, and taxonomy terms in batches."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:353
+#: includes/admin/class-data-integrity.php:381
 msgid "Scan All Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:361
+#: includes/admin/class-data-integrity.php:389
 msgid "Backfill All Issues"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:364
+#: includes/admin/class-data-integrity.php:392
 msgid "Fills in missing defaults, display names, and taxonomy terms. Does not overwrite existing values."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:381
+#: includes/admin/class-data-integrity.php:409
 msgid "Warning:"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:383
+#: includes/admin/class-data-integrity.php:411
 msgid "This permanently deletes posts and their meta. Use this to start fresh before re-running Legacy Order Sync or CSV imports. WooCommerce orders and donor records are not affected unless you explicitly choose them."
 msgstr ""
 
 #. translators: %s: post type slug
-#: includes/admin/class-data-integrity.php:405
+#: includes/admin/class-data-integrity.php:433
 #, php-format
 msgid "Post type: %s"
 msgstr ""
 
 #. translators: %s: record type label
-#: includes/admin/class-data-integrity.php:421
+#: includes/admin/class-data-integrity.php:449
 #, php-format
 msgid "Delete All %s"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:432
+#: includes/admin/class-data-integrity.php:460
 msgid "Reset Legacy Sync Flags"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:435
+#: includes/admin/class-data-integrity.php:463
 msgid "Clears the \"_skdon_legacy_synced\" flag on all WooCommerce orders so they can be re-processed by the Legacy Order Sync tool. Does NOT delete any records."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:458
+#: includes/admin/class-data-integrity.php:486
 msgid "Recalculate Donor Stats"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:461
+#: includes/admin/class-data-integrity.php:489
 msgid "Recalculates lifetime_giving for every donor by summing their donations, memorials, and memberships. Use this after bulk imports or if stats look incorrect."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:469
+#: includes/admin/class-data-integrity.php:497
 msgid "Recalculate All Donors"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:485
+#: includes/admin/class-data-integrity.php:513
 msgid "Orders with lines that weren't recorded"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:486
+#: includes/admin/class-data-integrity.php:514
 msgid "A paid line from one of the plugin's products that produced no donation, membership or memorial. Fix the cause shown, then use Reprocess on the order: lines already recorded are skipped."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:488
-#: includes/admin/class-data-integrity.php:552
-#: includes/admin/class-data-integrity.php:609
+#: includes/admin/class-data-integrity.php:516
+#: includes/admin/class-data-integrity.php:580
+#: includes/admin/class-data-integrity.php:638
+#: includes/admin/class-data-integrity.php:679
 msgid "None."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:491
+#: includes/admin/class-data-integrity.php:519
 msgid "Lines not recorded"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:491
+#: includes/admin/class-data-integrity.php:519
 msgid "Reason"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:513
+#: includes/admin/class-data-integrity.php:541
 msgid "Records merged by Legacy Order Sync"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:514
+#: includes/admin/class-data-integrity.php:542
 msgid "Before this release, an order with two lines of the same kind (an individual and a business membership, say) had its second line overwrite the record its first line created. Repair restores each record to the line that created it and gives the other line its own record. No donor is emailed."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:516
+#: includes/admin/class-data-integrity.php:544
 msgid "None found."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:519
+#: includes/admin/class-data-integrity.php:547
 msgid "Belongs to"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:519
+#: includes/admin/class-data-integrity.php:547
 msgid "Overwritten by"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:530
+#: includes/admin/class-data-integrity.php:558
 msgid "Repair"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:549
+#: includes/admin/class-data-integrity.php:577
 msgid "Refunds to match to a gift"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:550
+#: includes/admin/class-data-integrity.php:578
 msgid "A refund that names no order lines, on an order with more than one, could have returned any of them. Choose the gift it returned, or \"Not a gift\" if it returned shipping or another product. Until then, every gift on the order counts in full."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:555
+#: includes/admin/class-data-integrity.php:583
 msgid "Refund"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:555
-#: includes/admin/class-data-integrity.php:575
+#: includes/admin/class-data-integrity.php:583
+#: includes/admin/class-data-integrity.php:603
 msgid "Gift it returned"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:579
+#: includes/admin/class-data-integrity.php:607
 msgid "Not a gift (shipping, another product)"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:582
+#: includes/admin/class-data-integrity.php:610
 #: includes/admin/class-logo-moderation.php:229
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:590
+#: includes/admin/class-data-integrity.php:618
 msgid "Refunds made before this update"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:591
+#: includes/admin/class-data-integrity.php:619
 msgid "A refunded or cancelled order, and until 4.2.0 an order in the trash, used to leave its gifts counting in full. This applies the same rules to every order with a refund, or a cancelled, refunded or trashed status. Running it again changes nothing."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:607
-msgid "These gifts count in every total, but their WooCommerce order no longer exists. Until 4.2.0, deleting an order left its gifts counting; now it stops them. If the orders were deleted because they were not real gifts, such as test or fraudulent orders, stop counting these. If your orders were removed for another reason, leave them as they are."
+#: includes/admin/class-data-integrity.php:636
+msgid "Until 4.2.0, a membership bought with the Membership Form was recorded at the first level, whatever level the member chose and paid for, and its welcome email, the Members Wall and the reports named that level. The level chosen is on the order. If you changed any of these levels by hand since, leave them as they are."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:612
-#: includes/admin/class-data-integrity.php:648
-#: includes/admin/class-memorial-quick-add.php:280
-msgid "Gift"
+#: includes/admin/class-data-integrity.php:641
+#: includes/admin/class-list-columns.php:127
+#: includes/admin/class-membership-quick-add.php:81
+#: includes/admin/class-reports.php:558
+#: includes/admin/class-reports.php:1186
+#: includes/admin/class-reports.php:1371
+msgid "Member"
 msgstr ""
 
+#: includes/admin/class-data-integrity.php:641
+msgid "Recorded as"
+msgstr ""
+
+#: includes/admin/class-data-integrity.php:641
+msgid "Chosen on the order"
+msgstr ""
+
+#. translators: %d: number of memberships not listed.
 #. translators: %d: number of gifts not listed.
-#: includes/admin/class-data-integrity.php:627
+#: includes/admin/class-data-integrity.php:658
+#: includes/admin/class-data-integrity.php:697
 #, php-format
 msgid "And %d more."
 msgid_plural "And %d more."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-data-integrity.php:631
+#: includes/admin/class-data-integrity.php:662
+msgid "Record them at the level chosen"
+msgstr ""
+
+#: includes/admin/class-data-integrity.php:677
+msgid "These gifts count in every total, but their WooCommerce order no longer exists. Until 4.2.0, deleting an order left its gifts counting; now it stops them. If the orders were deleted because they were not real gifts, such as test or fraudulent orders, stop counting these. If your orders were removed for another reason, leave them as they are."
+msgstr ""
+
+#: includes/admin/class-data-integrity.php:682
+#: includes/admin/class-data-integrity.php:718
+#: includes/admin/class-memorial-quick-add.php:280
+msgid "Gift"
+msgstr ""
+
+#: includes/admin/class-data-integrity.php:701
 msgid "Stop counting these gifts"
 msgstr ""
 
 #. translators: 1: record type (Donation, Membership, Memorial); 2: record ID; 3: formatted amount.
-#: includes/admin/class-data-integrity.php:647
+#: includes/admin/class-data-integrity.php:717
 #, php-format
 msgid "%1$s #%2$d: %3$s"
 msgstr ""
 
 #. translators: 1: order number; 2: order line name.
-#: includes/admin/class-data-integrity.php:666
+#: includes/admin/class-data-integrity.php:736
 #, php-format
 msgid "Order #%1$s: %2$s"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:1327
+#: includes/admin/class-data-integrity.php:1397
 msgid "Confirmation does not match. Type the exact post type slug."
 msgstr ""
 
@@ -2632,7 +2688,7 @@ msgstr ""
 #: includes/admin/class-reports.php:402
 #: includes/admin/class-reports.php:1102
 #: includes/admin/class-reports.php:1348
-#: includes/woocommerce/class-cart-handler.php:516
+#: includes/woocommerce/class-cart-handler.php:549
 #: templates/emails/donation-receipt.php:53
 #: templates/myaccount/giving-history.php:54
 msgid "Allocation"
@@ -2642,21 +2698,13 @@ msgstr ""
 #: includes/admin/class-reports.php:403
 #: includes/admin/class-reports.php:766
 #: includes/admin/class-reports.php:1103
-#: includes/woocommerce/class-cart-handler.php:526
+#: includes/woocommerce/class-cart-handler.php:559
 #: assets/js/admin-import-export.js:1126
 #: blocks/campaign-card/edit.js:24
 #: blocks/campaign-progress/edit.js:16
 #: blocks/donation-form/edit.js:91
 #: blocks/membership-form/edit.js:84
 msgid "Campaign"
-msgstr ""
-
-#: includes/admin/class-list-columns.php:127
-#: includes/admin/class-membership-quick-add.php:81
-#: includes/admin/class-reports.php:558
-#: includes/admin/class-reports.php:1186
-#: includes/admin/class-reports.php:1371
-msgid "Member"
 msgstr ""
 
 #: includes/admin/class-list-columns.php:128
@@ -2689,7 +2737,7 @@ msgstr ""
 #: includes/admin/class-reports.php:771
 #: includes/admin/class-reports.php:1192
 #: includes/admin/class-reports.php:1377
-#: includes/admin/class-settings.php:1049
+#: includes/admin/class-settings.php:1059
 #: assets/js/admin-import-export.js:195
 #: assets/js/admin-legacy-sync.js:199
 msgid "Status"
@@ -2726,7 +2774,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1246
 #: includes/admin/class-reports.php:1346
 #: includes/admin/class-reports.php:1372
-#: includes/admin/class-settings.php:644
+#: includes/admin/class-settings.php:645
 #: includes/shelterkit/class-shelterkit-profile.php:98
 msgid "Email"
 msgstr ""
@@ -2737,23 +2785,23 @@ msgid "Level"
 msgstr ""
 
 #. translators: %s: a membership's price.
-#: includes/admin/class-list-columns.php:319
+#: includes/admin/class-list-columns.php:320
 #, php-format
 msgid "%s/year"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:332
+#: includes/admin/class-list-columns.php:333
 #: includes/admin/class-quick-actions.php:737
 msgid "Family"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:343
+#: includes/admin/class-list-columns.php:344
 #: includes/admin/class-menu.php:137
 #: includes/admin/class-reports.php:485
 msgid "Expiring Soon"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:345
+#: includes/admin/class-list-columns.php:346
 #: includes/admin/class-quick-actions.php:729
 #: includes/admin/class-reports.php:504
 #: includes/admin/class-reports.php:580
@@ -2764,11 +2812,11 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:349
+#: includes/admin/class-list-columns.php:350
 msgid "Replaced"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:351
+#: includes/admin/class-list-columns.php:352
 #: includes/admin/class-quick-actions.php:731
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:1227
@@ -2777,87 +2825,87 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:376
+#: includes/admin/class-list-columns.php:377
 msgid "No Logo"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:379
+#: includes/admin/class-list-columns.php:380
 msgid "Pending Review"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:380
+#: includes/admin/class-list-columns.php:381
 #: includes/admin/class-logo-moderation.php:203
 #: includes/admin/class-logo-moderation.php:312
 msgid "Approved"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:381
+#: includes/admin/class-list-columns.php:382
 #: includes/admin/class-logo-moderation.php:162
 #: includes/admin/class-logo-moderation.php:210
 #: includes/admin/class-logo-moderation.php:316
 msgid "Rejected"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:398
+#: includes/admin/class-list-columns.php:399
 msgid "Review"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:481
+#: includes/admin/class-list-columns.php:482
 #: includes/admin/class-quick-actions.php:762
 msgid "Not Requested"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:483
+#: includes/admin/class-list-columns.php:484
 #: includes/admin/class-quick-actions.php:761
 msgid "Sent"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:486
+#: includes/admin/class-list-columns.php:487
 #: includes/admin/class-logo-moderation.php:196
 #: includes/admin/class-quick-actions.php:760
 #: includes/admin/class-reports.php:703
 msgid "Pending"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:517
+#: includes/admin/class-list-columns.php:518
 #: includes/admin/class-quick-actions.php:797
 msgid "New"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:554
+#: includes/admin/class-list-columns.php:555
 #: includes/admin/class-quick-add.php:887
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:686
+#: includes/admin/class-list-columns.php:687
 msgid "View Receipt"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:696
+#: includes/admin/class-list-columns.php:697
 #: includes/admin/class-meta-boxes.php:270
 msgid "View Order"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:710
+#: includes/admin/class-list-columns.php:711
 msgid "Send Reminder"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:723
+#: includes/admin/class-list-columns.php:724
 #: includes/admin/class-quick-actions.php:468
 msgid "Extend 30 Days"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:731
+#: includes/admin/class-list-columns.php:732
 msgid "View Tribute"
 msgstr ""
 
-#: includes/admin/class-list-columns.php:746
+#: includes/admin/class-list-columns.php:747
 #: assets/js/memorial-panel.js:414
 msgid "Notify Family"
 msgstr ""
 
 #. translators: %d: the year the giving statement covers.
-#: includes/admin/class-list-columns.php:759
+#: includes/admin/class-list-columns.php:760
 #, php-format
 msgid "Send %d Statement"
 msgstr ""
@@ -2946,22 +2994,22 @@ msgid "Select a reason..."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:340
-#: includes/admin/class-logo-moderation.php:542
+#: includes/admin/class-logo-moderation.php:540
 msgid "Inappropriate content"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:341
-#: includes/admin/class-logo-moderation.php:543
+#: includes/admin/class-logo-moderation.php:541
 msgid "Low image quality"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:342
-#: includes/admin/class-logo-moderation.php:544
+#: includes/admin/class-logo-moderation.php:542
 msgid "Wrong format or dimensions"
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:343
-#: includes/admin/class-logo-moderation.php:545
+#: includes/admin/class-logo-moderation.php:543
 msgid "Copyright concerns"
 msgstr ""
 
@@ -2979,34 +3027,34 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:434
+#: includes/admin/class-logo-moderation.php:432
 msgid "Unnamed Business"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:494
-#: includes/admin/class-logo-moderation.php:533
+#: includes/admin/class-logo-moderation.php:492
+#: includes/admin/class-logo-moderation.php:531
 msgid "Invalid membership ID."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:510
+#: includes/admin/class-logo-moderation.php:508
 msgid "Logo approved successfully."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:537
+#: includes/admin/class-logo-moderation.php:535
 msgid "Please select a rejection reason."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:546
+#: includes/admin/class-logo-moderation.php:544
 #: assets/js/memorial-panel.js:157
 msgid "Other"
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:571
+#: includes/admin/class-logo-moderation.php:569
 msgid "Logo rejected."
 msgstr ""
 
-#: includes/admin/class-logo-moderation.php:610
-#: includes/admin/class-logo-moderation.php:617
+#: includes/admin/class-logo-moderation.php:608
+#: includes/admin/class-logo-moderation.php:615
 msgid "Bulk rejection"
 msgstr ""
 
@@ -3358,7 +3406,7 @@ msgid "View Memorials"
 msgstr ""
 
 #: includes/admin/class-meta-boxes.php:198
-#: includes/admin/class-settings.php:320
+#: includes/admin/class-settings.php:321
 #: assets/js/memorial-panel.js:151
 msgid "— Select —"
 msgstr ""
@@ -3449,44 +3497,44 @@ msgid "ShelterKit Donations keeps donor and gift records as financial records. T
 msgstr ""
 
 #. translators: 1: error count, 2: warning count, 3: info count
-#: includes/admin/class-product-sync-checker.php:106
+#: includes/admin/class-product-sync-checker.php:107
 #, php-format
 msgid "%1$d errors, %2$d warnings, %3$d info"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:800
+#: includes/admin/class-product-sync-checker.php:822
 msgid "ShelterKit Donations — Product Sync:"
 msgstr ""
 
 #. translators: %d: number of issues.
-#: includes/admin/class-product-sync-checker.php:804
+#: includes/admin/class-product-sync-checker.php:826
 #, php-format
 msgid "View %d issue(s)"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:817
+#: includes/admin/class-product-sync-checker.php:839
 msgid "Re-check Now"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:819
+#: includes/admin/class-product-sync-checker.php:841
 msgid "This will create missing variations, make variations virtual, fix tax status, restore any product SKU that stopped orders being recorded, and assign default images. Continue?"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:820
+#: includes/admin/class-product-sync-checker.php:842
 msgid "Repair Issues"
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:886
+#: includes/admin/class-product-sync-checker.php:908
 msgid "ShelterKit Donations — Repair Complete:"
 msgstr ""
 
 #. translators: 1: number of products repaired; 2: number of products skipped.
-#: includes/admin/class-product-sync-checker.php:890
+#: includes/admin/class-product-sync-checker.php:912
 #, php-format
 msgid "%1$d product(s) repaired, %2$d skipped."
 msgstr ""
 
-#: includes/admin/class-product-sync-checker.php:898
+#: includes/admin/class-product-sync-checker.php:920
 msgid "View details"
 msgstr ""
 
@@ -3802,7 +3850,7 @@ msgid "Campaign (optional)"
 msgstr ""
 
 #: includes/admin/class-quick-add.php:951
-#: includes/admin/class-settings.php:1081
+#: includes/admin/class-settings.php:1091
 msgid "Edit"
 msgstr ""
 
@@ -3816,7 +3864,7 @@ msgid "Reports"
 msgstr ""
 
 #: includes/admin/class-reports.php:155
-#: includes/admin/class-settings.php:176
+#: includes/admin/class-settings.php:177
 #: includes/woocommerce/class-my-account.php:1031
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
@@ -3990,8 +4038,8 @@ msgid "Ends"
 msgstr ""
 
 #: includes/admin/class-reports.php:772
-#: includes/admin/class-settings.php:648
-#: includes/admin/class-settings.php:1051
+#: includes/admin/class-settings.php:649
+#: includes/admin/class-settings.php:1061
 #: assets/js/admin-legacy-sync.js:200
 msgid "Actions"
 msgstr ""
@@ -4028,7 +4076,7 @@ msgstr ""
 
 #: includes/admin/class-reports.php:1171
 #: includes/emails/class-config-email.php:353
-#: includes/woocommerce/class-cart-handler.php:593
+#: includes/woocommerce/class-cart-handler.php:626
 msgid "Yes"
 msgstr ""
 
@@ -4055,184 +4103,184 @@ msgstr ""
 msgid "Membership Drive"
 msgstr ""
 
-#: includes/admin/class-settings.php:86
+#: includes/admin/class-settings.php:87
 msgid "ShelterKit Donations Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:87
+#: includes/admin/class-settings.php:88
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:172
+#: includes/admin/class-settings.php:173
 msgid "General Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:173
+#: includes/admin/class-settings.php:174
 msgid "Configure general plugin settings."
 msgstr ""
 
-#: includes/admin/class-settings.php:178
+#: includes/admin/class-settings.php:179
 msgid "Pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:179
+#: includes/admin/class-settings.php:180
 msgid "Map donate and join CTAs to specific pages on your site. When unset, those buttons are hidden rather than emit broken /donate/ links."
 msgstr ""
 
-#: includes/admin/class-settings.php:182
+#: includes/admin/class-settings.php:183
 msgid "Features"
 msgstr ""
 
-#: includes/admin/class-settings.php:183
+#: includes/admin/class-settings.php:184
 msgid "What the donation, membership and memorial forms offer. A feature turned off here is off on every form, whatever that form's own settings say."
 msgstr ""
 
-#: includes/admin/class-settings.php:186
+#: includes/admin/class-settings.php:187
 msgid "Data Management"
 msgstr ""
 
-#: includes/admin/class-settings.php:187
+#: includes/admin/class-settings.php:188
 msgid "How long the activity log keeps its entries, and what happens to your data when the plugin is uninstalled."
 msgstr ""
 
-#: includes/admin/class-settings.php:198
+#: includes/admin/class-settings.php:199
 msgid "Fiscal Year Start Month"
 msgstr ""
 
-#: includes/admin/class-settings.php:201
+#: includes/admin/class-settings.php:202
 msgid "The fiscal year starts on the 1st of this month. It is what Reports and Donor Stats mean by \"Fiscal Year\", and it is named after the calendar year it starts in."
 msgstr ""
 
-#: includes/admin/class-settings.php:205
+#: includes/admin/class-settings.php:206
 msgid "Membership Length"
 msgstr ""
 
-#: includes/admin/class-settings.php:208
+#: includes/admin/class-settings.php:209
 msgid "How long a new membership lasts, whether it is bought at checkout, added with Quick Add or imported without an end date. One that doesn't expire lasts until it is cancelled, and gets no renewal reminder. A member who buys another has it replace the one they had. Changing this doesn't change the memberships already recorded."
 msgstr ""
 
-#: includes/admin/class-settings.php:210
+#: includes/admin/class-settings.php:211
 msgid "Send Membership Renewal Reminders"
 msgstr ""
 
-#: includes/admin/class-settings.php:213
+#: includes/admin/class-settings.php:214
 msgid "Membership Renewal Reminder (days)"
 msgstr ""
 
-#: includes/admin/class-settings.php:218
+#: includes/admin/class-settings.php:219
 msgid "Donation Page"
 msgstr ""
 
-#: includes/admin/class-settings.php:219
+#: includes/admin/class-settings.php:220
 msgid "Where \"Donate Now\" buttons (including campaign-card on donation drives) should link. Campaign-card appends ?campaign={id}."
 msgstr ""
 
-#: includes/admin/class-settings.php:222
+#: includes/admin/class-settings.php:223
 msgid "Membership Page"
 msgstr ""
 
-#: includes/admin/class-settings.php:223
+#: includes/admin/class-settings.php:224
 msgid "Where \"Join Now\" buttons (campaign-card on membership drives) should link. Campaign-card appends ?campaign={id}."
 msgstr ""
 
-#: includes/admin/class-settings.php:229
-#: includes/admin/class-settings.php:1259
+#: includes/admin/class-settings.php:230
+#: includes/admin/class-settings.php:1269
 msgid "Allow Anonymous Donations"
 msgstr ""
 
-#: includes/admin/class-settings.php:231
+#: includes/admin/class-settings.php:232
 msgid "Offer donors the choice to keep their name off public lists, on the donation, membership and memorial forms. Gifts already marked anonymous stay anonymous, and staff can still mark one by hand."
 msgstr ""
 
-#: includes/admin/class-settings.php:233
-#: includes/admin/class-settings.php:1260
+#: includes/admin/class-settings.php:234
+#: includes/admin/class-settings.php:1270
 msgid "Enable Donation Dedications"
 msgstr ""
 
-#: includes/admin/class-settings.php:235
+#: includes/admin/class-settings.php:236
 msgid "The optional \"Dedication\" line on the donation form. Tribute gifts made with the memorial form are not affected."
 msgstr ""
 
-#: includes/admin/class-settings.php:237
-#: includes/admin/class-settings.php:1261
+#: includes/admin/class-settings.php:238
+#: includes/admin/class-settings.php:1271
 msgid "Enable Memorial Family Notifications"
 msgstr ""
 
-#: includes/admin/class-settings.php:239
+#: includes/admin/class-settings.php:240
 msgid "Let donors ask for the honoree's family to be told about a tribute gift, on the memorial form. Staff can still notify a family from the memorial's screen."
 msgstr ""
 
-#: includes/admin/class-settings.php:244
+#: includes/admin/class-settings.php:245
 msgid "Keep routine log entries"
 msgstr ""
 
-#: includes/admin/class-settings.php:247
+#: includes/admin/class-settings.php:248
 msgid "Gifts recorded, emails sent, orders processed. Entries older than this are deleted automatically, once a day."
 msgstr ""
 
-#: includes/admin/class-settings.php:249
+#: includes/admin/class-settings.php:250
 msgid "Keep admin actions"
 msgstr ""
 
-#: includes/admin/class-settings.php:252
+#: includes/admin/class-settings.php:253
 msgid "Settings changes, Data Tools runs such as Purge, edits to records, logo decisions and other actions by staff, with what each tool changed."
 msgstr ""
 
-#: includes/admin/class-settings.php:256
+#: includes/admin/class-settings.php:257
 msgid "Delete all data on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:258
+#: includes/admin/class-settings.php:259
 msgid "When enabled, uninstalling the plugin permanently deletes all donations, memberships, memorials, donors, campaigns, and the activity log. Leave OFF to preserve your records — this cannot be undone. Before enabling, download a full backup from Import / Export. WooCommerce products and the media library are always kept."
 msgstr ""
 
-#: includes/admin/class-settings.php:437
+#: includes/admin/class-settings.php:438
 msgid "30 days"
 msgstr ""
 
-#: includes/admin/class-settings.php:438
+#: includes/admin/class-settings.php:439
 msgid "90 days"
 msgstr ""
 
-#: includes/admin/class-settings.php:439
+#: includes/admin/class-settings.php:440
 msgid "6 months"
 msgstr ""
 
-#: includes/admin/class-settings.php:440
+#: includes/admin/class-settings.php:441
 #: includes/core/class-membership-length.php:78
 msgid "1 year"
 msgstr ""
 
-#: includes/admin/class-settings.php:441
+#: includes/admin/class-settings.php:442
 msgid "2 years"
 msgstr ""
 
-#: includes/admin/class-settings.php:442
+#: includes/admin/class-settings.php:443
 msgid "5 years"
 msgstr ""
 
-#: includes/admin/class-settings.php:443
+#: includes/admin/class-settings.php:444
 msgid "Forever"
 msgstr ""
 
-#: includes/admin/class-settings.php:480
+#: includes/admin/class-settings.php:481
 msgid "Configuration saved. Sync check cache cleared."
 msgstr ""
 
-#: includes/admin/class-settings.php:482
+#: includes/admin/class-settings.php:483
 msgid "Products have been created successfully."
 msgstr ""
 
-#: includes/admin/class-settings.php:484
+#: includes/admin/class-settings.php:485
 msgid "Product settings have been saved."
 msgstr ""
 
-#: includes/admin/class-settings.php:515
+#: includes/admin/class-settings.php:516
 msgid "Save Settings"
 msgstr ""
 
 #. translators: %d: number of memberships.
-#: includes/admin/class-settings.php:538
+#: includes/admin/class-settings.php:539
 #, php-format
 msgid "%d membership no longer expires."
 msgid_plural "%d memberships no longer expire."
@@ -4240,294 +4288,298 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of memberships; 2: the first end date.
-#: includes/admin/class-settings.php:558
+#: includes/admin/class-settings.php:559
 #, php-format
 msgid "New memberships don't expire, but %1$d current membership still ends on a date, %2$s. Its member will be sent a renewal reminder before then."
 msgid_plural "New memberships don't expire, but %1$d current memberships still end on a date, the first on %2$s. Their members will be sent renewal reminders before then."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings.php:574
+#: includes/admin/class-settings.php:575
 msgid "Make it not expire"
 msgid_plural "Make them not expire"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings.php:578
+#: includes/admin/class-settings.php:579
 msgid "Memberships that have already ended, or were cancelled, are left as they are. Each change is listed in the Activity Log."
 msgstr ""
 
-#: includes/admin/class-settings.php:592
+#: includes/admin/class-settings.php:593
 msgid "Sender"
 msgstr ""
 
 #. translators: %s: link to WooCommerce's email settings.
-#: includes/admin/class-settings.php:597
+#: includes/admin/class-settings.php:598
 #, php-format
 msgid "These emails are sent by WooCommerce, from the name and address set under %s."
 msgstr ""
 
-#: includes/admin/class-settings.php:598
+#: includes/admin/class-settings.php:599
 msgid "WooCommerce → Settings → Emails → Email sender options"
 msgstr ""
 
-#: includes/admin/class-settings.php:632
-#: includes/admin/class-settings.php:755
+#: includes/admin/class-settings.php:633
+#: includes/admin/class-settings.php:756
 msgid "Custom"
 msgstr ""
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:638
 msgid "Email Templates"
 msgstr ""
 
-#: includes/admin/class-settings.php:638
+#: includes/admin/class-settings.php:639
 msgid "These emails are triggered automatically by plugin events. Click \"Configure\" to customize subjects, headings, and enable/disable individual emails in WooCommerce."
 msgstr ""
 
-#: includes/admin/class-settings.php:645
+#: includes/admin/class-settings.php:646
 #: includes/emails/class-config-email.php:504
 msgid "Subject"
 msgstr ""
 
-#: includes/admin/class-settings.php:646
+#: includes/admin/class-settings.php:647
 msgid "Recipient"
 msgstr ""
 
-#: includes/admin/class-settings.php:647
+#: includes/admin/class-settings.php:648
 msgid "Trigger"
 msgstr ""
 
-#: includes/admin/class-settings.php:664
+#: includes/admin/class-settings.php:665
 msgid "Enabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:666
+#: includes/admin/class-settings.php:667
 msgid "Disabled"
 msgstr ""
 
-#: includes/admin/class-settings.php:680
+#: includes/admin/class-settings.php:681
 msgid "Conditional"
 msgstr ""
 
-#: includes/admin/class-settings.php:690
+#: includes/admin/class-settings.php:691
 msgid "Configure"
 msgstr ""
 
-#: includes/admin/class-settings.php:693
+#: includes/admin/class-settings.php:694
 msgid "Not registered"
 msgstr ""
 
-#: includes/admin/class-settings.php:704
+#: includes/admin/class-settings.php:705
 msgid "WooCommerce Email Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:732
+#: includes/admin/class-settings.php:733
 msgid "Donation Allocations"
 msgstr ""
 
-#: includes/admin/class-settings.php:733
+#: includes/admin/class-settings.php:734
 msgid "Fund designations that donors can direct their gifts to."
 msgstr ""
 
-#: includes/admin/class-settings.php:734
+#: includes/admin/class-settings.php:735
 msgid "A saved fund's slug cannot be changed, because past gifts are filed under it. Removing a fund retires it: it leaves the donation form, and gifts already made to it keep their fund."
 msgstr ""
 
-#: includes/admin/class-settings.php:738
-#: includes/admin/class-settings.php:784
-#: includes/admin/class-settings.php:811
-#: includes/admin/class-settings.php:838
+#: includes/admin/class-settings.php:739
+#: includes/admin/class-settings.php:786
+#: includes/admin/class-settings.php:813
+#: includes/admin/class-settings.php:840
 msgid "Slug"
 msgstr ""
 
-#: includes/admin/class-settings.php:739
-#: includes/admin/class-settings.php:839
+#: includes/admin/class-settings.php:740
+#: includes/admin/class-settings.php:841
 #: assets/js/memorial-panel.js:366
 msgid "Display Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:748
+#: includes/admin/class-settings.php:749
 msgid "Retire"
 msgstr ""
 
-#: includes/admin/class-settings.php:753
+#: includes/admin/class-settings.php:754
 msgid "+ Add Allocation"
 msgstr ""
 
-#: includes/admin/class-settings.php:759
+#: includes/admin/class-settings.php:760
 msgid "Retired Funds"
 msgstr ""
 
-#: includes/admin/class-settings.php:760
+#: includes/admin/class-settings.php:761
 msgid "Not offered on the donation form. Past gifts, reports and filters still use them."
 msgstr ""
 
-#: includes/admin/class-settings.php:768
+#: includes/admin/class-settings.php:769
 msgid "Restore"
 msgstr ""
 
-#: includes/admin/class-settings.php:779
+#: includes/admin/class-settings.php:780
 msgid "Individual Membership Tiers"
 msgstr ""
 
-#: includes/admin/class-settings.php:780
+#: includes/admin/class-settings.php:781
 msgid "Membership levels for individual supporters."
 msgstr ""
 
-#: includes/admin/class-settings.php:785
-#: includes/admin/class-settings.php:812
+#: includes/admin/class-settings.php:782
+msgid "A saved level's slug cannot be changed, because memberships are filed under it. Each level is sold as its own variation of the membership product, at its price; saving adds a variation for a new level."
+msgstr ""
+
+#: includes/admin/class-settings.php:787
+#: includes/admin/class-settings.php:814
 #: blocks/contribution-tabs/edit.js:41
 msgid "Label"
 msgstr ""
 
-#: includes/admin/class-settings.php:786
-#: includes/admin/class-settings.php:813
+#: includes/admin/class-settings.php:788
+#: includes/admin/class-settings.php:815
 msgid "Price"
 msgstr ""
 
-#: includes/admin/class-settings.php:801
-#: includes/admin/class-settings.php:828
+#: includes/admin/class-settings.php:803
+#: includes/admin/class-settings.php:830
 msgid "+ Add Tier"
 msgstr ""
 
-#: includes/admin/class-settings.php:806
+#: includes/admin/class-settings.php:808
 msgid "Business Membership Tiers"
 msgstr ""
 
-#: includes/admin/class-settings.php:807
+#: includes/admin/class-settings.php:809
 msgid "Membership levels for business/corporate supporters."
 msgstr ""
 
-#: includes/admin/class-settings.php:833
+#: includes/admin/class-settings.php:835
 #: assets/js/memorial-panel.js:148
 msgid "Pet Species"
 msgstr ""
 
-#: includes/admin/class-settings.php:834
+#: includes/admin/class-settings.php:836
 msgid "Species options for pet memorials."
 msgstr ""
 
-#: includes/admin/class-settings.php:853
+#: includes/admin/class-settings.php:855
 msgid "+ Add Species"
 msgstr ""
 
-#: includes/admin/class-settings.php:858
+#: includes/admin/class-settings.php:860
 msgid "Donor Recognition Levels"
 msgstr ""
 
-#: includes/admin/class-settings.php:859
+#: includes/admin/class-settings.php:861
 msgid "Lifetime giving thresholds for donor recognition tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:863
+#: includes/admin/class-settings.php:865
 msgid "Level Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:864
+#: includes/admin/class-settings.php:866
 msgid "Minimum ($)"
 msgstr ""
 
-#: includes/admin/class-settings.php:878
+#: includes/admin/class-settings.php:880
 msgid "+ Add Level"
 msgstr ""
 
-#: includes/admin/class-settings.php:881
+#: includes/admin/class-settings.php:883
 msgid "Save Data Configuration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1025
+#: includes/admin/class-settings.php:1035
 msgid "WooCommerce is required to manage donation products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1032
+#: includes/admin/class-settings.php:1042
 msgid "WooCommerce Product Configuration"
 msgstr ""
 
-#: includes/admin/class-settings.php:1033
+#: includes/admin/class-settings.php:1043
 msgid "Configure which WooCommerce products are used for donations, memberships, and memorials."
 msgstr ""
 
-#: includes/admin/class-settings.php:1037
+#: includes/admin/class-settings.php:1047
 msgid "Auto-Create Missing Products"
 msgstr ""
 
-#: includes/admin/class-settings.php:1039
+#: includes/admin/class-settings.php:1049
 msgid "Creates variable WooCommerce products with standard variations for any missing products."
 msgstr ""
 
-#: includes/admin/class-settings.php:1048
+#: includes/admin/class-settings.php:1058
 #: assets/js/admin-legacy-sync.js:97
 msgid "Product Type"
 msgstr ""
 
-#: includes/admin/class-settings.php:1050
+#: includes/admin/class-settings.php:1060
 msgid "WooCommerce Product"
 msgstr ""
 
-#: includes/admin/class-settings.php:1063
+#: includes/admin/class-settings.php:1073
 msgid "Configured"
 msgstr ""
 
-#: includes/admin/class-settings.php:1065
+#: includes/admin/class-settings.php:1075
 msgid "Not Set"
 msgstr ""
 
-#: includes/admin/class-settings.php:1070
+#: includes/admin/class-settings.php:1080
 msgid "— Select Product —"
 msgstr ""
 
-#: includes/admin/class-settings.php:1091
+#: includes/admin/class-settings.php:1101
 msgid "Save Product Settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:1096
+#: includes/admin/class-settings.php:1106
 msgid "Product Requirements"
 msgstr ""
 
-#: includes/admin/class-settings.php:1097
+#: includes/admin/class-settings.php:1107
 msgid "Each product type requires a Variable Product with specific attributes:"
 msgstr ""
 
-#: includes/admin/class-settings.php:1102
+#: includes/admin/class-settings.php:1112
 msgid "Product"
 msgstr ""
 
-#: includes/admin/class-settings.php:1103
+#: includes/admin/class-settings.php:1113
 msgid "SKU"
 msgstr ""
 
-#: includes/admin/class-settings.php:1104
+#: includes/admin/class-settings.php:1114
 msgid "Attribute"
 msgstr ""
 
-#: includes/admin/class-settings.php:1105
+#: includes/admin/class-settings.php:1115
 msgid "Variations"
 msgstr ""
 
-#: includes/admin/class-settings.php:1122
+#: includes/admin/class-settings.php:1132
 msgid "General donations with allocation options."
 msgstr ""
 
-#: includes/admin/class-settings.php:1123
+#: includes/admin/class-settings.php:1133
 msgid "Individual membership tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:1124
+#: includes/admin/class-settings.php:1134
 msgid "Business/corporate membership tiers."
 msgstr ""
 
-#: includes/admin/class-settings.php:1125
+#: includes/admin/class-settings.php:1135
 msgid "Memorial donations for people or pets."
 msgstr ""
 
-#: includes/admin/class-settings.php:1271
+#: includes/admin/class-settings.php:1281
 #: includes/core/class-family-notification.php:142
-#: shelterkit-donations.php:549
+#: shelterkit-donations.php:553
 msgid "ShelterKit Donations:"
 msgstr ""
 
 #. translators: %s: one or more setting names, such as “Allow Anonymous Donations”.
-#: includes/admin/class-settings.php:1275
+#: includes/admin/class-settings.php:1285
 #, php-format
 msgid "%s was turned off in Settings, but until this update that setting did nothing, so your forms kept offering it. It has been turned on, so nothing changes for your donors."
 msgid_plural "%s were turned off in Settings, but until this update those settings did nothing, so your forms kept offering them. They have been turned on, so nothing changes for your donors."
@@ -4535,21 +4587,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: link to the General settings tab.
-#: includes/admin/class-settings.php:1289
+#: includes/admin/class-settings.php:1299
 #, php-format
 msgid "Settings now take effect. To stop offering a feature, turn it off under %s and save."
 msgstr ""
 
-#: includes/admin/class-settings.php:1290
+#: includes/admin/class-settings.php:1300
 msgid "Settings → General"
 msgstr ""
 
-#: includes/admin/class-settings.php:1293
+#: includes/admin/class-settings.php:1303
 #: includes/core/class-family-notification.php:158
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin/class-settings.php:1305
+#: includes/admin/class-settings.php:1315
 #: includes/core/class-family-notification.php:170
 #: includes/core/class-membership-length.php:312
 #: includes/emails/class-live-site.php:208
@@ -4966,7 +5018,7 @@ msgstr ""
 
 #: includes/admin/shared/class-donor-lookup.php:578
 #: includes/admin/shared/class-donor-lookup.php:581
-#: includes/core/helpers.php:273
+#: includes/core/helpers.php:272
 msgid "Anonymous Donor"
 msgstr ""
 
@@ -4997,20 +5049,20 @@ msgid "— Select Campaign —"
 msgstr ""
 
 #: includes/blocks/register-editor.php:108
-#: includes/core/helpers.php:1460
-#: includes/rest/class-rest-controller.php:577
+#: includes/core/helpers.php:1430
+#: includes/rest/class-rest-controller.php:571
 msgid "Food & Supplies"
 msgstr ""
 
 #: includes/blocks/register-editor.php:109
-#: includes/core/helpers.php:1461
-#: includes/rest/class-rest-controller.php:578
+#: includes/core/helpers.php:1431
+#: includes/rest/class-rest-controller.php:572
 msgid "Facility Improvements"
 msgstr ""
 
 #: includes/blocks/register-editor.php:110
-#: includes/core/helpers.php:1462
-#: includes/rest/class-rest-controller.php:579
+#: includes/core/helpers.php:1432
+#: includes/rest/class-rest-controller.php:573
 msgid "Rescue Operations"
 msgstr ""
 
@@ -5047,7 +5099,7 @@ msgid "Added to cart successfully!"
 msgstr ""
 
 #: includes/blocks/register-stores.php:100
-#: includes/woocommerce/class-cart-handler.php:792
+#: includes/woocommerce/class-cart-handler.php:825
 msgid "Please enter a valid donation amount."
 msgstr ""
 
@@ -5076,7 +5128,7 @@ msgid "Please enter your business name."
 msgstr ""
 
 #: includes/blocks/register-stores.php:107
-#: includes/woocommerce/class-cart-handler.php:166
+#: includes/woocommerce/class-cart-handler.php:182
 msgid "Could not add to cart. Please try again."
 msgstr ""
 
@@ -5108,40 +5160,40 @@ msgstr[1] ""
 msgid "See memorials waiting to notify the family"
 msgstr ""
 
-#: includes/core/helpers.php:657
-#: includes/core/helpers.php:689
-#: includes/core/helpers.php:745
+#: includes/core/helpers.php:645
+#: includes/core/helpers.php:677
+#: includes/core/helpers.php:733
 msgid "The donor has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:709
+#: includes/core/helpers.php:697
 #: includes/cron/class-renewal-reminder.php:278
 msgid "The member has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:754
+#: includes/core/helpers.php:742
 msgid "The giving summary isn't available."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/core/helpers.php:770
+#: includes/core/helpers.php:758
 #, php-format
 msgid "The donor has no gifts recorded in %d."
 msgstr ""
 
-#: includes/core/helpers.php:925
+#: includes/core/helpers.php:913
 msgid "WooCommerce's emails aren't available."
 msgstr ""
 
-#: includes/core/helpers.php:928
+#: includes/core/helpers.php:916
 msgid "This email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/core/helpers.php:931
+#: includes/core/helpers.php:919
 msgid "The email could not be sent."
 msgstr ""
 
-#: includes/core/helpers.php:1132
+#: includes/core/helpers.php:1120
 msgid "A valid email address is required."
 msgstr ""
 
@@ -5289,8 +5341,8 @@ msgstr ""
 #: includes/rest/class-rest-controller.php:369
 #: includes/rest/class-rest-controller.php:397
 #: includes/rest/class-rest-controller.php:423
-#: includes/rest/class-rest-controller.php:461
-#: includes/rest/class-rest-controller.php:492
+#: includes/rest/class-rest-controller.php:455
+#: includes/rest/class-rest-controller.php:486
 msgid "No donor profile found."
 msgstr ""
 
@@ -5298,7 +5350,7 @@ msgstr ""
 msgid "Donor summary unavailable."
 msgstr ""
 
-#: includes/rest/class-rest-controller.php:511
+#: includes/rest/class-rest-controller.php:505
 msgid "Failed to generate statement."
 msgstr ""
 
@@ -5366,81 +5418,85 @@ msgstr ""
 msgid "Displays an individual memorial tribute with honoree name, message, and donor attribution."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:68
+#: includes/woocommerce/class-cart-handler.php:69
 msgid "Please wait a moment before adding another item."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:78
+#: includes/woocommerce/class-cart-handler.php:79
 msgid "Please enter a valid amount."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:87
+#: includes/woocommerce/class-cart-handler.php:88
 msgid "Donation product not configured. Please contact the site administrator."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:95
+#: includes/woocommerce/class-cart-handler.php:96
 msgid "Product not found."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:123
+#: includes/woocommerce/class-cart-handler.php:124
 msgid "Please choose where your gift should go."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:171
+#: includes/woocommerce/class-cart-handler.php:138
+msgid "Please choose a membership level."
+msgstr ""
+
+#: includes/woocommerce/class-cart-handler.php:187
 msgid "Added to cart successfully."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:357
+#: includes/woocommerce/class-cart-handler.php:390
 msgid "No variations available for this product."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:415
+#: includes/woocommerce/class-cart-handler.php:448
 msgid "Could not find a matching product variation."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:553
+#: includes/woocommerce/class-cart-handler.php:586
 #: assets/js/memorial-panel.js:138
 msgid "Honoree Type"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:584
+#: includes/woocommerce/class-cart-handler.php:617
 #: assets/js/memorial-panel.js:338
 msgid "Donor Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:600
+#: includes/woocommerce/class-cart-handler.php:633
 #: templates/emails/membership-renewal.php:78
 #: templates/emails/membership-welcome.php:54
 msgid "Membership Level"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:608
+#: includes/woocommerce/class-cart-handler.php:641
 #: templates/emails/membership-welcome.php:63
 msgid "Business Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:619
+#: includes/woocommerce/class-cart-handler.php:652
 msgid "Uploaded (pending review)"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:621
+#: includes/woocommerce/class-cart-handler.php:654
 msgid "Pending review"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:731
+#: includes/woocommerce/class-cart-handler.php:764
 msgid "Logo must be a PNG or JPG file."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:740
+#: includes/woocommerce/class-cart-handler.php:773
 msgid "Logo must be under 2MB."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:750
+#: includes/woocommerce/class-cart-handler.php:783
 msgid "Logo upload failed. Please try again."
 msgstr ""
 
 #. translators: %s: maximum amount
-#: includes/woocommerce/class-cart-handler.php:802
+#: includes/woocommerce/class-cart-handler.php:835
 #, php-format
 msgid "The maximum donation amount is %s."
 msgstr ""
@@ -5753,11 +5809,11 @@ msgstr ""
 msgid "Abilities for generating shelter reports."
 msgstr ""
 
-#: shelterkit-donations.php:550
+#: shelterkit-donations.php:554
 msgid "Some donation products need to be created."
 msgstr ""
 
-#: shelterkit-donations.php:551
+#: shelterkit-donations.php:555
 msgid "Set up products"
 msgstr ""
 

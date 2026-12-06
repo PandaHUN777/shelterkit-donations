@@ -74,6 +74,7 @@ class Data_Integrity {
 		add_action( 'wp_ajax_skdon_integrity_assign_refund', [ self::class, 'ajax_assign_refund' ] );
 		add_action( 'wp_ajax_skdon_integrity_apply_refunds', [ self::class, 'ajax_apply_refunds' ] );
 		add_action( 'wp_ajax_skdon_integrity_void_orphans', [ self::class, 'ajax_void_orphans' ] );
+		add_action( 'wp_ajax_skdon_integrity_correct_levels', [ self::class, 'ajax_correct_levels' ] );
 	}
 
 	/**
@@ -200,6 +201,33 @@ class Data_Integrity {
 			'message' => sprintf(
 				/* translators: %d: number of donations, memberships and memorials. */
 				_n( '%d gift no longer counts.', '%d gifts no longer count.', $changed, 'shelterkit-donations' ),
+				$changed
+			),
+		] );
+	}
+
+	/**
+	 * Order Records tab → record memberships at the level chosen on the
+	 * form (#86).
+	 */
+	public static function ajax_correct_levels(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
+		}
+		if ( ! function_exists( 'wc_get_orders' ) ) {
+			wp_send_json_error( __( 'WooCommerce is not active.', 'shelterkit-donations' ), 400 );
+		}
+
+		$run     = Activity_Log::begin_run( 'correct_levels', [], 'tool' );
+		$changed = \Starter_Shelter\Core\Membership_Levels::correct_misrecorded();
+		Activity_Log::finish_run( $run, [ 'changed' => $changed ] );
+
+		wp_send_json_success( [
+			'message' => sprintf(
+				/* translators: %d: number of memberships. */
+				_n( '%d membership is now recorded at the level chosen.', '%d memberships are now recorded at the level chosen.', $changed, 'shelterkit-donations' ),
 				$changed
 			),
 		] );
@@ -592,6 +620,48 @@ class Data_Integrity {
 		<p><button type="button" id="sd-apply-refunds" class="button"><?php esc_html_e( 'Apply past refunds', 'shelterkit-donations' ); ?></button></p>
 		<?php
 		self::render_orphaned_gifts();
+		self::render_misrecorded_levels();
+	}
+
+	/**
+	 * Order Records tab: memberships recorded at another level than the one
+	 * chosen on the form (#86).
+	 */
+	private static function render_misrecorded_levels(): void {
+		$rows     = \Starter_Shelter\Core\Membership_Levels::misrecorded();
+		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
+		$shown    = array_slice( $rows, 0, 50 );
+		?>
+		<h2><?php esc_html_e( 'Memberships recorded at the wrong level', 'shelterkit-donations' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Until 4.2.0, a membership bought with the Membership Form was recorded at the first level, whatever level the member chose and paid for, and its welcome email, the Members Wall and the reports named that level. The level chosen is on the order. If you changed any of these levels by hand since, leave them as they are.', 'shelterkit-donations' ); ?></p>
+		<?php if ( ! $rows ) : ?>
+			<p><?php esc_html_e( 'None.', 'shelterkit-donations' ); ?></p>
+		<?php else : ?>
+			<table class="widefat striped" style="max-width:900px">
+				<thead><tr><th><?php esc_html_e( 'Membership', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Member', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Recorded as', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Chosen on the order', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Order', 'shelterkit-donations' ); ?></th></tr></thead>
+				<tbody>
+				<?php foreach ( $shown as $row ) : ?>
+					<tr>
+						<td><a href="<?php echo esc_url( (string) get_edit_post_link( $row['record'] ) ); ?>"><?php echo esc_html( self::record_label( $row['record'], $currency ) ); ?></a></td>
+						<td><?php echo esc_html( get_the_title( (int) get_post_meta( $row['record'], '_skdon_donor_id', true ) ) ); ?></td>
+						<td><?php echo esc_html( Helpers\get_tier_label( $row['tier'], $row['type'] ) ); ?></td>
+						<td><?php echo esc_html( Helpers\get_tier_label( $row['chosen'], $row['type'] ) ); ?></td>
+						<td>#<?php echo esc_html( (string) $row['order_id'] ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			<?php if ( count( $rows ) > count( $shown ) ) : ?>
+				<p>
+					<?php
+					/* translators: %d: number of memberships not listed. */
+					echo esc_html( sprintf( _n( 'And %d more.', 'And %d more.', count( $rows ) - count( $shown ), 'shelterkit-donations' ), count( $rows ) - count( $shown ) ) );
+					?>
+				</p>
+			<?php endif; ?>
+			<p><button type="button" id="sd-correct-levels" class="button"><?php esc_html_e( 'Record them at the level chosen', 'shelterkit-donations' ); ?></button></p>
+		<?php endif; ?>
+		<?php
 	}
 
 	/**

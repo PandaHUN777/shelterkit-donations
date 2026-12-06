@@ -273,30 +273,38 @@ function dashboard_stats( array $input = [] ): array {
     $by_tier_rows = $wpdb->get_results( $wpdb->prepare(
         "SELECT
             pt.meta_value as tier,
+            COALESCE(NULLIF(pty.meta_value, ''), 'individual') as type,
             COUNT(*) as count,
             COALESCE(SUM(pm.meta_value + 0), 0) as revenue
         FROM {$wpdb->posts} p
         INNER JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_skdon_amount'
         INNER JOIN {$wpdb->postmeta} ps ON p.ID = ps.post_id AND ps.meta_key = '_skdon_start_date'
         INNER JOIN {$wpdb->postmeta} pt ON p.ID = pt.post_id AND pt.meta_key = '_skdon_tier'
+        LEFT JOIN {$wpdb->postmeta} pty ON p.ID = pty.post_id AND pty.meta_key = '_skdon_membership_type'
         {$campaign_join}
         WHERE p.post_type = 'skdon_membership'
         AND p.post_status = 'publish'
         AND ps.meta_value BETWEEN %s AND %s
         {$campaign_where}
-        GROUP BY pt.meta_value",
+        GROUP BY type, pt.meta_value",
         $range['start'],
         $range['end'],
         ...$campaign_args
     ) );
 
+    // Keyed "type:slug": individual and business levels share slugs, and
+    // were counted together in one row (#77).
     $by_tier = [];
     foreach ( $by_tier_rows as $row ) {
         $tier = (string) $row->tier;
         if ( '' === $tier ) {
             continue;
         }
-        $by_tier[ $tier ] = [
+        $type = 'business' === (string) $row->type ? 'business' : 'individual';
+        $by_tier[ $type . ':' . $tier ] = [
+            'type'    => $type,
+            'tier'    => $tier,
+            'label'   => Helpers\get_tier_label( $tier, $type ),
             'count'   => (int) $row->count,
             'revenue' => (float) $row->revenue,
         ];

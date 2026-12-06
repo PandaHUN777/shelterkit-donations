@@ -131,6 +131,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   when renewal does.
 - My Memberships offers Rejoin on a past membership only to a member with
   no current one (#99).
+- **A saved membership level's slug can't be changed** under Settings →
+  Data. Memberships and their variations are filed under it: a changed
+  slug left them under a level that no longer existed. A new level's slug
+  is set as before.
+- The membership form's level and amount are checked as the membership goes
+  in the cart (#86). A level the type doesn't have is refused, and the
+  level's price is charged whatever amount the request names. The form
+  only ever offered the levels at their prices; a request made by hand
+  could ask for any.
 
 ### Fixed
 - **Renewal reminders are sent** (#90). No membership bought at checkout
@@ -242,6 +251,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Add Memorials has done this since it was added. The screens are now
   registered under ShelterKit Donations, with their entries taken out of
   the menu before it is drawn.
+- **A membership bought through the form is recorded at the level chosen**
+  (#86). Every one was recorded at the first level: a $1,000 Benefactor
+  membership was recorded as Single, though $1,000 was charged. The form
+  put every membership on the membership product's first variation,
+  because the variations' names, such as "Patron - $750", never matched
+  the level it sends, and the membership took that variation's level. Now:
+  - Each level is sold as its own variation, linked to the level as each
+    fund's variation is linked to its fund. After updating, the first
+    admin page links the variations the product has, by their names, and
+    adds one for any level without. Saving the levels under Settings → Data
+    adds a variation for a new level, and sets each variation's price to
+    its level's.
+  - The membership is recorded at the level chosen on the form. One bought
+    on WooCommerce's own product page takes its variation's level, as
+    before.
+  - **Data Tools lists the memberships recorded at the wrong level**: those
+    whose order says another level was chosen. **Record them at the level
+    chosen** corrects each one's level and title, and the Activity Log
+    records it. Nothing changes until it is pressed, because a level an
+    administrator changed by hand would be listed too.
+  - Product Sync looks for each level's variation as checkout does. It
+    found a variation for every level while checkout used only the first.
+    Repair adds a variation for a level that has none.
+- **Membership levels are called by their names** (#77). Labels were read
+  from a field the levels don't have, so a level showed as its slug in
+  words, "Contributing", instead of the name set under Settings → Data,
+  and a business level as the individual level with the same slug. The
+  Memberships list, the Members Wall, My Account, the dashboard widget,
+  the Activity Log, the reports, the logo review screen and new
+  memberships' titles now say "Contributing Membership" or "Contributing
+  Business Membership". Titles of memberships already recorded are left
+  as they are.
+  - The Memberships list's Tier column shows the level's price again.
+  - Reports → By Tier counts individual and business levels apart. Two
+    levels with the same slug were one row.
+  - The log says "Pat joined: Patron Membership" rather than "Pat joined
+    as Patron individual member".
+- **Saving the membership levels under Settings → Data kept their
+  benefits.** The screen edits a level's name and price, and every save
+  dropped the benefits the form and the welcome email list.
+- **A fund added under Settings → Data is offered on the donation product's
+  own page.** Its variation was created, but not added to the product's
+  list of funds, which WooCommerce's product page offers.
+- For developers: `Helpers\get_tier_label()` takes the membership type as a
+  second argument. Reports' `memberships.by_tier` is keyed by type and
+  slug ("business:contributing"), and each entry carries its `type`,
+  `tier` and `label`. The REST `/tiers` route, the
+  `shelter-donations/tier` block binding and the editor's level data returned no levels; they read them
+  from the wrong place. The new `starter_shelter_membership_level_corrected`
+  action fires for each membership Data Tools records at the level chosen.
 
 ## [4.1.0] - 2026-12-02
 

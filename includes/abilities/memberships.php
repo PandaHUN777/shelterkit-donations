@@ -73,7 +73,7 @@ function create( array $input ): array|WP_Error {
         'post_title'  => sprintf(
             '%s - %s (%s)',
             $donor_label,
-            Helpers\get_tier_label( $tier ),
+            Helpers\get_tier_label( $tier, $type ),
             $start_year
         ),
         'post_status' => 'publish',
@@ -127,7 +127,7 @@ function create( array $input ): array|WP_Error {
         'membership_id'   => $membership_id,
         'donor_id'        => $donor_id,
         'tier'            => $tier,
-        'tier_label'      => Helpers\get_tier_label( $tier ),
+        'tier_label'      => Helpers\get_tier_label( $tier, $type ),
         'start_date'      => $start_date,
         'end_date'        => $end_date,
         'benefits'        => Helpers\get_tier_benefits( $tier, $type ),
@@ -208,7 +208,7 @@ function renew( array $input ): array|WP_Error {
         'membership_id' => $membership_id,
         'donor_id'      => $donor_id,
         'tier'          => $tier,
-        'tier_label'    => Helpers\get_tier_label( $tier ),
+        'tier_label'    => Helpers\get_tier_label( $tier, (string) $type ),
         'new_end_date'  => $new_end,
         'status'        => 'active',
     ];
@@ -390,7 +390,7 @@ function recognition_wall( array $input = [] ): array {
             'display_name'     => $display,
             'membership_type'  => $type,
             'tier'             => $tier,
-            'tier_label'       => (string) ( $m['tier_label'] ?? Helpers\get_tier_label( $tier ) ),
+            'tier_label'       => (string) ( $m['tier_label'] ?? Helpers\get_tier_label( $tier, $type ) ),
             'tier_rank'        => Helpers\get_tier_amount( $tier, $type ),
             'logo_url'         => $is_business ? (string) ( $m['logo_url'] ?? '' ) : '',
             'business_website' => $is_business ? (string) ( $m['business_website'] ?? '' ) : '',

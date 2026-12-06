@@ -67,16 +67,9 @@ class Activator {
             'attribute'   => [
                 'name'    => 'Membership Level',
                 'slug'    => 'membership-level',
-                'options' => [
-                    'Single - $10'       => 10,
-                    'Family - $25'       => 25,
-                    'Contributing - $50' => 50,
-                    'Supporting - $100'  => 100,
-                    'Donor - $250'       => 250,
-                    'Sustaining - $500'  => 500,
-                    'Patron - $750'      => 750,
-                    'Benefactor - $1000' => 1000,
-                ],
+                // Filled from Membership_Levels when the product is created,
+                // one variation per level, linked to it by slug (#86).
+                'options' => [],
             ],
         ],
         'shelter-memberships-business' => [
@@ -91,14 +84,8 @@ class Activator {
             'attribute'   => [
                 'name'    => 'Membership Level',
                 'slug'    => 'membership-level',
-                'options' => [
-                    'Contributing - $50' => 50,
-                    'Supporting - $100'  => 100,
-                    'Donor - $250'       => 250,
-                    'Sustaining - $500'  => 500,
-                    'Patron - $750'      => 750,
-                    'Benefactor - $1000' => 1000,
-                ],
+                // Filled from Membership_Levels, as above.
+                'options' => [],
             ],
         ],
         'shelter-donations-in-memoriam' => [
@@ -161,11 +148,17 @@ class Activator {
             if ( 'shelter-donations' === $key ) {
                 $product_data['attribute']['options'] = array_fill_keys( array_values( Allocations::active() ), 10 );
             }
+            if ( 'shelter-memberships' === $key || 'shelter-memberships-business' === $key ) {
+                $levels = Membership_Levels::all( 'shelter-memberships' === $key ? 'individual' : 'business' );
+                $product_data['attribute']['options'] = array_combine( array_column( $levels, 'label' ), array_column( $levels, 'amount' ) );
+            }
             self::create_product_if_needed( $key, $product_data );
         }
 
-        // Link each donation variation to its fund by slug.
+        // Link each donation variation to its fund by slug, and each
+        // membership variation to its level.
         Allocations::sync_variations();
+        Membership_Levels::sync_variations();
 
         // Mark as complete.
         update_option( 'skdon_products_created', true );

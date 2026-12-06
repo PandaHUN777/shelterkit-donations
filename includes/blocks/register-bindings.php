@@ -13,7 +13,7 @@ namespace Starter_Shelter\Blocks;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query, Record_Privacy };
+use Starter_Shelter\Core\{ Entity_Hydrator, Membership_Levels, Query, Record_Privacy };
 use Starter_Shelter\Helpers;
 
 /**
@@ -277,16 +277,16 @@ function get_tier_value( array $source_args, $block_instance, string $attribute_
         return null;
     }
 
-    $tiers = Config::get_item( 'tiers', $type, [] );
-    $tier = $tiers[ $tier_slug ] ?? null;
+    // It read the levels from the wrong place, so it bound nothing (#77).
+    $tier = Membership_Levels::get( (string) $tier_slug, (string) $type );
 
     if ( ! $tier ) {
         return null;
     }
 
-    // Add computed fields.
-    $tier['slug'] = $tier_slug;
-    $tier['price_formatted'] = Helpers\format_currency( $tier['price'] ?? 0 );
+    // Add computed fields. `price` for bindings written against it.
+    $tier['price']           = $tier['amount'];
+    $tier['price_formatted'] = Helpers\format_currency( $tier['amount'] );
 
     return get_nested_value( $tier, $field );
 }

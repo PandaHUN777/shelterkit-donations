@@ -16,6 +16,7 @@ namespace Starter_Shelter\WooCommerce;
 use Starter_Shelter\Admin\Settings;
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Core\Membership_Levels;
 use WP_Error;
 
 /**
@@ -125,6 +126,21 @@ class Cart_Handler {
             }
 
             $_POST['allocation'] = $allocation;
+        }
+
+        // A membership must be one of its type's levels, at that level's
+        // price. The membership is recorded at the level chosen here (#86),
+        // so a level or amount the form never offered stops here.
+        if ( in_array( $product_type, [ 'membership', 'business_membership' ], true ) ) {
+            $level = Membership_Levels::get( sanitize_key( wp_unslash( $_POST['tier'] ?? '' ) ), Membership_Levels::type( $product_type ) );
+            if ( ! $level || $level['amount'] < 1 ) {
+                wp_send_json_error( [
+                    'message' => __( 'Please choose a membership level.', 'shelterkit-donations' ),
+                ] );
+            }
+
+            $_POST['tier']   = $level['slug'];
+            $_POST['amount'] = $level['amount'];
         }
 
         // Build cart item data.
@@ -339,6 +355,23 @@ class Cart_Handler {
         // skdon_allocation, and the sync checker reports the missing variation.
         if ( 'donation' === $product_type ) {
             $variation_id = Allocations::find_variation_id( $product, Allocations::canonical( $attribute_value ) );
+            if ( $variation_id ) {
+                $variation = wc_get_product( $variation_id );
+
+                return [
+                    'variation_id' => $variation_id,
+                    'variation'    => $variation ? $variation->get_variation_attributes() : [],
+                ];
+            }
+        }
+
+        // Membership variations are linked to their level by slug the same
+        // way. Their names ("Patron - $750") never matched the slug the form
+        // sends, so every membership went on the first level's variation
+        // (#86). If a level has no variation, the lookup below picks one, and
+        // the record still takes the level from skdon_membership_tier.
+        if ( in_array( $product_type, [ 'membership', 'business_membership' ], true ) ) {
+            $variation_id = Membership_Levels::find_variation_id( $product, sanitize_key( $attribute_value ), Membership_Levels::type( $product_type ) );
             if ( $variation_id ) {
                 $variation = wc_get_product( $variation_id );
 
@@ -598,7 +631,7 @@ class Cart_Handler {
         if ( ! empty( $cart_item['skdon_membership_tier'] ) ) {
             $item_data[] = [
                 'key'   => __( 'Membership Level', 'shelterkit-donations' ),
-                'value' => ucwords( str_replace( '-', ' ', $cart_item['skdon_membership_tier'] ) ),
+                'value' => Membership_Levels::label( (string) $cart_item['skdon_membership_tier'], Membership_Levels::type( (string) ( $cart_item['skdon_product_type'] ?? '' ) ) ),
             ];
         }
 

@@ -15,7 +15,7 @@ namespace Starter_Shelter\REST;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Config, Entity_Hydrator, Query, Record_Privacy };
+use Starter_Shelter\Core\{ Entity_Hydrator, Membership_Levels, Query, Record_Privacy };
 use Starter_Shelter\Helpers;
 use WP_REST_Server;
 use WP_REST_Request;
@@ -428,16 +428,10 @@ function get_donor_memberships( WP_REST_Request $request ) {
         ->orderBy( 'start_date', 'DESC' )
         ->get();
 
-    // Add tier details.
-    $tiers_individual = Config::get_item( 'tiers', 'individual', [] );
-    $tiers_business = Config::get_item( 'tiers', 'business', [] );
-
+    // Add tier details. They were read from the wrong place, so always
+    // null (#77).
     foreach ( $memberships as &$membership ) {
-        $tier_slug = $membership['tier'] ?? '';
-        $type = $membership['membership_type'] ?? 'individual';
-        $tiers = 'business' === $type ? $tiers_business : $tiers_individual;
-
-        $membership['tier_details'] = $tiers[ $tier_slug ] ?? null;
+        $membership['tier_details'] = Membership_Levels::get( (string) ( $membership['tier'] ?? '' ), (string) ( $membership['membership_type'] ?? 'individual' ) );
     }
 
     return new WP_REST_Response( [
@@ -600,15 +594,12 @@ function get_allocations( WP_REST_Request $request ): WP_REST_Response {
  * @return WP_REST_Response Response object.
  */
 function get_tiers( WP_REST_Request $request ): WP_REST_Response {
-    $type = $request->get_param( 'type' );
-    $tiers = Config::get_item( 'tiers', $type, [] );
-
+    // It read the levels from the wrong place, so it listed none (#77).
     $result = [];
-    foreach ( $tiers as $slug => $tier ) {
+    foreach ( Membership_Levels::all( (string) $request->get_param( 'type' ) ) as $tier ) {
         $result[] = array_merge(
-            [ 'slug' => $slug ],
             $tier,
-            [ 'price_formatted' => Helpers\format_currency( $tier['price'] ?? 0 ) ]
+            [ 'price_formatted' => Helpers\format_currency( $tier['amount'] ) ]
         );
     }
 

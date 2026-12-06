@@ -15,6 +15,7 @@ use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
 use Starter_Shelter\Core\Activator;
 use Starter_Shelter\Core\Membership_Length;
+use Starter_Shelter\Core\Membership_Levels;
 use Starter_Shelter\Helpers;
 
 /**
@@ -778,6 +779,7 @@ class Settings {
             <!-- Individual Tiers -->
             <h2><?php esc_html_e( 'Individual Membership Tiers', 'shelterkit-donations' ); ?></h2>
             <p class="description"><?php esc_html_e( 'Membership levels for individual supporters.', 'shelterkit-donations' ); ?></p>
+            <p class="description"><?php esc_html_e( 'A saved level\'s slug cannot be changed, because memberships are filed under it. Each level is sold as its own variation of the membership product, at its price; saving adds a variation for a new level.', 'shelterkit-donations' ); ?></p>
             <table class="widefat striped sd-data-table" style="max-width: 700px; margin: 15px 0;">
                 <thead>
                     <tr>
@@ -790,7 +792,7 @@ class Settings {
                 <tbody id="sd-ind-tiers-list">
                     <?php foreach ( $ind_tiers as $slug => $tier ) : ?>
                     <tr>
-                        <td><input type="text" name="sd_ind_tiers[slugs][]" value="<?php echo esc_attr( $slug ); ?>" class="regular-text" /></td>
+                        <td><input type="text" name="sd_ind_tiers[slugs][]" value="<?php echo esc_attr( $slug ); ?>" class="regular-text" readonly /></td>
                         <td><input type="text" name="sd_ind_tiers[labels][]" value="<?php echo esc_attr( $tier['label'] ?? '' ); ?>" class="regular-text" /></td>
                         <td><input type="number" name="sd_ind_tiers[amounts][]" value="<?php echo esc_attr( $tier['amount'] ?? 0 ); ?>" min="0" step="1" class="small-text" /></td>
                         <td><button type="button" class="button sd-remove-row">&times;</button></td>
@@ -817,7 +819,7 @@ class Settings {
                 <tbody id="sd-biz-tiers-list">
                     <?php foreach ( $biz_tiers as $slug => $tier ) : ?>
                     <tr>
-                        <td><input type="text" name="sd_biz_tiers[slugs][]" value="<?php echo esc_attr( $slug ); ?>" class="regular-text" /></td>
+                        <td><input type="text" name="sd_biz_tiers[slugs][]" value="<?php echo esc_attr( $slug ); ?>" class="regular-text" readonly /></td>
                         <td><input type="text" name="sd_biz_tiers[labels][]" value="<?php echo esc_attr( $tier['label'] ?? '' ); ?>" class="regular-text" /></td>
                         <td><input type="number" name="sd_biz_tiers[amounts][]" value="<?php echo esc_attr( $tier['amount'] ?? 0 ); ?>" min="0" step="1" class="small-text" /></td>
                         <td><button type="button" class="button sd-remove-row">&times;</button></td>
@@ -948,14 +950,17 @@ class Settings {
 
         // Individual tiers.
         if ( isset( $_POST['sd_ind_tiers']['slugs'] ) ) {
-            $ind_tiers = self::parse_tier_input( $_POST['sd_ind_tiers'] );
-            $biz_tiers = self::parse_tier_input( $_POST['sd_biz_tiers'] ?? [] );
+            $ind_tiers = self::parse_tier_input( $_POST['sd_ind_tiers'], 'individual' );
+            $biz_tiers = self::parse_tier_input( $_POST['sd_biz_tiers'] ?? [], 'business' );
 
             $tiers = [
                 'individual' => $ind_tiers,
                 'business'   => $biz_tiers,
             ];
             Config::save_override( 'tiers', 'tiers', $tiers );
+
+            // Each level is sold as its own variation, at its price (#86).
+            Membership_Levels::sync_variations();
         }
 
         // Pet species.
@@ -1001,21 +1006,26 @@ class Settings {
      * @param array $input POST data with slugs, labels, amounts arrays.
      * @return array Parsed tier data keyed by slug.
      */
-    private static function parse_tier_input( array $input ): array {
+    private static function parse_tier_input( array $input, string $type ): array {
         $slugs   = array_map( 'sanitize_key', $input['slugs'] ?? [] );
         $labels  = array_map( 'sanitize_text_field', $input['labels'] ?? [] );
         $amounts = array_map( 'absint', $input['amounts'] ?? [] );
+
+        // The screen edits a level's label and price. Its benefits, which
+        // the form and the welcome email list, were dropped on every save.
+        $stored = (array) ( Config::get_item( 'tiers', 'tiers', [] )[ $type ] ?? [] );
 
         $tiers = [];
         foreach ( $slugs as $i => $slug ) {
             if ( empty( $slug ) || empty( $labels[ $i ] ) ) {
                 continue;
             }
-            $tiers[ $slug ] = [
+            $tiers[ $slug ] = array_merge( (array) ( $stored[ $slug ] ?? [] ), [
                 'slug'   => $slug,
                 'label'  => $labels[ $i ],
                 'amount' => $amounts[ $i ] ?? 0,
-            ];
+            ] );
+            unset( $tiers[ $slug ]['name'], $tiers[ $slug ]['price'] );
         }
         return $tiers;
     }

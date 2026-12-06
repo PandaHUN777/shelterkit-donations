@@ -16,6 +16,7 @@ namespace Starter_Shelter\Admin;
 
 use Starter_Shelter\Core\Allocations;
 use Starter_Shelter\Core\Config;
+use Starter_Shelter\Core\Membership_Levels;
 use Starter_Shelter\WooCommerce\Product_Mapper;
 
 /**
@@ -268,6 +269,9 @@ class Product_Sync_Checker {
 		// Check each expected term has a variation with correct price.
 		// Match flexibly: variations may have price suffixes ("Single Membership - $10")
 		// or different labels ("Person" vs "In Memory of a Person") from config.
+		$level_type = self::level_type( $definition['config_source'] );
+		$link_meta  = $level_type ? Membership_Levels::VARIATION_META : Allocations::VARIATION_META;
+
 		$variation_list = [];
 		foreach ( $variations as $variation ) {
 			foreach ( $variation['attributes'] as $attr_name => $attr_val ) {
@@ -276,7 +280,7 @@ class Product_Sync_Checker {
 					'value'  => trim( $attr_val ),
 					'slug'   => sanitize_title( $attr_val ),
 					'price'  => (float) ( $variation['display_price'] ?? 0 ),
-					'linked' => (string) get_post_meta( $variation['variation_id'], Allocations::VARIATION_META, true ),
+					'linked' => (string) get_post_meta( $variation['variation_id'], $link_meta, true ),
 				];
 			}
 		}
@@ -284,7 +288,12 @@ class Product_Sync_Checker {
 		$matched_variation_ids = [];
 
 		foreach ( $expected_terms as $term ) {
-			$match = self::find_matching_variation( $term, $variation_list );
+			// A level's variation is the one checkout sells it as. The looser
+			// matching below found "Patron - $750" for Patron while checkout
+			// put every membership on the first variation (#86).
+			$match = $level_type
+				? self::variation_entry( Membership_Levels::find_variation_id( $product, $term['slug'], $level_type ), $variation_list )
+				: self::find_matching_variation( $term, $variation_list );
 
 			if ( ! $match ) {
 				$result['issues'][] = self::issue(
@@ -353,30 +362,15 @@ class Product_Sync_Checker {
 				);
 
 			case 'tiers_individual':
-				$all_tiers = Config::get_item( 'tiers', 'tiers', [] );
-				$tiers = $all_tiers['individual'] ?? [];
-				return array_map(
-					fn( $slug, $tier ) => [
-						'label' => $tier['label'] ?? $tier['name'] ?? ucfirst( $slug ),
-						'slug'  => $slug,
-						'price' => (float) ( $tier['amount'] ?? $tier['price'] ?? 0 ),
-					],
-					array_keys( $tiers ),
-					array_values( $tiers )
-				);
-
 			case 'tiers_business':
-				$all_tiers = Config::get_item( 'tiers', 'tiers', [] );
-				$tiers = $all_tiers['business'] ?? [];
-				return array_map(
-					fn( $slug, $tier ) => [
-						'label' => $tier['label'] ?? $tier['name'] ?? ucfirst( $slug ),
-						'slug'  => $slug,
-						'price' => (float) ( $tier['amount'] ?? $tier['price'] ?? 0 ),
+				return array_values( array_map(
+					static fn( array $level ) => [
+						'label' => $level['label'],
+						'slug'  => $level['slug'],
+						'price' => $level['amount'],
 					],
-					array_keys( $tiers ),
-					array_values( $tiers )
-				);
+					Membership_Levels::all( (string) self::level_type( $source ) )
+				) );
 
 			case 'memorial_types':
 				$types = Config::get_item( 'settings', 'memorial_types', [] );
@@ -548,6 +542,31 @@ class Product_Sync_Checker {
 	}
 
 	/**
+	 * The membership type a config source lists the levels of, or null.
+	 *
+	 * @param string $source Config source key.
+	 */
+	private static function level_type( string $source ): ?string {
+		return [ 'tiers_individual' => 'individual', 'tiers_business' => 'business' ][ $source ] ?? null;
+	}
+
+	/**
+	 * A variation's entry in the list, by ID.
+	 *
+	 * @param int   $variation_id   Variation ID, or 0.
+	 * @param array $variation_list All variation data.
+	 * @return array|null
+	 */
+	private static function variation_entry( int $variation_id, array $variation_list ): ?array {
+		foreach ( $variation_list as $v ) {
+			if ( (int) $v['id'] === $variation_id ) {
+				return $v;
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Create an issue array.
 	 *
 	 * @since 2.1.0
@@ -642,9 +661,11 @@ class Product_Sync_Checker {
 				$changed = true;
 			}
 
-			if ( 'allocations' === $definition['config_source'] ) {
-				// Donation variations are linked to their fund by slug; the same
-				// routine runs on activation and when the fund list is saved (#21).
+			$level_type = self::level_type( $definition['config_source'] );
+			if ( 'allocations' === $definition['config_source'] || $level_type ) {
+				// Donation variations are linked to their fund by slug, and
+				// membership variations to their level (#86); the same routine
+				// runs on activation and when the list is saved (#21).
 				// It loads and saves the parent itself, so save the fixes made
 				// above first and reload afterwards. Otherwise one copy overwrites
 				// the other, and the reload threw away the visibility and tax
@@ -652,7 +673,8 @@ class Product_Sync_Checker {
 				if ( $changed ) {
 					$product->save();
 				}
-				foreach ( Allocations::sync_variations() as $detail ) {
+				$synced = $level_type ? Membership_Levels::sync_type( $level_type ) : Allocations::sync_variations();
+				foreach ( $synced as $detail ) {
 					$result['details'][] = $sku . ': ' . $detail;
 					$changed            = true;
 				}
