@@ -338,6 +338,10 @@
             "type": "integer",
             "default": 5,
             "description": "Maximum items to return across all three CPTs."
+          },
+          "donor_id": {
+            "type": "integer",
+            "description": "Only this donor's gifts, as the Donor Dashboard block's Recent Gifts lists them."
           }
         }
       },
@@ -346,7 +350,7 @@
         "properties": {
           "items": {
             "type": "array",
-            "description": "Each item: { type, id, post_date, created_ts, amount, donor_id, donor_name, is_anonymous, tier, honoree_name }."
+            "description": "Each item: { type, id, post_date, created_ts, amount, donor_id, donor_name, is_anonymous, allocation (donations), tier and membership_type (memberships), honoree_name and dedication_type (memorials) }."
           }
         }
       }

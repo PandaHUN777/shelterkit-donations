@@ -312,6 +312,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     `skdon_cart_nonce` AJAX action returns a fresh add-to-cart nonce. The
     shared config's REST `nonce`, and the Memorial Wall's `restNonce`, are
     empty for a visitor who isn't logged in.
+- **The Donor Dashboard's Recent Gifts lists memberships and memorial
+  gifts** (#92), as the gift count and lifetime giving beside it count
+  them. It listed donations only, each labelled "General" from a field
+  nothing writes. Each gift now says what it was for: a donation its fund,
+  such as "Medical Care", a membership its level, such as "Patron
+  Membership", and a memorial gift "In memory of Bella" or "In honor of
+  Bella". A refunded gift isn't listed, as it isn't counted.
+  - For developers: the `shelter-reports/recent-activity` ability takes a
+    `donor_id`, for one donor's gifts. Each item carries a donation's
+    `allocation`, a membership's `membership_type` and a memorial gift's
+    `dedication_type`. `Helpers\gift_label()` describes a gift from such an
+    item.
 - For developers: `Helpers\get_tier_label()` takes the membership type as a
   second argument. Reports' `memberships.by_tier` is keyed by type and
   slug ("business:contributing"), and each entry carries its `type`,

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T18:29:20+00:00\n"
+"POT-Creation-Date: 2026-12-06T19:05:59+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -195,14 +195,14 @@ msgstr ""
 
 #: blocks/donation-form/render.php:50
 #: includes/blocks/register-editor.php:106
-#: includes/core/helpers.php:1428
+#: includes/core/helpers.php:1467
 #: includes/rest/class-rest-controller.php:569
 msgid "General Fund"
 msgstr ""
 
 #: blocks/donation-form/render.php:51
 #: includes/blocks/register-editor.php:107
-#: includes/core/helpers.php:1429
+#: includes/core/helpers.php:1468
 #: includes/rest/class-rest-controller.php:570
 msgid "Medical Care"
 msgstr ""
@@ -265,7 +265,7 @@ msgstr ""
 msgid "Secure donation powered by WooCommerce"
 msgstr ""
 
-#: blocks/donor-dashboard/render.php:26
+#: blocks/donor-dashboard/render.php:27
 msgid "Please log in to view your donor dashboard."
 msgstr ""
 
@@ -937,21 +937,21 @@ msgstr ""
 msgid "orders with a refund to match to a gift"
 msgstr ""
 
-#: includes/abilities/reports.php:780
-#: includes/abilities/reports.php:1046
+#: includes/abilities/reports.php:791
+#: includes/abilities/reports.php:1057
 msgid "Valid campaign ID is required."
 msgstr ""
 
-#: includes/abilities/reports.php:789
-#: includes/abilities/reports.php:1055
+#: includes/abilities/reports.php:800
+#: includes/abilities/reports.php:1066
 #: includes/rest/class-rest-controller.php:267
 msgid "Campaign not found."
 msgstr ""
 
 #. translators: %d: number of members goal.
-#: includes/abilities/reports.php:832
-#: includes/abilities/reports.php:1005
-#: includes/abilities/reports.php:1077
+#: includes/abilities/reports.php:843
+#: includes/abilities/reports.php:1016
+#: includes/abilities/reports.php:1088
 #, php-format
 msgid "%d member"
 msgid_plural "%d members"
@@ -959,8 +959,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of members remaining to reach the goal.
-#: includes/abilities/reports.php:834
-#: includes/abilities/reports.php:1007
+#: includes/abilities/reports.php:845
+#: includes/abilities/reports.php:1018
 #, php-format
 msgid "%d to go"
 msgid_plural "%d to go"
@@ -1583,6 +1583,7 @@ msgstr ""
 #: includes/admin/class-activity-log.php:1713
 #: includes/admin/class-list-columns.php:113
 #: includes/admin/class-reports.php:806
+#: includes/core/helpers.php:633
 msgid "Donation"
 msgstr ""
 
@@ -5049,19 +5050,19 @@ msgid "— Select Campaign —"
 msgstr ""
 
 #: includes/blocks/register-editor.php:108
-#: includes/core/helpers.php:1430
+#: includes/core/helpers.php:1469
 #: includes/rest/class-rest-controller.php:571
 msgid "Food & Supplies"
 msgstr ""
 
 #: includes/blocks/register-editor.php:109
-#: includes/core/helpers.php:1431
+#: includes/core/helpers.php:1470
 #: includes/rest/class-rest-controller.php:572
 msgid "Facility Improvements"
 msgstr ""
 
 #: includes/blocks/register-editor.php:110
-#: includes/core/helpers.php:1432
+#: includes/core/helpers.php:1471
 #: includes/rest/class-rest-controller.php:573
 msgid "Rescue Operations"
 msgstr ""
@@ -5165,40 +5166,56 @@ msgstr[1] ""
 msgid "See memorials waiting to notify the family"
 msgstr ""
 
-#: includes/core/helpers.php:645
-#: includes/core/helpers.php:677
-#: includes/core/helpers.php:733
+#: includes/core/helpers.php:621
+msgid "Memorial gift"
+msgstr ""
+
+#. translators: %s: the name of the person or pet the gift honors.
+#: includes/core/helpers.php:625
+#, php-format
+msgid "In honor of %s"
+msgstr ""
+
+#. translators: %s: the name of the person or pet the gift remembers.
+#: includes/core/helpers.php:628
+#, php-format
+msgid "In memory of %s"
+msgstr ""
+
+#: includes/core/helpers.php:684
+#: includes/core/helpers.php:716
+#: includes/core/helpers.php:772
 msgid "The donor has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:697
+#: includes/core/helpers.php:736
 #: includes/cron/class-renewal-reminder.php:278
 msgid "The member has no email address."
 msgstr ""
 
-#: includes/core/helpers.php:742
+#: includes/core/helpers.php:781
 msgid "The giving summary isn't available."
 msgstr ""
 
 #. translators: %d: a year.
-#: includes/core/helpers.php:758
+#: includes/core/helpers.php:797
 #, php-format
 msgid "The donor has no gifts recorded in %d."
 msgstr ""
 
-#: includes/core/helpers.php:913
+#: includes/core/helpers.php:952
 msgid "WooCommerce's emails aren't available."
 msgstr ""
 
-#: includes/core/helpers.php:916
+#: includes/core/helpers.php:955
 msgid "This email is turned off under WooCommerce → Settings → Emails."
 msgstr ""
 
-#: includes/core/helpers.php:919
+#: includes/core/helpers.php:958
 msgid "The email could not be sent."
 msgstr ""
 
-#: includes/core/helpers.php:1120
+#: includes/core/helpers.php:1159
 msgid "A valid email address is required."
 msgstr ""
 
