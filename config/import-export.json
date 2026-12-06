@@ -148,11 +148,6 @@
             "default": true
           },
           {
-            "key": "skip_errors",
-            "label": "Skip rows with errors",
-            "default": true
-          },
-          {
             "key": "skip_duplicates",
             "label": "Skip rows already imported",
             "default": true
@@ -391,11 +386,6 @@
           {
             "key": "create_donors",
             "label": "Create donors if not found",
-            "default": true
-          },
-          {
-            "key": "skip_errors",
-            "label": "Skip rows with errors",
             "default": true
           },
           {
@@ -665,11 +655,6 @@
             "default": true
           },
           {
-            "key": "skip_errors",
-            "label": "Skip rows with errors",
-            "default": true
-          },
-          {
             "key": "skip_duplicates",
             "label": "Skip rows already imported",
             "default": true
@@ -892,11 +877,6 @@
             "key": "update_existing",
             "label": "Update existing donors (matched by email)",
             "default": true
-          },
-          {
-            "key": "skip_errors",
-            "label": "Skip rows with errors",
-            "default": true
           }
         ],
         "template": {
@@ -931,7 +911,7 @@
       "description": "Square's Item Detail export (Reports, Item sales, Export, Item Detail CSV), read by Square_Export and imported as donations (#80)",
       "entity_type": "donations",
       "required": ["Date", "Category", "Item", "Net Sales", "Transaction ID"],
-      "optional": ["Time", "Price Point Name", "Itemization Type", "Event Type", "Customer Name", "Payment ID"]
+      "optional": ["Time", "Time Zone", "Price Point Name", "Itemization Type", "Event Type", "Customer Name", "Payment ID"]
     }
   }
 }

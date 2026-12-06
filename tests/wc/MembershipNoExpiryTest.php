@@ -509,7 +509,7 @@ final class MembershipNoExpiryTest extends WP_UnitTestCase {
 		require_once dirname( __DIR__, 2 ) . '/includes/admin/import-export/class-csv-importer.php';
 		$this->path = wp_tempnam( 'memberships.csv' );
 		file_put_contents( $this->path, "email,membership_type,tier,amount,start_date,end_date\n" . $rows );
-		$started = CSV_Importer::start_import( 'memberships', $this->path, [ 'create_donors' => true, 'skip_errors' => false, 'skip_duplicates' => true, 'file_name' => 'memberships.csv' ] );
+		$started = CSV_Importer::start_import( 'memberships', $this->path, [ 'create_donors' => true, 'skip_duplicates' => true, 'file_name' => 'memberships.csv' ] );
 		do {
 			$batch = CSV_Importer::process_batch( $started['import_key'] );
 		} while ( ! $batch['done'] );

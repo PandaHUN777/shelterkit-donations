@@ -117,12 +117,15 @@ class Activator {
         // The activity log needs its table before the first event is logged.
         \Starter_Shelter\Admin\Activity_Log::create_table();
 
-        // Schedule product creation for after WooCommerce loads.
-        add_action( 'woocommerce_loaded', [ __CLASS__, 'maybe_create_products' ] );
-
-        // If WooCommerce is already loaded, run immediately.
-        if ( class_exists( 'WooCommerce' ) ) {
+        // The products need WooCommerce initialised. Activated together
+        // with WooCommerce from WP-CLI, WooCommerce is loaded but never
+        // initialised in that request, and each wc_get_product() logged a
+        // "called incorrectly" notice (#89). Then the products are made on
+        // woocommerce_init, or by admin_init on the next admin page.
+        if ( did_action( 'woocommerce_init' ) ) {
             self::maybe_create_products();
+        } else {
+            add_action( 'woocommerce_init', [ __CLASS__, 'maybe_create_products' ] );
         }
 
         // Flush rewrite rules.

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T19:05:59+00:00\n"
+"POT-Creation-Date: 2026-12-06T19:32:13+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -120,7 +120,7 @@ msgstr ""
 
 #: blocks/campaign-card/render.php:252
 #: includes/admin/class-dashboard-widget.php:455
-#: assets/js/admin-import-export.js:1035
+#: assets/js/admin-import-export.js:1078
 msgid "Donors"
 msgstr ""
 
@@ -229,8 +229,8 @@ msgstr ""
 
 #: blocks/donation-form/render.php:147
 #: includes/admin/class-quick-actions.php:393
-#: includes/woocommerce/class-cart-handler.php:606
-#: includes/woocommerce/class-cart-handler.php:640
+#: includes/woocommerce/class-cart-handler.php:609
+#: includes/woocommerce/class-cart-handler.php:643
 #: templates/emails/donation-receipt.php:58
 #: assets/js/memorial-panel.js:128
 msgid "Dedication"
@@ -503,7 +503,7 @@ msgid "Please list all family members to be included in your membership (e.g. \"
 msgstr ""
 
 #: blocks/membership-form/render.php:256
-#: includes/woocommerce/class-cart-handler.php:682
+#: includes/woocommerce/class-cart-handler.php:685
 msgid "Business Logo"
 msgstr ""
 
@@ -566,9 +566,9 @@ msgstr ""
 #: blocks/memorial-wall/render.php:305
 #: includes/blocks/register-stores.php:116
 #: includes/core/helpers.php:597
-#: includes/woocommerce/class-cart-handler.php:601
+#: includes/woocommerce/class-cart-handler.php:604
 #: templates/emails/memorial-confirmation.php:62
-#: assets/js/admin-import-export.js:863
+#: assets/js/admin-import-export.js:906
 #: assets/js/memorial-panel.js:131
 #: blocks/memorial-form/edit.js:62
 msgid "In Memory Of"
@@ -579,7 +579,7 @@ msgstr ""
 #: includes/admin/class-quick-actions.php:755
 #: includes/blocks/register-stores.php:115
 #: includes/core/helpers.php:596
-#: includes/woocommerce/class-cart-handler.php:600
+#: includes/woocommerce/class-cart-handler.php:603
 #: templates/emails/memorial-confirmation.php:62
 #: templates/emails/memorial-family-notification-plain.php:68
 #: templates/emails/memorial-family-notification.php:89
@@ -600,7 +600,7 @@ msgstr ""
 #: includes/admin/class-quick-actions.php:753
 #: includes/blocks/register-stores.php:120
 #: includes/core/helpers.php:541
-#: includes/woocommerce/class-cart-handler.php:613
+#: includes/woocommerce/class-cart-handler.php:616
 #: assets/js/memorial-panel.js:141
 #: blocks/memorial-form/edit.js:71
 msgid "Person"
@@ -615,7 +615,7 @@ msgstr ""
 #: includes/blocks/register-stores.php:119
 #: includes/blocks/register-stores.php:121
 #: includes/core/helpers.php:540
-#: includes/woocommerce/class-cart-handler.php:614
+#: includes/woocommerce/class-cart-handler.php:617
 #: assets/js/memorial-panel.js:142
 #: blocks/memorial-form/edit.js:72
 msgid "Pet"
@@ -632,7 +632,7 @@ msgstr ""
 
 #: blocks/memorial-form/render.php:145
 #: includes/admin/class-memorial-quick-add.php:297
-#: includes/woocommerce/class-cart-handler.php:624
+#: includes/woocommerce/class-cart-handler.php:627
 #: templates/emails/memorial-confirmation.php:71
 msgid "Species"
 msgstr ""
@@ -647,7 +647,7 @@ msgid "Gift Amount"
 msgstr ""
 
 #: blocks/memorial-form/render.php:168
-#: includes/woocommerce/class-cart-handler.php:631
+#: includes/woocommerce/class-cart-handler.php:634
 #: assets/js/memorial-panel.js:163
 msgid "Tribute Message"
 msgstr ""
@@ -760,7 +760,7 @@ msgstr[1] ""
 #: includes/woocommerce/class-my-account.php:1032
 #: templates/myaccount/annual-statement.php:46
 #: templates/myaccount/donor-dashboard.php:57
-#: assets/js/admin-import-export.js:1044
+#: assets/js/admin-import-export.js:1087
 #: assets/js/admin-legacy-sync.js:104
 #: assets/js/admin-legacy-sync.js:370
 msgid "Memorials"
@@ -1301,24 +1301,30 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records created.
+#. translators: %d: number of records the import created.
 #: includes/admin/class-activity-log.php:1325
-#, php-format
+#: assets/js/admin-import-export.js:526
+#, js-format,php-format
 msgid "%d created"
 msgid_plural "%d created"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records updated.
+#. translators: %d: number of records the import updated.
 #: includes/admin/class-activity-log.php:1327
-#, php-format
+#: assets/js/admin-import-export.js:532
+#, js-format,php-format
 msgid "%d updated"
 msgid_plural "%d updated"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows skipped.
+#. translators: %d: number of rows the import left as they were, such as donors already on file.
 #: includes/admin/class-activity-log.php:1329
-#, php-format
+#: assets/js/admin-import-export.js:546
+#, js-format,php-format
 msgid "%d skipped"
 msgid_plural "%d skipped"
 msgstr[0] ""
@@ -1390,7 +1396,7 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1454
 #: includes/admin/class-reports.php:192
-#: assets/js/admin-import-export.js:1013
+#: assets/js/admin-import-export.js:1056
 #: blocks/donor-stats/edit.js:36
 msgid "All Time"
 msgstr ""
@@ -1425,7 +1431,7 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1496
 #: includes/admin/class-reports.php:222
-#: assets/js/admin-import-export.js:99
+#: assets/js/admin-import-export.js:111
 msgid "Export CSV"
 msgstr ""
 
@@ -1841,12 +1847,12 @@ msgstr[1] ""
 #: includes/admin/class-reports.php:1003
 #: includes/admin/import-export/class-import-ajax-handler.php:78
 #: includes/admin/import-export/class-import-ajax-handler.php:133
-#: includes/admin/import-export/class-import-ajax-handler.php:188
-#: includes/admin/import-export/class-import-ajax-handler.php:218
-#: includes/admin/import-export/class-import-ajax-handler.php:268
-#: includes/admin/import-export/class-import-ajax-handler.php:367
-#: includes/admin/import-export/class-import-ajax-handler.php:393
-#: includes/admin/import-export/class-import-ajax-handler.php:436
+#: includes/admin/import-export/class-import-ajax-handler.php:187
+#: includes/admin/import-export/class-import-ajax-handler.php:217
+#: includes/admin/import-export/class-import-ajax-handler.php:267
+#: includes/admin/import-export/class-import-ajax-handler.php:365
+#: includes/admin/import-export/class-import-ajax-handler.php:391
+#: includes/admin/import-export/class-import-ajax-handler.php:434
 #: includes/woocommerce/class-order-handler.php:647
 msgid "Permission denied."
 msgstr ""
@@ -2007,13 +2013,13 @@ msgid "Week"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:135
-#: assets/js/admin-import-export.js:866
+#: assets/js/admin-import-export.js:909
 msgid "Month"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:136
 #: includes/admin/class-statements-page.php:204
-#: assets/js/admin-import-export.js:800
+#: assets/js/admin-import-export.js:843
 msgid "Year"
 msgstr ""
 
@@ -2056,7 +2062,7 @@ msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:258
 #: includes/admin/class-reports.php:186
-#: assets/js/admin-import-export.js:1014
+#: assets/js/admin-import-export.js:1057
 #: blocks/donor-stats/edit.js:34
 msgid "This Year"
 msgstr ""
@@ -2071,7 +2077,7 @@ msgstr ""
 #: includes/admin/class-reports.php:413
 #: includes/admin/class-reports.php:697
 #: includes/admin/class-reports.php:1104
-#: includes/woocommerce/class-cart-handler.php:656
+#: includes/woocommerce/class-cart-handler.php:659
 #: assets/js/memorial-panel.js:395
 msgid "Anonymous"
 msgstr ""
@@ -2100,7 +2106,7 @@ msgstr ""
 #: templates/emails/donor-annual-summary.php:58
 #: templates/myaccount/annual-statement.php:45
 #: templates/myaccount/donor-dashboard.php:53
-#: assets/js/admin-import-export.js:1009
+#: assets/js/admin-import-export.js:1052
 #: assets/js/admin-legacy-sync.js:102
 #: assets/js/admin-legacy-sync.js:360
 msgid "Donations"
@@ -2593,7 +2599,7 @@ msgstr ""
 
 #: includes/admin/class-import-export-page.php:74
 #: includes/admin/class-import-export-page.php:75
-#: assets/js/admin-import-export.js:987
+#: assets/js/admin-import-export.js:1030
 msgid "Import / Export"
 msgstr ""
 
@@ -2689,7 +2695,7 @@ msgstr ""
 #: includes/admin/class-reports.php:402
 #: includes/admin/class-reports.php:1102
 #: includes/admin/class-reports.php:1348
-#: includes/woocommerce/class-cart-handler.php:580
+#: includes/woocommerce/class-cart-handler.php:583
 #: templates/emails/donation-receipt.php:53
 #: templates/myaccount/giving-history.php:54
 msgid "Allocation"
@@ -2699,8 +2705,8 @@ msgstr ""
 #: includes/admin/class-reports.php:403
 #: includes/admin/class-reports.php:766
 #: includes/admin/class-reports.php:1103
-#: includes/woocommerce/class-cart-handler.php:590
-#: assets/js/admin-import-export.js:1126
+#: includes/woocommerce/class-cart-handler.php:593
+#: assets/js/admin-import-export.js:1167
 #: blocks/campaign-card/edit.js:24
 #: blocks/campaign-progress/edit.js:16
 #: blocks/donation-form/edit.js:91
@@ -2728,7 +2734,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1325
 #: includes/admin/class-reports.php:1374
 #: templates/emails/membership-welcome.php:58
-#: assets/js/admin-import-export.js:865
+#: assets/js/admin-import-export.js:908
 msgid "Type"
 msgstr ""
 
@@ -2739,7 +2745,7 @@ msgstr ""
 #: includes/admin/class-reports.php:1192
 #: includes/admin/class-reports.php:1377
 #: includes/admin/class-settings.php:1059
-#: assets/js/admin-import-export.js:195
+#: assets/js/admin-import-export.js:207
 #: assets/js/admin-legacy-sync.js:199
 msgid "Status"
 msgstr ""
@@ -2809,7 +2815,7 @@ msgstr ""
 #: includes/admin/class-reports.php:832
 #: includes/admin/class-reports.php:1227
 #: includes/admin/class-reports.php:1392
-#: assets/js/admin-import-export.js:1027
+#: assets/js/admin-import-export.js:1070
 msgid "Active"
 msgstr ""
 
@@ -2822,7 +2828,7 @@ msgstr ""
 #: includes/admin/class-reports.php:580
 #: includes/admin/class-reports.php:1227
 #: includes/admin/class-reports.php:1393
-#: assets/js/admin-import-export.js:1028
+#: assets/js/admin-import-export.js:1071
 msgid "Expired"
 msgstr ""
 
@@ -3023,7 +3029,7 @@ msgid "Additional notes (optional)..."
 msgstr ""
 
 #: includes/admin/class-logo-moderation.php:352
-#: assets/js/admin-import-export.js:932
+#: assets/js/admin-import-export.js:975
 #: assets/js/memorial-panel.js:323
 msgid "Cancel"
 msgstr ""
@@ -3423,7 +3429,7 @@ msgstr ""
 
 #: includes/admin/class-meta-boxes.php:252
 #: includes/admin/class-quick-add.php:811
-#: assets/js/admin-import-export.js:143
+#: assets/js/admin-import-export.js:155
 msgid "Remove"
 msgstr ""
 
@@ -3869,7 +3875,7 @@ msgstr ""
 #: includes/woocommerce/class-my-account.php:1031
 #: templates/emails/donor-annual-summary.php:72
 #: templates/myaccount/annual-statement.php:47
-#: assets/js/admin-import-export.js:1022
+#: assets/js/admin-import-export.js:1065
 #: assets/js/admin-legacy-sync.js:103
 #: assets/js/admin-legacy-sync.js:365
 msgid "Memberships"
@@ -4077,7 +4083,7 @@ msgstr ""
 
 #: includes/admin/class-reports.php:1171
 #: includes/emails/class-config-email.php:353
-#: includes/woocommerce/class-cart-handler.php:657
+#: includes/woocommerce/class-cart-handler.php:660
 msgid "Yes"
 msgstr ""
 
@@ -4756,53 +4762,71 @@ msgstr ""
 msgid "Could not create the backup archive."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:87
-#: includes/admin/import-export/class-csv-importer.php:362
-#: includes/admin/import-export/class-csv-importer.php:440
+#: includes/admin/import-export/class-csv-importer.php:91
+#: includes/admin/import-export/class-csv-importer.php:365
+#: includes/admin/import-export/class-csv-importer.php:443
 #: includes/admin/import-export/class-import-ajax-handler.php:93
 #: includes/admin/import-export/class-import-ajax-handler.php:150
-#: includes/admin/import-export/class-import-ajax-handler.php:281
-#: includes/admin/import-export/class-import-ajax-handler.php:332
+#: includes/admin/import-export/class-import-ajax-handler.php:280
+#: includes/admin/import-export/class-import-ajax-handler.php:330
 msgid "Invalid import type."
 msgstr ""
 
 #. translators: %s: ability name
-#: includes/admin/import-export/class-csv-importer.php:99
+#: includes/admin/import-export/class-csv-importer.php:103
 #, php-format
 msgid "Required ability \"%s\" is not registered. Ensure WordPress 6.9+ and abilities are loaded."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:373
-#: includes/admin/import-export/class-square-export.php:190
+#: includes/admin/import-export/class-csv-importer.php:376
+#: includes/admin/import-export/class-square-export.php:233
 msgid "Could not save uploaded file."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:429
+#: includes/admin/import-export/class-csv-importer.php:432
 msgid "Import session expired. Please start again."
 msgstr ""
 
+#. translators: %d: a column's position in the file, from 1.
+#: includes/admin/import-export/class-csv-importer.php:591
+#, php-format
+msgid "Column %d"
+msgstr ""
+
+#: includes/admin/import-export/class-csv-importer.php:593
+msgid "Row"
+msgstr ""
+
+#: includes/admin/import-export/class-csv-importer.php:593
+msgid "Error"
+msgstr ""
+
 #. translators: %s: ability name.
-#: includes/admin/import-export/class-csv-importer.php:695
+#: includes/admin/import-export/class-csv-importer.php:701
 #: includes/admin/legacy-sync/class-order-processor.php:151
 #, php-format
 msgid "Ability \"%s\" could not be loaded."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:963
+#: includes/admin/import-export/class-csv-importer.php:969
 #: includes/admin/import-export/class-legacy-memorial-parser.php:88
-#: includes/admin/import-export/class-square-export.php:99
+#: includes/admin/import-export/class-square-export.php:141
 msgid "Could not open file."
 msgstr ""
 
-#: includes/admin/import-export/class-csv-importer.php:969
-#: includes/admin/import-export/class-square-export.php:105
+#: includes/admin/import-export/class-csv-importer.php:975
+#: includes/admin/import-export/class-square-export.php:147
 msgid "Empty file or invalid CSV."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing column names.
-#: includes/admin/import-export/class-csv-importer.php:996
+#: includes/admin/import-export/class-csv-importer.php:1002
 #, php-format
 msgid "Missing required columns: %s"
+msgstr ""
+
+#: includes/admin/import-export/class-csv-importer.php:1079
+msgid "This row has more values than the file has columns."
 msgstr ""
 
 #. translators: %s: column name
@@ -4849,22 +4873,22 @@ msgstr ""
 
 #: includes/admin/import-export/class-import-ajax-handler.php:87
 #: includes/admin/import-export/class-import-ajax-handler.php:140
-#: includes/admin/import-export/class-import-ajax-handler.php:195
-#: includes/admin/import-export/class-import-ajax-handler.php:224
-#: includes/admin/import-export/class-import-ajax-handler.php:275
+#: includes/admin/import-export/class-import-ajax-handler.php:194
+#: includes/admin/import-export/class-import-ajax-handler.php:223
+#: includes/admin/import-export/class-import-ajax-handler.php:274
 msgid "File upload failed."
 msgstr ""
 
-#: includes/admin/import-export/class-import-ajax-handler.php:372
-#: includes/admin/import-export/class-import-ajax-handler.php:398
+#: includes/admin/import-export/class-import-ajax-handler.php:370
+#: includes/admin/import-export/class-import-ajax-handler.php:396
 msgid "Missing import key."
 msgstr ""
 
-#: includes/admin/import-export/class-import-ajax-handler.php:403
+#: includes/admin/import-export/class-import-ajax-handler.php:401
 msgid "No error data found or session expired."
 msgstr ""
 
-#: includes/admin/import-export/class-import-ajax-handler.php:443
+#: includes/admin/import-export/class-import-ajax-handler.php:441
 msgid "Invalid template type."
 msgstr ""
 
@@ -4875,13 +4899,13 @@ msgid "Memorial for \"%s\" by this donor already exists."
 msgstr ""
 
 #. translators: %s: a column name in Square's export, such as "Transaction ID".
-#: includes/admin/import-export/class-square-export.php:116
+#: includes/admin/import-export/class-square-export.php:158
 #, php-format
 msgid "This isn't Square's Item Detail export: it has no \"%s\" column. In Square, export it from Reports → Item sales → Export → Item Detail CSV."
 msgstr ""
 
 #. translators: 1: number of lines in the file, 2: a Square category name, such as "Donations".
-#: includes/admin/import-export/class-square-export.php:243
+#: includes/admin/import-export/class-square-export.php:286
 #, php-format
 msgid "None of the %1$s line in this export is a donation. A donation is an item in the \"%2$s\" category, an item or variation named after one of your funds, or a custom amount when that box is checked."
 msgid_plural "None of the %1$s lines in this export is a donation. A donation is an item in the \"%2$s\" category, an item or variation named after one of your funds, or a custom amount when that box is checked."
@@ -4889,7 +4913,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of lines in the file.
-#: includes/admin/import-export/class-square-export.php:255
+#: includes/admin/import-export/class-square-export.php:298
 #, php-format
 msgid "None of the %s line in this export is a donation. A donation is an item or variation named after one of your funds, or a custom amount when that box is checked."
 msgid_plural "None of the %s lines in this export is a donation. A donation is an item or variation named after one of your funds, or a custom amount when that box is checked."
@@ -4897,19 +4921,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of gifts found in Square's export.
-#: includes/admin/import-export/class-square-export.php:268
+#: includes/admin/import-export/class-square-export.php:311
 #, php-format
 msgid "Found %s gift to import."
 msgid_plural "Found %s gifts to import."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/import-export/class-square-export.php:278
+#: includes/admin/import-export/class-square-export.php:321
 msgid "Donation lines of one sale that go to the same fund are added together as one gift."
 msgstr ""
 
 #. translators: %s: number of lines that are not donations.
-#: includes/admin/import-export/class-square-export.php:284
+#: includes/admin/import-export/class-square-export.php:327
 #, php-format
 msgid "%s other sale was left out."
 msgid_plural "%s other sales were left out."
@@ -4917,7 +4941,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of refunded donation lines.
-#: includes/admin/import-export/class-square-export.php:297
+#: includes/admin/import-export/class-square-export.php:340
 #, php-format
 msgid "%s refund was left out. If that gift was imported before, remove it on the Donations screen."
 msgid_plural "%s refunds were left out. If those gifts were imported before, remove them on the Donations screen."
@@ -4925,12 +4949,24 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of gifts, 2: a fund's name, such as "General Fund".
-#: includes/admin/import-export/class-square-export.php:310
+#: includes/admin/import-export/class-square-export.php:353
 #, php-format
 msgid "%1$s gift doesn't name a fund, so it goes to %2$s."
 msgid_plural "%1$s gifts don't name a fund, so they go to %2$s."
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: %s: a time zone as Square's export names it.
+#: includes/admin/import-export/class-square-export.php:369
+#, php-format
+msgid "This import doesn't recognise Square's time zone, \"%s\", so the sales' times are read in the site's time zone. Check the dates before importing."
+msgstr ""
+
+#. translators: %s: a time zone as Square's export names it, such as "Pacific Time (US & Canada)".
+#: includes/admin/import-export/class-square-export.php:375
+#, php-format
+msgid "Square's times are in %s. They are converted to the site's time zone."
+msgstr ""
 
 #: includes/admin/legacy-sync/class-legacy-input-builder.php:164
 msgid "In Loving Memory"
@@ -5100,7 +5136,7 @@ msgid "Added to cart successfully!"
 msgstr ""
 
 #: includes/blocks/register-stores.php:105
-#: includes/woocommerce/class-cart-handler.php:856
+#: includes/woocommerce/class-cart-handler.php:859
 msgid "Please enter a valid donation amount."
 msgstr ""
 
@@ -5129,7 +5165,7 @@ msgid "Please enter your business name."
 msgstr ""
 
 #: includes/blocks/register-stores.php:112
-#: includes/woocommerce/class-cart-handler.php:213
+#: includes/woocommerce/class-cart-handler.php:214
 msgid "Could not add to cart. Please try again."
 msgstr ""
 
@@ -5138,7 +5174,7 @@ msgid "Network error. Please check your connection."
 msgstr ""
 
 #: includes/blocks/register-stores.php:114
-#: includes/woocommerce/class-cart-handler.php:90
+#: includes/woocommerce/class-cart-handler.php:91
 msgid "This page is out of date. Please reload it and try again."
 msgstr ""
 
@@ -5440,85 +5476,85 @@ msgstr ""
 msgid "Displays an individual memorial tribute with honoree name, message, and donor attribution."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:100
+#: includes/woocommerce/class-cart-handler.php:101
 msgid "Please wait a moment before adding another item."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:110
+#: includes/woocommerce/class-cart-handler.php:111
 msgid "Please enter a valid amount."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:119
+#: includes/woocommerce/class-cart-handler.php:120
 msgid "Donation product not configured. Please contact the site administrator."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:127
+#: includes/woocommerce/class-cart-handler.php:128
 msgid "Product not found."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:155
+#: includes/woocommerce/class-cart-handler.php:156
 msgid "Please choose where your gift should go."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:169
+#: includes/woocommerce/class-cart-handler.php:170
 msgid "Please choose a membership level."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:218
+#: includes/woocommerce/class-cart-handler.php:219
 msgid "Added to cart successfully."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:421
+#: includes/woocommerce/class-cart-handler.php:423
 msgid "No variations available for this product."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:479
+#: includes/woocommerce/class-cart-handler.php:481
 msgid "Could not find a matching product variation."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:617
+#: includes/woocommerce/class-cart-handler.php:620
 #: assets/js/memorial-panel.js:138
 msgid "Honoree Type"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:648
+#: includes/woocommerce/class-cart-handler.php:651
 #: assets/js/memorial-panel.js:338
 msgid "Donor Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:664
+#: includes/woocommerce/class-cart-handler.php:667
 #: templates/emails/membership-renewal.php:78
 #: templates/emails/membership-welcome.php:54
 msgid "Membership Level"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:672
+#: includes/woocommerce/class-cart-handler.php:675
 #: templates/emails/membership-welcome.php:63
 msgid "Business Name"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:683
+#: includes/woocommerce/class-cart-handler.php:686
 msgid "Uploaded (pending review)"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:685
+#: includes/woocommerce/class-cart-handler.php:688
 msgid "Pending review"
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:795
+#: includes/woocommerce/class-cart-handler.php:798
 msgid "Logo must be a PNG or JPG file."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:804
+#: includes/woocommerce/class-cart-handler.php:807
 msgid "Logo must be under 2MB."
 msgstr ""
 
-#: includes/woocommerce/class-cart-handler.php:814
+#: includes/woocommerce/class-cart-handler.php:817
 msgid "Logo upload failed. Please try again."
 msgstr ""
 
 #. translators: %s: maximum amount
-#: includes/woocommerce/class-cart-handler.php:866
+#: includes/woocommerce/class-cart-handler.php:869
 #, php-format
 msgid "The maximum donation amount is %s."
 msgstr ""
@@ -6695,300 +6731,312 @@ msgstr ""
 msgid "View Memorial →"
 msgstr ""
 
-#: assets/js/admin-import-export.js:71
+#: assets/js/admin-import-export.js:83
 msgid "records"
 msgstr ""
 
-#: assets/js/admin-import-export.js:156
+#: assets/js/admin-import-export.js:168
 msgid "Drag and drop a CSV file here"
 msgstr ""
 
-#: assets/js/admin-import-export.js:166
+#: assets/js/admin-import-export.js:178
 msgid "Select File"
 msgstr ""
 
 #. translators: %d: number of additional rows not shown.
-#: assets/js/admin-import-export.js:222
+#: assets/js/admin-import-export.js:234
 #, js-format
 msgid "... and %d more rows"
 msgstr ""
 
-#: assets/js/admin-import-export.js:342
-#: assets/js/admin-import-export.js:348
+#: assets/js/admin-import-export.js:354
+#: assets/js/admin-import-export.js:360
 msgid "The file could not be read."
 msgstr ""
 
 #. translators: %1$d: current row number being processed; %2$d: total number of rows.
-#: assets/js/admin-import-export.js:489
+#: assets/js/admin-import-export.js:501
 #, js-format
 msgid "Processing row %1$d of %2$d..."
 msgstr ""
 
-#: assets/js/admin-import-export.js:510
-#: assets/js/admin-import-export.js:906
+#: assets/js/admin-import-export.js:522
+#: assets/js/admin-import-export.js:949
 msgid "Import Complete!"
 msgstr ""
 
-#: assets/js/admin-import-export.js:520
+#. translators: %d: number of rows the import left out because they were imported before.
+#: assets/js/admin-import-export.js:540
+#, js-format
+msgid "%d already imported"
+msgid_plural "%d already imported"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rows that could not be imported.
+#: assets/js/admin-import-export.js:552
+#, js-format
+msgid "%d not imported"
+msgid_plural "%d not imported"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/admin-import-export.js:557
+msgid "The error report lists each row that was not imported, with the reason. Correct those rows and import them again."
+msgstr ""
+
+#: assets/js/admin-import-export.js:563
 msgid "Download Error Report (CSV)"
 msgstr ""
 
-#: assets/js/admin-import-export.js:538
+#: assets/js/admin-import-export.js:581
 msgid "Required: "
 msgstr ""
 
-#: assets/js/admin-import-export.js:542
+#: assets/js/admin-import-export.js:585
 msgid "Optional: "
 msgstr ""
 
-#: assets/js/admin-import-export.js:582
+#: assets/js/admin-import-export.js:625
 msgid "Analyzing file..."
 msgstr ""
 
 #. translators: %1$d: total number of rows found; %2$d: number of valid rows.
-#: assets/js/admin-import-export.js:593
+#: assets/js/admin-import-export.js:636
 #, js-format
 msgid "Preview: %1$d rows found, %2$d valid"
 msgstr ""
 
-#: assets/js/admin-import-export.js:623
+#: assets/js/admin-import-export.js:666
 msgid "Download Template"
 msgstr ""
 
-#: assets/js/admin-import-export.js:630
-#: assets/js/admin-import-export.js:939
+#: assets/js/admin-import-export.js:673
+#: assets/js/admin-import-export.js:982
 msgid "Importing..."
 msgstr ""
 
 #. translators: %d: number of rows to import.
-#: assets/js/admin-import-export.js:633
+#: assets/js/admin-import-export.js:676
 #, js-format
 msgid "Import %d Rows"
 msgstr ""
 
 #. translators: %1$d: number of memorials to import; %2$d: target year.
-#: assets/js/admin-import-export.js:724
+#: assets/js/admin-import-export.js:767
 #, js-format
 msgid "Import %1$d memorials for year %2$d?"
 msgstr ""
 
-#: assets/js/admin-import-export.js:776
+#: assets/js/admin-import-export.js:819
 msgid "Legacy Memorial Import"
 msgstr ""
 
-#: assets/js/admin-import-export.js:788
+#: assets/js/admin-import-export.js:831
 msgid "Shelter Format"
 msgstr ""
 
-#: assets/js/admin-import-export.js:794
+#: assets/js/admin-import-export.js:837
 msgid "Import memorials from the shelter's legacy CSV format (In Memory Of, By, pet columns with month headers)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:809
+#: assets/js/admin-import-export.js:852
 msgid "Default Amount ($)"
 msgstr ""
 
-#: assets/js/admin-import-export.js:822
+#: assets/js/admin-import-export.js:865
 msgid "Skip duplicate honoree/donor combinations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:836
+#: assets/js/admin-import-export.js:879
 msgid "Parsing file..."
 msgstr ""
 
 #. translators: %d: number of memorials found in the file.
-#: assets/js/admin-import-export.js:843
+#: assets/js/admin-import-export.js:886
 #, js-format
 msgid "Found %d memorials"
 msgstr ""
 
 #. translators: %1$d: number of people; %2$d: number of pets; %3$s: comma-separated list of months found.
-#: assets/js/admin-import-export.js:847
+#: assets/js/admin-import-export.js:890
 #, js-format
 msgid "%1$d people, %2$d pets • Months: %3$s"
 msgstr ""
 
-#: assets/js/admin-import-export.js:864
+#: assets/js/admin-import-export.js:907
 msgid "By"
 msgstr ""
 
 #. translators: %d: number of additional rows not shown.
-#: assets/js/admin-import-export.js:894
+#: assets/js/admin-import-export.js:937
 #, js-format
 msgid "... and %d more"
 msgstr ""
 
 #. translators: %d: number of memorials created.
-#: assets/js/admin-import-export.js:909
+#: assets/js/admin-import-export.js:952
 #, js-format
 msgid "Created: %d memorials"
 msgstr ""
 
 #. translators: %d: number of duplicate memorials skipped.
-#: assets/js/admin-import-export.js:911
+#: assets/js/admin-import-export.js:954
 #, js-format
 msgid "Skipped: %d duplicates"
 msgstr ""
 
 #. translators: %d: number of new donor records created.
-#: assets/js/admin-import-export.js:913
+#: assets/js/admin-import-export.js:956
 #, js-format
 msgid "New donors created: %d"
 msgstr ""
 
 #. translators: %d: number of errors encountered during import.
-#: assets/js/admin-import-export.js:916
+#: assets/js/admin-import-export.js:959
 #, js-format
 msgid "Errors: %d"
 msgstr ""
 
 #. translators: %d: number of memorials to import.
-#: assets/js/admin-import-export.js:942
+#: assets/js/admin-import-export.js:985
 #, js-format
 msgid "Import %d Memorials"
 msgstr ""
 
-#: assets/js/admin-import-export.js:982
+#: assets/js/admin-import-export.js:1025
 msgid "Export Data"
 msgstr ""
 
-#: assets/js/admin-import-export.js:983
+#: assets/js/admin-import-export.js:1026
 msgid "Import Data"
 msgstr ""
 
-#: assets/js/admin-import-export.js:998
+#: assets/js/admin-import-export.js:1041
 msgid "Export your shelter data to CSV files."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1010
+#: assets/js/admin-import-export.js:1053
 msgid "All donation records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1015
+#: assets/js/admin-import-export.js:1058
 msgid "Last Year"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1023
+#: assets/js/admin-import-export.js:1066
 msgid "Membership records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1026
+#: assets/js/admin-import-export.js:1069
 #: assets/js/admin-legacy-sync.js:88
 #: blocks/memorial-wall/edit.js:150
 msgid "All"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1036
+#: assets/js/admin-import-export.js:1079
 msgid "Donor profiles."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1045
+#: assets/js/admin-import-export.js:1088
 msgid "Memorial tributes."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1056
+#: assets/js/admin-import-export.js:1099
 msgid "Import data from CSV files."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1067
+#: assets/js/admin-import-export.js:1110
 msgid "Import Donors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1068
+#: assets/js/admin-import-export.js:1111
 msgid "Import donor records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1075
+#: assets/js/admin-import-export.js:1118
 msgid "Update existing donors"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1076
-#: assets/js/admin-import-export.js:1090
-#: assets/js/admin-import-export.js:1133
-#: assets/js/admin-import-export.js:1153
-#: assets/js/admin-import-export.js:1173
-msgid "Skip rows with errors"
-msgstr ""
-
-#: assets/js/admin-import-export.js:1081
+#: assets/js/admin-import-export.js:1123
 msgid "Import Donations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1082
+#: assets/js/admin-import-export.js:1124
 msgid "Import donation records."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1089
-#: assets/js/admin-import-export.js:1132
-#: assets/js/admin-import-export.js:1152
-#: assets/js/admin-import-export.js:1172
+#: assets/js/admin-import-export.js:1131
+#: assets/js/admin-import-export.js:1173
+#: assets/js/admin-import-export.js:1192
+#: assets/js/admin-import-export.js:1211
 msgid "Create donors if not found"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1093
-#: assets/js/admin-import-export.js:1136
-#: assets/js/admin-import-export.js:1156
+#: assets/js/admin-import-export.js:1134
 #: assets/js/admin-import-export.js:1176
+#: assets/js/admin-import-export.js:1195
+#: assets/js/admin-import-export.js:1214
 msgid "Skip rows already imported"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1094
+#: assets/js/admin-import-export.js:1135
 msgid "A row with a transaction_id is matched by its transaction ID, amount and fund. A row without one is matched by email, amount, date and fund, so two such gifts that match on all four count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1101
+#: assets/js/admin-import-export.js:1142
 msgid "Import Donations from Square"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1102
+#: assets/js/admin-import-export.js:1143
 msgid "Square's Item Detail export, from Reports → Item sales → Export. Its donations are imported; other sales are left out."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1112
+#: assets/js/admin-import-export.js:1153
 msgid "Donation category in Square"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1113
+#: assets/js/admin-import-export.js:1154
 msgid "Items in this category are donations, and so are items or variations named after one of your funds, which go to that fund. Leave it empty if donations have no category of their own."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1119
+#: assets/js/admin-import-export.js:1160
 msgid "Custom amounts are donations"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1120
+#: assets/js/admin-import-export.js:1161
 msgid "Check this when amounts typed in at the register, not rung up as an item, were all donations."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1127
+#: assets/js/admin-import-export.js:1168
 msgid "Adds every gift in the file to this campaign, such as the event it was taken at. A new name creates the campaign."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1137
+#: assets/js/admin-import-export.js:1177
 msgid "A gift is matched by its Square Transaction ID, amount and fund, so exporting the same days again adds nothing."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1144
+#: assets/js/admin-import-export.js:1184
 msgid "Import Memorials"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1145
+#: assets/js/admin-import-export.js:1185
 msgid "Import memorial donations (in memory/honor)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1157
+#: assets/js/admin-import-export.js:1196
 msgid "A row is matched by email, honoree, amount and date, so two gifts that match on all four count once."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1164
+#: assets/js/admin-import-export.js:1203
 msgid "Import Memberships"
 msgstr ""
 
-#: assets/js/admin-import-export.js:1165
+#: assets/js/admin-import-export.js:1204
 msgid "Import membership records (individual, family, business)."
 msgstr ""
 
-#: assets/js/admin-import-export.js:1177
+#: assets/js/admin-import-export.js:1215
 msgid "A row is matched by email, membership type, tier, amount and start date, so two memberships that match on all five count once."
 msgstr ""
 

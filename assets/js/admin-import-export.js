@@ -39,7 +39,19 @@
     var FormFileUpload = wp.components.FormFileUpload;
 
     var __ = wp.i18n.__;
+    var _n = wp.i18n._n;
     var sprintf = wp.i18n.sprintf;
+
+    /**
+     * One count in an import's result, or nothing when it is 0.
+     *
+     * @param {number} count The count.
+     * @param {string} text  Its words, with %d for the count.
+     * @param {string} color The count's color.
+     */
+    function resultCount( count, text, color ) {
+        return count > 0 ? el( 'span', { style: { color: color, marginRight: '8px' } }, sprintf( text, count ) ) : null;
+    }
 
     /**
      * Export Card Component
@@ -508,11 +520,42 @@
                 },
                     el( 'div', {},
                         el( 'strong', {}, __( 'Import Complete!', 'shelterkit-donations' ) + ' ' ),
-                        results.created > 0 ? el( 'span', { style: { color: '#00a32a' } }, results.created + ' created ' ) : null,
-                        results.updated > 0 ? el( 'span', { style: { color: '#0073aa' } }, results.updated + ' updated ' ) : null,
-                        results.skipped > 0 ? el( 'span', { style: { color: '#996800' } }, results.skipped + ' skipped ' ) : null,
-                        results.errors > 0 ? el( 'span', { style: { color: '#d63638' } }, results.errors + ' errors' ) : null,
+                        resultCount(
+                            results.created,
+                            // translators: %d: number of records the import created.
+                            _n( '%d created', '%d created', results.created, 'shelterkit-donations' ),
+                            '#00a32a'
+                        ),
+                        resultCount(
+                            results.updated,
+                            // translators: %d: number of records the import updated.
+                            _n( '%d updated', '%d updated', results.updated, 'shelterkit-donations' ),
+                            '#0073aa'
+                        ),
+                        // Duplicates apart from rows that failed (#84): an
+                        // export imported again is mostly duplicates.
+                        resultCount(
+                            results.duplicates || 0,
+                            // translators: %d: number of rows the import left out because they were imported before.
+                            _n( '%d already imported', '%d already imported', results.duplicates || 0, 'shelterkit-donations' ),
+                            '#50575e'
+                        ),
+                        resultCount(
+                            ( results.skipped || 0 ) - ( results.duplicates || 0 ),
+                            // translators: %d: number of rows the import left as they were, such as donors already on file.
+                            _n( '%d skipped', '%d skipped', ( results.skipped || 0 ) - ( results.duplicates || 0 ), 'shelterkit-donations' ),
+                            '#996800'
+                        ),
+                        resultCount(
+                            results.errors,
+                            // translators: %d: number of rows that could not be imported.
+                            _n( '%d not imported', '%d not imported', results.errors, 'shelterkit-donations' ),
+                            '#d63638'
+                        ),
                         results.errors > 0 && importKey ? el( 'div', { style: { marginTop: '8px' } },
+                            el( 'p', { style: { margin: '0 0 8px' } },
+                                __( 'The error report lists each row that was not imported, with the reason. Correct those rows and import them again.', 'shelterkit-donations' )
+                            ),
                             el( 'a', {
                                 href: skdonImportExport.ajaxUrl + '?action=skdon_download_error_csv&import_key=' + importKey + '&_wpnonce=' + skdonImportExport.errorCsvNonce,
                                 className: 'button button-small',
@@ -1072,8 +1115,7 @@
                                 templateUrl: skdonImportExport.templateUrls.donors,
                                 importAction: 'donors',
                                 options: [
-                                    { key: 'update_existing', label: __( 'Update existing donors', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true }
+                                    { key: 'update_existing', label: __( 'Update existing donors', 'shelterkit-donations' ), default: true }
                                 ]
                             }),
                             el( ImportCard, {
@@ -1087,7 +1129,6 @@
                                 importAction: 'donations',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
                                     {
                                         key: 'skip_duplicates',
                                         label: __( 'Skip rows already imported', 'shelterkit-donations' ),
@@ -1102,7 +1143,7 @@
                                 description: __( 'Square\'s Item Detail export, from Reports → Item sales → Export. Its donations are imported; other sales are left out.', 'shelterkit-donations' ),
                                 // Square's column names, as config/import-export.json lists them under sources.square (ImportCardsTest).
                                 requiredColumns: [ 'Date', 'Category', 'Item', 'Net Sales', 'Transaction ID' ],
-                                optionalColumns: [ 'Time', 'Price Point Name', 'Itemization Type', 'Event Type', 'Customer Name', 'Payment ID' ],
+                                optionalColumns: [ 'Time', 'Time Zone', 'Price Point Name', 'Itemization Type', 'Event Type', 'Customer Name', 'Payment ID' ],
                                 importAction: 'donations',
                                 source: 'square',
                                 fields: [
@@ -1130,7 +1171,6 @@
                                 ],
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
                                     {
                                         key: 'skip_duplicates',
                                         label: __( 'Skip rows already imported', 'shelterkit-donations' ),
@@ -1150,7 +1190,6 @@
                                 importAction: 'memorials',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
                                     {
                                         key: 'skip_duplicates',
                                         label: __( 'Skip rows already imported', 'shelterkit-donations' ),
@@ -1170,7 +1209,6 @@
                                 importAction: 'memberships',
                                 options: [
                                     { key: 'create_donors', label: __( 'Create donors if not found', 'shelterkit-donations' ), default: true },
-                                    { key: 'skip_errors', label: __( 'Skip rows with errors', 'shelterkit-donations' ), default: true },
                                     {
                                         key: 'skip_duplicates',
                                         label: __( 'Skip rows already imported', 'shelterkit-donations' ),

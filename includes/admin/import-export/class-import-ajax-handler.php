@@ -154,7 +154,6 @@ class Import_Ajax_Handler {
 		$options = [
 			'create_donors'   => ! empty( $_POST['create_donors'] ),
 			'update_existing' => ! empty( $_POST['update_existing'] ),
-			'skip_errors'     => ! empty( $_POST['skip_errors'] ),
 			'skip_duplicates' => ! empty( $_POST['skip_duplicates'] ),
 			// For the activity log's entry for this import (#37).
 			'file_name'       => sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
@@ -284,7 +283,6 @@ class Import_Ajax_Handler {
 		$options = [
 			'create_donors'   => ! empty( $_POST['create_donors'] ),
 			'update_existing' => ! empty( $_POST['update_existing'] ),
-			'skip_errors'     => ! empty( $_POST['skip_errors'] ),
 			'skip_duplicates' => ! empty( $_POST['skip_duplicates'] ),
 			// For the activity log's entry for this import (#37).
 			'file_name'       => sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
