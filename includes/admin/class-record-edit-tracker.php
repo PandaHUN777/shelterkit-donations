@@ -48,7 +48,7 @@ final class Record_Edit_Tracker {
 		'legacy_synced', 'lifetime_giving', 'logo_approved_by', 'logo_approved_date', 'logo_rejected_by',
 		'logo_rejected_date', 'logo_rejection_reason', 'logo_status', 'processed', 'processing_results',
 		'refunded_amount', 'refunds', 'reminder_sent_date', 'renewal_orders', 'renewal_reminder_sent',
-		'statements_sent', 'wc_order_item_id',
+		'replaced_by', 'statements_sent', 'wc_order_item_id',
 	];
 
 	/**
@@ -59,7 +59,8 @@ final class Record_Edit_Tracker {
 	 */
 	public const DESCRIBING_EVENTS = [
 		'donation_created', 'membership_created', 'memorial_created',
-		'membership_cancelled', 'membership_extended', 'membership_renewed', 'logo_approved', 'logo_rejected',
+		'membership_cancelled', 'membership_extended', 'membership_renewed', 'membership_replaced',
+		'membership_restored', 'logo_approved', 'logo_rejected',
 		'family_notified', 'gift_refunded', 'gift_partly_refunded', 'gift_refund_undone',
 		'donor_profile_updated', 'donor_address_updated',
 	];

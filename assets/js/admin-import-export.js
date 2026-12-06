@@ -1164,8 +1164,8 @@
                                 title: __( 'Import Memberships', 'shelterkit-donations' ),
                                 description: __( 'Import membership records (individual, family, business).', 'shelterkit-donations' ),
                                 // As config/import-export.json lists them (ImportCardsTest).
-                                requiredColumns: [ 'email', 'membership_type', 'tier', 'amount', 'start_date', 'end_date' ],
-                                optionalColumns: [ 'first_name', 'last_name', 'business_name', 'business_website', 'business_description', 'campaign' ],
+                                requiredColumns: [ 'email', 'membership_type', 'tier', 'amount', 'start_date' ],
+                                optionalColumns: [ 'end_date', 'first_name', 'last_name', 'business_name', 'business_website', 'business_description', 'campaign' ],
                                 templateUrl: skdonImportExport.templateUrls.memberships,
                                 importAction: 'memberships',
                                 options: [

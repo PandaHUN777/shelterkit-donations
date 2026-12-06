@@ -232,11 +232,16 @@ $wrapper_attributes = get_block_wrapper_attributes( [
                     <p class="sd-membership-status"><?php esc_html_e( 'Active Member', 'shelterkit-donations' ); ?></p>
                     <p class="sd-membership-expires">
                         <?php
-                        printf(
-                            /* translators: %s: expiration date */
-                            esc_html__( 'Renews: %s', 'shelterkit-donations' ),
-                            esc_html( \Starter_Shelter\Helpers\format_date( (string) $membership['end'] ) )
-                        );
+                        if ( \Starter_Shelter\Helpers\membership_never_ends( (string) $membership['end'] ) ) {
+                            // No renewal date to give (#99).
+                            esc_html_e( 'Doesn\'t expire', 'shelterkit-donations' );
+                        } else {
+                            printf(
+                                /* translators: %s: expiration date */
+                                esc_html__( 'Renews: %s', 'shelterkit-donations' ),
+                                esc_html( \Starter_Shelter\Helpers\format_date( (string) $membership['end'] ) )
+                            );
+                        }
                         ?>
                     </p>
                 </div>

@@ -14,6 +14,7 @@ namespace Starter_Shelter\Admin;
 use Starter_Shelter\Admin\Import_Export\CSV_Exporter;
 use Starter_Shelter\Core\Entity_Hydrator;
 use Starter_Shelter\Core\Family_Notification;
+use Starter_Shelter\Core\Membership_Length;
 use Starter_Shelter\Cron\Renewal_Reminder;
 use Starter_Shelter\Emails\Email_Factory;
 use Starter_Shelter\Helpers;
@@ -109,6 +110,18 @@ class Quick_Actions {
         }
 
         $end_date = get_post_meta( $membership_id, '_skdon_end_date', true );
+
+        // A membership that doesn't expire has nothing to extend, and 30
+        // days on from 9999-12-31 is a date MySQL reads as none (#99).
+        if ( Membership_Length::never_ends( (string) $end_date ) ) {
+            wp_safe_redirect( add_query_arg( [
+                'post_type'     => 'skdon_membership',
+                'sd_action'     => 'memberships_extended',
+                'sd_count'      => 0,
+                'skdon_lasting' => 1,
+            ], admin_url( 'edit.php' ) ) );
+            exit;
+        }
 
         if ( $end_date ) {
             // Extend from current end date or today, whichever is later.
@@ -482,14 +495,20 @@ class Quick_Actions {
                 return add_query_arg( [ 'sd_action' => 'reminders_sent', 'sd_count' => $count, 'skdon_failed' => $failed ], $redirect_url );
 
             case 'sd_extend_30_days':
+                $lasting = 0;
                 foreach ( $post_ids as $membership_id ) {
                     $end_date = get_post_meta( $membership_id, '_skdon_end_date', true );
+                    // Left alone: it doesn't expire (#99).
+                    if ( Membership_Length::never_ends( (string) $end_date ) ) {
+                        ++$lasting;
+                        continue;
+                    }
                     $new_end_date = self::thirty_days_on( (string) $end_date );
                     update_post_meta( $membership_id, '_skdon_end_date', $new_end_date );
                     do_action( 'starter_shelter_membership_extended', $membership_id, $new_end_date );
                     ++$count;
                 }
-                return add_query_arg( [ 'sd_action' => 'memberships_extended', 'sd_count' => $count ], $redirect_url );
+                return add_query_arg( [ 'sd_action' => 'memberships_extended', 'sd_count' => $count, 'skdon_lasting' => $lasting ], $redirect_url );
         }
 
         return $redirect_url;
@@ -591,6 +610,19 @@ class Quick_Actions {
             }
         }
 
+        // Extend 30 Days left out memberships that don't expire (#99).
+        $lasting = 'memberships_extended' === $action ? absint( $_GET['skdon_lasting'] ?? 0 ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a count shown in a notice, after a redirect from a checked action.
+        if ( $lasting ) {
+            printf(
+                '<div class="notice notice-info is-dismissible"><p>%s</p></div>',
+                esc_html( sprintf(
+                    /* translators: %d: number of memberships. */
+                    _n( '%d membership doesn\'t expire, so it wasn\'t extended.', '%d memberships don\'t expire, so they weren\'t extended.', $lasting, 'shelterkit-donations' ),
+                    $lasting
+                ) )
+            );
+        }
+
         if ( ! $action || ! $count ) {
             return;
         }
@@ -651,8 +683,8 @@ class Quick_Actions {
             $message = sprintf(
                 /* translators: %d: number of memberships. */
                 _n(
-                    '%d member wasn\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled.',
-                    '%d members weren\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended or was cancelled.',
+                    '%d member wasn\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended, was cancelled or doesn\'t expire.',
+                    '%d members weren\'t sent a reminder: they renewed, turned reminders off or have no email address, or the membership has ended, was cancelled or doesn\'t expire.',
                     $failed,
                     'shelterkit-donations'
                 ),

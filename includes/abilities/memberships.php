@@ -12,7 +12,7 @@ namespace Starter_Shelter\Abilities\Memberships;
 
 defined( 'ABSPATH' ) || exit;
 
-use Starter_Shelter\Core\{ Query, Entity_Hydrator };
+use Starter_Shelter\Core\{ Query, Entity_Hydrator, Membership_Length };
 use Starter_Shelter\Helpers;
 use WP_Error;
 
@@ -47,11 +47,19 @@ function create( array $input ): array|WP_Error {
     $type   = $input['membership_type'] ?? 'individual';
     $amount = $input['amount'] ?? Helpers\get_tier_amount( $tier, $type );
 
-    // Calculate dates - use provided date or current time for start.
-    // Read in the site's time zone: the date is a local day (#62).
-    $start      = ( isset( $input['date'] ) ? Helpers\local_date( (string) $input['date'] ) : null ) ?? Helpers\local_date( 'now' );
-    $start_date = $start->format( 'Y-m-d' );
-    $end_date   = $start->modify( '+1 year' )->format( 'Y-m-d' );
+    // The day it starts: the start date given (an import), the day it was
+    // paid, or today. Read in the site's time zone: a local day (#62).
+    // The import's start_date and end_date used to be dropped, so every
+    // imported membership started on the day of the import (#99).
+    $given_start = isset( $input['start_date'] ) ? Helpers\local_date( (string) $input['start_date'] ) : null;
+    $paid        = isset( $input['date'] ) ? Helpers\local_date( (string) $input['date'] ) : null;
+    $start       = $given_start ?? $paid ?? Helpers\local_date( 'now' );
+    $start_date  = $start->format( 'Y-m-d' );
+
+    // The end date given, such as 9999-12-31 in an export of memberships
+    // that don't expire, or as long as Settings → General says (#99).
+    $given_end = isset( $input['end_date'] ) ? Helpers\local_date( (string) $input['end_date'] ) : null;
+    $end_date  = $given_end ? $given_end->format( 'Y-m-d' ) : Membership_Length::end_date( $start );
 
     // For display in title, use the year from start date.
     $start_year = $start->format( 'Y' );
@@ -69,7 +77,7 @@ function create( array $input ): array|WP_Error {
             $start_year
         ),
         'post_status' => 'publish',
-        'post_date'   => $input['date'] ?? current_time( 'mysql' ),
+        'post_date'   => $input['date'] ?? ( $given_start ? $start_date . ' 00:00:00' : current_time( 'mysql' ) ),
         'meta_input'  => [
             '_skdon_donor_id'        => $donor_id,
             '_skdon_tier'            => $tier,
@@ -109,6 +117,12 @@ function create( array $input ): array|WP_Error {
 
     do_action( 'starter_shelter_membership_created', $membership_id, $donor_id, $input );
 
+    // A membership that doesn't expire replaces the member's earlier one of
+    // the same type (#99).
+    if ( Membership_Length::never_ends( $end_date ) ) {
+        Membership_Length::replace_older( $donor_id, $type );
+    }
+
     return [
         'membership_id'   => $membership_id,
         'donor_id'        => $donor_id,
@@ -143,6 +157,16 @@ function renew( array $input ): array|WP_Error {
 
     // Calculate new end date.
     $current_end = $membership['end_date'] ?? wp_date( 'Y-m-d' );
+
+    // Nothing to renew, and a year on from 9999-12-31 is a year MySQL reads
+    // as no date at all (#99).
+    if ( Membership_Length::never_ends( (string) $current_end ) ) {
+        return new WP_Error(
+            'membership_does_not_expire',
+            __( 'This membership doesn\'t expire, so it can\'t be renewed.', 'shelterkit-donations' ),
+            [ 'status' => 400 ]
+        );
+    }
 
     // If membership is still active, extend from current end date.
     // If expired, extend from today.

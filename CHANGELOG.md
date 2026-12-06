@@ -19,13 +19,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     file such gifts. The receipt goes only when ticked.
   - A membership takes an individual or business level, the amount paid
     (empty for the level's price), a campaign and the day it was paid; it
-    starts that day and runs a year. A business level needs the business's
+    starts that day and runs a year, or doesn't end when memberships don't
+    expire (#99). A business level needs the business's
     name; the logo is added afterwards on the membership's own screen. The
     welcome email goes only when ticked, and the screen says when a member
     has no email address, because no renewal reminder can reach them.
 - The `shelter-memberships/create` ability declares its `date` input, the
   day the membership was paid. The ability already read it; the schema
-  did not list it.
+  did not list it. It also takes `start_date` and `end_date` (#99).
 - **The donation CSV import takes a point-of-sale export**, such as gifts
   taken through Square at an event (#78).
   - Only `amount` and `date` are required. A row without an email is
@@ -95,12 +96,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     sends the reminders still due and carries on a paused statement send.
   - Receipts, and reminders and statements an administrator sends, still
     go. Each pause is written in the Activity Log.
+- **Memberships that don't expire** (#99). Settings → General has a
+  Memberships section, with the renewal reminder settings and a new
+  **Membership Length**: 1 year, as before, or Doesn't expire.
+  - A membership bought while memberships don't expire stays current until
+    it is cancelled. No renewal reminder is sent for it, and Extend 30 Days
+    and renewal leave it alone. My Account, the donor dashboard, the
+    welcome email and the Memberships list say "Doesn't expire", and
+    prices lose their "/year". It is stored with the end date 9999-12-31,
+    which the CSV export keeps.
+  - A member who buys another membership of the same type isn't renewing:
+    the newer one replaces the earlier one, which ends the day before and
+    moves to Past Memberships, so the Members Wall lists the member once,
+    at the new level. Both payments count. If the newer one is refunded,
+    cancelled, trashed or deleted, the earlier one is current again. An
+    individual and a business membership don't replace each other. The
+    Activity Log records each change. On the Memberships list, the earlier
+    one reads Replaced, without Send Reminder or Extend 30 Days.
+  - Changing the setting changes no membership already recorded. While
+    memberships don't expire, the General tab says how many current ones
+    still end on a date, and when the first ends, with a **Make them not
+    expire** button. Memberships that have ended or were cancelled are left
+    as they are. Without it, those members are sent renewal reminders.
+  - For developers: `shelter-memberships/renew` refuses a membership that
+    doesn't expire, with `membership_does_not_expire`. The
+    `starter_shelter_membership_replaced` and
+    `starter_shelter_membership_restored` actions fire as one membership
+    replaces another and as the earlier one comes back.
 
 ### Changed
 - **The "Automatic renewal" switch is gone from My Memberships** (#87).
   Nothing renews a membership automatically: turning the switch on saved a
   setting nothing read, and told the member renewal was on. It comes back
   when renewal does.
+- My Memberships offers Rejoin on a past membership only to a member with
+  no current one (#99).
 
 ### Fixed
 - **Renewal reminders are sent** (#90). No membership bought at checkout
@@ -174,6 +204,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whether or not an email went. It now names the year and the donor, and
   sends nothing, saying why, when the donor has no gifts that year, no
   email address, or the Annual Giving Summary email is turned off.
+- **An imported membership keeps the dates in the file** (#99). The import
+  passed the start and end dates to the membership ability, which ignored
+  them, so every imported membership started on the day of the import and
+  ended a year later. Restoring a memberships export reset every member's
+  dates. The end date is now optional: left empty, it follows Membership
+  Length.
 - **A file the import refused showed nothing.** The card dropped the
   server's reason, such as missing columns, and simply showed no preview.
   It now shows it.

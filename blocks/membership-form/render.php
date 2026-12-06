@@ -25,6 +25,8 @@ $show_anonymous   = ( $attributes['showAnonymous'] ?? false ) && \Starter_Shelte
 $title            = $attributes['title'] ?? __( 'Become a Member', 'shelterkit-donations' );
 $subtitle         = $attributes['subtitle'] ?? __( 'Join our community of animal advocates.', 'shelterkit-donations' );
 $submit_text      = $attributes['submitButtonText'] ?? __( 'Join Now', 'shelterkit-donations' );
+// Prices are "/year" only while memberships last a year (#99).
+$per_year         = \Starter_Shelter\Core\Membership_Length::memberships_expire();
 
 // Campaign source of truth: explicit block attribute wins; otherwise
 // auto-tag from `?campaign={id}` so a click through campaign-card
@@ -204,7 +206,9 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                                     <h3 class="sd-tier-name"><?php echo esc_html( $name ); ?></h3>
                                     <div class="sd-tier-price">
                                         <span class="sd-price-amount">$<?php echo esc_html( number_format( $price ) ); ?></span>
+                                        <?php if ( $per_year ) : ?>
                                         <span class="sd-price-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
 
@@ -287,7 +291,9 @@ $current_tiers = ( $membership_type === 'business' ) ? $business_tiers : $indivi
                 data-wp-class--sd-collapsed="!state.hasTierSelected">
                 <span class="sd-summary-tier" data-wp-text="callbacks.getSelectedTierName"></span>
                 <span class="sd-summary-value" data-wp-text="callbacks.getDisplayPrice">$0</span>
+                <?php if ( $per_year ) : ?>
                 <span class="sd-summary-period">/<?php esc_html_e( 'year', 'shelterkit-donations' ); ?></span>
+                <?php endif; ?>
             </div>
 
             <button type="button" class="sd-submit-button wp-element-button" data-wp-on--click="actions.submitToCart"

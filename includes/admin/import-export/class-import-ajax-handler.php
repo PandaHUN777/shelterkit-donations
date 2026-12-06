@@ -529,8 +529,10 @@ class Import_Ajax_Handler {
 					break;
 				case 'date':
 				case 'start_date':
-				case 'end_date':
 					$instructions[] = $prefix . 'Date in YYYY-MM-DD format.';
+					break;
+				case 'end_date':
+					$instructions[] = $prefix . 'Date in YYYY-MM-DD format: the last day of the membership, or 9999-12-31 for one that doesn\'t expire. Leave it empty for the Membership Length under Settings → General: a year after the start date, or no end.';
 					break;
 				case 'allocation':
 					$instructions[] = $prefix . 'One of: ' . implode( ', ', $allocations ) . '.';

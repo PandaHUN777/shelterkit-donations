@@ -30,7 +30,8 @@ $memorials_url  = wc_get_account_endpoint_url( 'my-memorials' );
 // Membership expiry warning.
 $days_remaining = null;
 $is_expiring    = false;
-if ( $membership && ! empty( $membership['end_date'] ) ) {
+$never_ends = $membership && Helpers\membership_never_ends( (string) ( $membership['end_date'] ?? '' ) );
+if ( $membership && ! empty( $membership['end_date'] ) && ! $never_ends ) {
     // Days to the end date, its last day, in the site's time zone (#93).
     $days_remaining = Helpers\get_days_until( (string) $membership['end_date'] );
     $is_expiring    = $days_remaining >= 0 && $days_remaining <= 30;
@@ -76,6 +77,8 @@ if ( $membership && ! empty( $membership['end_date'] ) ) {
                     }
                     ?>
                 </span>
+            <?php elseif ( $never_ends ) : ?>
+                <?php echo esc_html( sprintf( /* translators: %s: the day the membership started. */ __( 'Member since %s. Doesn\'t expire.', 'shelterkit-donations' ), Helpers\format_date( (string) ( $membership['start_date'] ?? '' ) ) ) ); ?>
             <?php else : ?>
                 <?php echo esc_html( sprintf( /* translators: %s: expiration date */ __( 'Expires: %s', 'shelterkit-donations' ), Helpers\format_date( $membership['end_date'] ) ) ); ?>
             <?php endif; ?>
