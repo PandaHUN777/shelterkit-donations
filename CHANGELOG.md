@@ -142,6 +142,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reminder email; it fires after the email is sent. Send one with
   `Cron\Renewal_Reminder::send()`, which says why when it doesn't.
   `send_manual_reminder()` is deprecated.
+- **A trashed or deleted order's gifts stop counting** (#91). They went on
+  counting in full: in the donor's lifetime giving, the reports and the
+  year-end giving statement. Now:
+  - Moving an order to the trash marks its gifts Refunded, as cancelling
+    it does, and restoring it brings them back. This works with either
+    WooCommerce order storage, from the orders list or from code.
+  - Deleting an order permanently marks its gifts Refunded first. The
+    records stay, with the order's number.
+  - The Activity Log says what happened to the order, such as "Order
+    #1234 moved to the trash: Pat Donor's gift of $40.00 no longer
+    counts".
+  - Orders trashed before this update: **Apply past refunds**, under Data
+    Tools → Order Records, now covers them.
+  - Orders deleted before this update: Order Records lists the gifts whose
+    order no longer exists, with a **Stop counting these gifts** button.
+    Nothing changes until it is pressed, because a site may have removed
+    its orders for another reason.
 - **Send Statement on the Donors list sends the year that has ended** (#94).
   It sent the current calendar year, so a statement sent in January, when
   shelters send them, covered a year that had barely begun and showed

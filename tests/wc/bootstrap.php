@@ -75,6 +75,23 @@ tests_add_filter( 'setup_theme', static function (): void {
     if ( class_exists( '\WC_Install' ) ) {
         \WC_Install::install();
 
+        // The HPOS order tables, so a test can switch order storage. Created
+        // here, outside any test's transaction: inside one, the test
+        // library makes them TEMPORARY, and MySQL can't open a temporary
+        // table twice in one query.
+        wc_get_container()->get( \Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer::class )->create_database_tables();
+
+        // Empty the order tables WooCommerce keeps beside WordPress's own.
+        // The test install recreates only WordPress's tables, and a test
+        // whose tear_down threw never rolled back: its orders and order
+        // lines would meet new orders with the same IDs.
+        global $wpdb;
+        $tables = wc_get_container()->get( \Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore::class )->get_all_table_names();
+        array_push( $tables, $wpdb->prefix . 'woocommerce_order_items', $wpdb->prefix . 'woocommerce_order_itemmeta' );
+        foreach ( $tables as $table ) {
+            $wpdb->query( "DELETE FROM {$table}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- WooCommerce's own table names.
+        }
+
         // Re-prime roles/capabilities WooCommerce registers on install.
         $GLOBALS['wp_roles'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
         wp_roles();

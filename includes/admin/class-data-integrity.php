@@ -73,6 +73,7 @@ class Data_Integrity {
 		add_action( 'wp_ajax_skdon_integrity_repair_merges', [ self::class, 'ajax_repair_merges' ] );
 		add_action( 'wp_ajax_skdon_integrity_assign_refund', [ self::class, 'ajax_assign_refund' ] );
 		add_action( 'wp_ajax_skdon_integrity_apply_refunds', [ self::class, 'ajax_apply_refunds' ] );
+		add_action( 'wp_ajax_skdon_integrity_void_orphans', [ self::class, 'ajax_void_orphans' ] );
 	}
 
 	/**
@@ -160,7 +161,7 @@ class Data_Integrity {
 
 		$message = sprintf(
 			/* translators: %d: number of orders. */
-			_n( 'Checked %d refunded or cancelled order with gifts.', 'Checked %d refunded or cancelled orders with gifts.', $result['orders'], 'shelterkit-donations' ),
+			_n( 'Checked %d refunded, cancelled or trashed order with gifts.', 'Checked %d refunded, cancelled or trashed orders with gifts.', $result['orders'], 'shelterkit-donations' ),
 			$result['orders']
 		) . ' ' . sprintf(
 			/* translators: %d: number of donations, memberships and memorials. */
@@ -176,6 +177,32 @@ class Data_Integrity {
 		}
 
 		wp_send_json_success( [ 'message' => $message ] );
+	}
+
+	/**
+	 * Order Records tab → stop counting gifts whose order was deleted (#91).
+	 */
+	public static function ajax_void_orphans(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Permission denied.', 'shelterkit-donations' ), 403 );
+		}
+		if ( ! function_exists( 'wc_get_orders' ) ) {
+			wp_send_json_error( __( 'WooCommerce is not active.', 'shelterkit-donations' ), 400 );
+		}
+
+		$run     = Activity_Log::begin_run( 'void_orphans', [], 'tool' );
+		$changed = \Starter_Shelter\WooCommerce\Refund_Handler::void_orphaned_records();
+		Activity_Log::finish_run( $run, [ 'changed' => $changed ] );
+
+		wp_send_json_success( [
+			'message' => sprintf(
+				/* translators: %d: number of donations, memberships and memorials. */
+				_n( '%d gift no longer counts.', '%d gifts no longer count.', $changed, 'shelterkit-donations' ),
+				$changed
+			),
+		] );
 	}
 
 	/**
@@ -561,8 +588,48 @@ class Data_Integrity {
 		<?php endif; ?>
 
 		<h2><?php esc_html_e( 'Refunds made before this update', 'shelterkit-donations' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Until this release a refunded or cancelled order left its gifts counting in full. This applies the same rules to every order with a refund or a cancelled or refunded status. Running it again changes nothing.', 'shelterkit-donations' ); ?></p>
+		<p class="description"><?php esc_html_e( 'A refunded or cancelled order, and until 4.2.0 an order in the trash, used to leave its gifts counting in full. This applies the same rules to every order with a refund, or a cancelled, refunded or trashed status. Running it again changes nothing.', 'shelterkit-donations' ); ?></p>
 		<p><button type="button" id="sd-apply-refunds" class="button"><?php esc_html_e( 'Apply past refunds', 'shelterkit-donations' ); ?></button></p>
+		<?php
+		self::render_orphaned_gifts();
+	}
+
+	/**
+	 * Order Records tab: gifts that still count though their order was
+	 * deleted (#91).
+	 */
+	private static function render_orphaned_gifts(): void {
+		$orphans  = \Starter_Shelter\WooCommerce\Refund_Handler::orphaned_records();
+		$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : '';
+		$shown    = array_slice( $orphans, 0, 50 );
+		?>
+		<h2><?php esc_html_e( 'Gifts whose order was deleted', 'shelterkit-donations' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'These gifts count in every total, but their WooCommerce order no longer exists. Until 4.2.0, deleting an order left its gifts counting; now it stops them. If the orders were deleted because they were not real gifts, such as test or fraudulent orders, stop counting these. If your orders were removed for another reason, leave them as they are.', 'shelterkit-donations' ); ?></p>
+		<?php if ( ! $orphans ) : ?>
+			<p><?php esc_html_e( 'None.', 'shelterkit-donations' ); ?></p>
+		<?php else : ?>
+			<table class="widefat striped" style="max-width:900px">
+				<thead><tr><th><?php esc_html_e( 'Gift', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Donor', 'shelterkit-donations' ); ?></th><th><?php esc_html_e( 'Order', 'shelterkit-donations' ); ?></th></tr></thead>
+				<tbody>
+				<?php foreach ( $shown as $record ) : ?>
+					<tr>
+						<td><a href="<?php echo esc_url( (string) get_edit_post_link( $record ) ); ?>"><?php echo esc_html( self::record_label( $record, $currency ) ); ?></a></td>
+						<td><?php echo esc_html( get_the_title( (int) get_post_meta( $record, '_skdon_donor_id', true ) ) ); ?></td>
+						<td>#<?php echo esc_html( (string) (int) get_post_meta( $record, '_skdon_wc_order_id', true ) ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			<?php if ( count( $orphans ) > count( $shown ) ) : ?>
+				<p>
+					<?php
+					/* translators: %d: number of gifts not listed. */
+					echo esc_html( sprintf( _n( 'And %d more.', 'And %d more.', count( $orphans ) - count( $shown ), 'shelterkit-donations' ), count( $orphans ) - count( $shown ) ) );
+					?>
+				</p>
+			<?php endif; ?>
+			<p><button type="button" id="sd-void-orphans" class="button"><?php esc_html_e( 'Stop counting these gifts', 'shelterkit-donations' ); ?></button></p>
+		<?php endif; ?>
 		<?php
 	}
 

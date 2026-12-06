@@ -31,6 +31,10 @@ defined( 'ABSPATH' ) || exit;
  *   single line. Otherwise the order is flagged under Data Tools → Order
  *   Records, where an admin says which gift it returns.
  *
+ * - An order moved to the trash, or deleted, is void too (#91). Neither is a
+ *   status change to WooCommerce, so each is followed on its own hooks.
+ *   Restoring the order from the trash brings its gifts back.
+ *
  * Each record's refund state is rebuilt from its order every time, never
  * adjusted step by step, so a deleted refund or an order moved back out of
  * Cancelled undoes exactly what it did, and running it over old orders
@@ -57,12 +61,19 @@ final class Refund_Handler {
 	public const ASSIGNMENTS_META = '_skdon_refund_assignments';
 
 	/** Order statuses in which none of the order's gifts stands. */
-	private const VOID_STATUSES = [ 'cancelled', 'refunded' ];
+	private const VOID_STATUSES = [ 'cancelled', 'refunded', 'trash' ];
 
 	/** Entry key for "the whole order is void". */
 	private const WHOLE_ORDER = 'order';
 
 	private const POST_TYPES = [ 'skdon_donation', 'skdon_membership', 'skdon_memorial' ];
+
+	/**
+	 * What happened to the order, while its trash, restore or deletion is
+	 * being followed: order_trashed, order_restored, order_deleted or
+	 * order_missing. The Activity Log words its entry by it.
+	 */
+	private static string $because = '';
 
 	/**
 	 * The status and how records in it display. Registered whether or not
@@ -79,8 +90,23 @@ final class Refund_Handler {
 	 */
 	public static function init(): void {
 		add_action( 'woocommerce_order_refunded', [ self::class, 'sync_order' ] );
-		add_action( 'woocommerce_order_status_changed', [ self::class, 'sync_order' ] );
+		add_action( 'woocommerce_order_status_changed', [ self::class, 'sync_order' ], 10, 2 );
 		add_action( 'woocommerce_refund_deleted', [ self::class, 'sync_after_refund_deleted' ], 10, 2 );
+
+		// Trashing and deleting an order are not status changes (#91).
+		// WooCommerce fires these when it trashes or deletes an order itself:
+		// always with HPOS, and with posts storage when code calls
+		// $order->delete(). Restoring with HPOS saves the old status back,
+		// which woocommerce_order_status_changed already follows.
+		add_action( 'woocommerce_trash_order', [ self::class, 'order_trashed' ] );
+		add_action( 'woocommerce_before_delete_order', [ self::class, 'order_deleting' ] );
+
+		// With posts storage, the orders list trashes, restores and deletes
+		// the order's post directly, and WooCommerce fires none of the above.
+		// Before priority 10, where WooCommerce deletes the order's lines.
+		add_action( 'trashed_post', [ self::class, 'order_post_trashed' ] );
+		add_action( 'untrashed_post', [ self::class, 'order_post_restored' ] );
+		add_action( 'before_delete_post', [ self::class, 'order_post_deleting' ], 5 );
 	}
 
 	/**
@@ -108,12 +134,101 @@ final class Refund_Handler {
 	/**
 	 * A refund was created, or the order's status changed.
 	 *
+	 * @param int    $order_id The order.
+	 * @param string $from     The status it changed from, on a status change.
+	 */
+	public static function sync_order( $order_id, $from = '' ): void {
+		$order = wc_get_order( (int) $order_id );
+		if ( ! $order instanceof \WC_Order ) {
+			return;
+		}
+		// Restored from the trash with HPOS: its old status saved back.
+		self::$because = 'trash' === $from ? 'order_restored' : '';
+		try {
+			self::reconcile( $order );
+		} finally {
+			self::$because = '';
+		}
+	}
+
+	/**
+	 * An order was moved to the trash.
+	 *
 	 * @param int $order_id The order.
 	 */
-	public static function sync_order( $order_id ): void {
-		$order = wc_get_order( (int) $order_id );
-		if ( $order instanceof \WC_Order ) {
-			self::reconcile( $order );
+	public static function order_trashed( $order_id ): void {
+		self::void_order( (int) $order_id, 'order_trashed' );
+	}
+
+	/**
+	 * An order is about to be deleted: void its gifts while it can be read.
+	 *
+	 * @param int $order_id The order.
+	 */
+	public static function order_deleting( $order_id ): void {
+		self::void_order( (int) $order_id, 'order_deleted' );
+	}
+
+	/**
+	 * A post was moved to the trash. With posts storage, perhaps an order.
+	 *
+	 * @param int $post_id The post.
+	 */
+	public static function order_post_trashed( $post_id ): void {
+		if ( 'shop_order' === get_post_type( (int) $post_id ) ) {
+			self::void_order( (int) $post_id, 'order_trashed' );
+		}
+	}
+
+	/**
+	 * A post was restored from the trash. With posts storage, perhaps an
+	 * order, back in the status it had.
+	 *
+	 * @param int $post_id The post.
+	 */
+	public static function order_post_restored( $post_id ): void {
+		if ( 'shop_order' === get_post_type( (int) $post_id ) ) {
+			self::sync_order( (int) $post_id, 'trash' );
+		}
+	}
+
+	/**
+	 * A post is about to be deleted. With posts storage, perhaps an order.
+	 *
+	 * @param int $post_id The post.
+	 */
+	public static function order_post_deleting( $post_id ): void {
+		if ( 'shop_order' === get_post_type( (int) $post_id ) ) {
+			self::void_order( (int) $post_id, 'order_deleted' );
+		}
+	}
+
+	/**
+	 * What happened to the order whose gifts are changing, while a trash,
+	 * restore or deletion is followed; '' otherwise.
+	 *
+	 * @return string
+	 */
+	public static function because(): string {
+		return self::$because;
+	}
+
+	/**
+	 * Void every gift of an order being trashed or deleted.
+	 *
+	 * @param int    $order_id The order.
+	 * @param string $because  What happened to it.
+	 */
+	private static function void_order( int $order_id, string $because ): void {
+		$order = wc_get_order( $order_id );
+		if ( ! $order instanceof \WC_Order ) {
+			return;
+		}
+		self::$because = $because;
+		try {
+			self::reconcile( $order, true );
+		} finally {
+			self::$because = '';
 		}
 	}
 
@@ -131,10 +246,15 @@ final class Refund_Handler {
 	 * Rebuild the refund state of every record an order produced.
 	 *
 	 * @param \WC_Order $order The order.
+	 * @param bool      $void  The order is being trashed or deleted: void
+	 *                         its gifts whatever status it reads as. The
+	 *                         order itself is then not saved. With posts
+	 *                         storage the object may still hold the status
+	 *                         it had, and saving it would undo the trash.
 	 * @return array{changed: int[], review: int[]} Records whose refunded
 	 *         amount or status changed; refunds still waiting for review.
 	 */
-	public static function reconcile( \WC_Order $order ): array {
+	public static function reconcile( \WC_Order $order, bool $void = false ): array {
 		$records = self::records_for_order( $order->get_id() );
 		if ( ! $records && ! $order->get_meta( self::REVIEW_META ) && ! $order->get_meta( self::ASSIGNMENTS_META ) ) {
 			// Most orders: no gifts, and nothing of ours to tidy up.
@@ -174,7 +294,7 @@ final class Refund_Handler {
 		// Cancelled, refunded, or every penny returned: no gift on it stands,
 		// and there is nothing left to attribute.
 		$total = (float) $order->get_total();
-		if ( in_array( $order->get_status(), self::VOID_STATUSES, true ) || ( $total > 0 && $refunded + 0.005 >= $total ) ) {
+		if ( $void || in_array( $order->get_status(), self::VOID_STATUSES, true ) || ( $total > 0 && $refunded + 0.005 >= $total ) ) {
 			foreach ( $records as $record ) {
 				$entries[ $record ][ self::WHOLE_ORDER ] = self::original_amount( $record );
 			}
@@ -188,7 +308,9 @@ final class Refund_Handler {
 			}
 		}
 
-		self::save_review_state( $order, $review, array_intersect_key( $assignments, array_flip( $refund_ids ) ) );
+		if ( ! $void ) {
+			self::save_review_state( $order, $review, array_intersect_key( $assignments, array_flip( $refund_ids ) ) );
+		}
 
 		if ( $changed ) {
 			/**
@@ -235,7 +357,7 @@ final class Refund_Handler {
 
 	/**
 	 * Apply refunds and cancellations made before this release: rebuild every
-	 * order that has a refund or is cancelled or refunded.
+	 * order that has a refund or is cancelled, refunded or in the trash.
 	 *
 	 * @return array{orders: int, changed: int, review: int}
 	 */
@@ -261,6 +383,85 @@ final class Refund_Handler {
 			$out['review']  += count( $result['review'] );
 		}
 		return $out;
+	}
+
+	/**
+	 * Gifts that still count though their order is gone: deleted before
+	 * deleting an order reached its gifts (#91).
+	 *
+	 * Only checkout and Legacy Order Sync record an order ID on a gift, so a
+	 * missing order was deleted, or the site's orders were removed some
+	 * other way. Which, only the shelter knows, so nothing is changed here.
+	 *
+	 * @return int[] Record IDs, oldest first.
+	 */
+	public static function orphaned_records(): array {
+		global $wpdb;
+		if ( ! class_exists( '\\Automattic\\WooCommerce\\Utilities\\OrderUtil' ) ) {
+			return [];
+		}
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- an admin tool's scan, run when its tab is opened.
+		$rows = $wpdb->get_results( $wpdb->prepare(
+			"SELECT p.ID AS record, pm.meta_value AS order_id
+			FROM {$wpdb->posts} p
+			INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = %s
+			WHERE p.post_type IN (%s, %s, %s) AND p.post_status = 'publish'
+			ORDER BY p.ID",
+			'_skdon_wc_order_id',
+			...self::POST_TYPES
+		) );
+
+		$by_order = [];
+		foreach ( (array) $rows as $row ) {
+			$order_id = (int) $row->order_id;
+			if ( $order_id > 0 ) {
+				$by_order[ $order_id ][] = (int) $row->record;
+			}
+		}
+
+		// Which of those orders exist, in whichever table WooCommerce keeps
+		// them. One in the trash exists; reconcile_all() deals with it.
+		$table    = \Automattic\WooCommerce\Utilities\OrderUtil::get_table_for_orders();
+		$existing = [];
+		foreach ( array_chunk( array_keys( $by_order ), 500 ) as $chunk ) {
+			$found = $wpdb->get_col( $wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the orders table WooCommerce names, and a generated %d placeholder list.
+				"SELECT id FROM {$table} WHERE id IN (" . implode( ',', array_fill( 0, count( $chunk ), '%d' ) ) . ')',
+				...$chunk
+			) );
+			$existing = array_merge( $existing, array_map( 'intval', $found ) );
+		}
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		$orphans = [];
+		foreach ( array_diff_key( $by_order, array_flip( $existing ) ) as $records ) {
+			array_push( $orphans, ...$records );
+		}
+		sort( $orphans );
+		return $orphans;
+	}
+
+	/**
+	 * Stop counting the gifts orphaned_records() finds, at an admin's
+	 * request: as deleting their order now does.
+	 *
+	 * @return int How many changed.
+	 */
+	public static function void_orphaned_records(): int {
+		$changed       = 0;
+		self::$because = 'order_missing';
+		try {
+			foreach ( self::orphaned_records() as $record ) {
+				$entries = [ self::WHOLE_ORDER => self::original_amount( $record ) ];
+				if ( self::settle( $record, $entries, (int) get_post_meta( $record, '_skdon_wc_order_id', true ) ) ) {
+					++$changed;
+				}
+			}
+		} finally {
+			self::$because = '';
+		}
+		return $changed;
 	}
 
 	/**

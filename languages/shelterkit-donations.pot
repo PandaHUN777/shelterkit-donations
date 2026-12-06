@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T02:41:37+00:00\n"
+"POT-Creation-Date: 2026-12-06T03:06:36+00:00\n"
 "Project-Id-Version: ShelterKit Donations 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shelterkit-donations\n"
 "X-Domain: shelterkit-donations\n"
@@ -331,7 +331,8 @@ msgid "Platinum"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:177
-#: includes/admin/class-activity-log.php:1626
+#: includes/admin/class-activity-log.php:1647
+#: includes/admin/class-data-integrity.php:612
 #: includes/admin/class-list-columns.php:115
 #: includes/admin/class-list-columns.php:153
 #: includes/admin/class-quick-actions.php:363
@@ -366,7 +367,7 @@ msgid "Donor Since"
 msgstr ""
 
 #: blocks/donor-dashboard/render.php:219
-#: includes/admin/class-activity-log.php:1624
+#: includes/admin/class-activity-log.php:1645
 #: includes/admin/class-list-columns.php:126
 #: includes/admin/class-list-columns.php:157
 #: includes/admin/class-membership-quick-add.php:280
@@ -739,7 +740,7 @@ msgstr ""
 #. translators: %d: number of memorials
 #. translators: %d: number of memorials created.
 #: blocks/memorial-wall/render.php:345
-#: includes/admin/class-activity-log.php:1249
+#: includes/admin/class-activity-log.php:1270
 #, php-format
 msgid "%d memorial"
 msgid_plural "%d memorials"
@@ -957,76 +958,76 @@ msgstr[1] ""
 
 #: includes/admin/class-activity-log.php:237
 #: includes/admin/class-activity-log.php:238
-#: includes/admin/class-activity-log.php:1338
+#: includes/admin/class-activity-log.php:1359
 msgid "Activity Log"
 msgstr ""
 
 #. translators: 1: donor's name; 2: amount.
-#: includes/admin/class-activity-log.php:1034
+#: includes/admin/class-activity-log.php:1040
 #, php-format
 msgid "%1$s donated %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: membership tier; 3: membership type (individual, business).
-#: includes/admin/class-activity-log.php:1038
+#: includes/admin/class-activity-log.php:1044
 #, php-format
 msgid "%1$s joined as %2$s %3$s member"
 msgstr ""
 
 #. translators: 1: donor's name; 2: the name the memorial honours.
-#: includes/admin/class-activity-log.php:1042
+#: includes/admin/class-activity-log.php:1048
 #, php-format
 msgid "%1$s created memorial for %2$s"
 msgstr ""
 
 #. translators: %s: donor's name.
-#: includes/admin/class-activity-log.php:1046
+#: includes/admin/class-activity-log.php:1052
 #, php-format
 msgid "%s renewed membership"
 msgstr ""
 
 #. translators: %s: business name.
-#: includes/admin/class-activity-log.php:1050
+#: includes/admin/class-activity-log.php:1056
 #, php-format
 msgid "Logo approved for %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1050
-#: includes/admin/class-activity-log.php:1054
+#: includes/admin/class-activity-log.php:1056
+#: includes/admin/class-activity-log.php:1060
 msgid "Unknown Business"
 msgstr ""
 
 #. translators: 1: business name; 2: reason.
-#: includes/admin/class-activity-log.php:1054
+#: includes/admin/class-activity-log.php:1060
 #, php-format
 msgid "Logo rejected for %1$s: %2$s"
 msgstr ""
 
 #. translators: %d: WooCommerce order ID.
-#: includes/admin/class-activity-log.php:1059
+#: includes/admin/class-activity-log.php:1065
 #, php-format
 msgid "Order #%d processed with errors"
 msgstr ""
 
 #. translators: %d: WooCommerce order ID.
-#: includes/admin/class-activity-log.php:1062
+#: includes/admin/class-activity-log.php:1068
 #, php-format
 msgid "Order #%d processed successfully"
 msgstr ""
 
 #. translators: 1: email type (e.g. Receipt, Renewal reminder); 2: recipient's email address.
-#: includes/admin/class-activity-log.php:1066
+#: includes/admin/class-activity-log.php:1072
 #, php-format
 msgid "%1$s email sent to %2$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1066
-#: includes/admin/class-activity-log.php:1174
+#: includes/admin/class-activity-log.php:1072
+#: includes/admin/class-activity-log.php:1180
 msgid "(removed)"
 msgstr ""
 
 #. translators: %d: number of memorials.
-#: includes/admin/class-activity-log.php:1070
+#: includes/admin/class-activity-log.php:1076
 #, php-format
 msgid "Notify Family had never sent its email: %d memorial marked as notified is waiting to notify the family again"
 msgid_plural "Notify Family had never sent its email: %d memorials marked as notified are waiting to notify the family again"
@@ -1034,19 +1035,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of activity log entries deleted.
-#: includes/admin/class-activity-log.php:1074
+#: includes/admin/class-activity-log.php:1080
 #, php-format
 msgid "Cleanup deleted %d entry past its retention period"
 msgid_plural "Cleanup deleted %d entries past their retention period"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1077
+#: includes/admin/class-activity-log.php:1083
 msgid "an import"
 msgstr ""
 
 #. translators: 1: number of entries; 2: the import, e.g. "CSV import of gifts.csv: 120 rows, 120 created".
-#: includes/admin/class-activity-log.php:1079
+#: includes/admin/class-activity-log.php:1085
 #, php-format
 msgid "Deleted %1$d entry of %2$s"
 msgid_plural "Deleted %1$d entries of %2$s"
@@ -1054,61 +1055,61 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: comma-separated list of setting keys that no longer exist.
-#: includes/admin/class-activity-log.php:1090
+#: includes/admin/class-activity-log.php:1096
 #, php-format
 msgid "removed %s"
 msgstr ""
 
 #. translators: %s: the changes, e.g. "renewal_reminder_days: 30 → 14".
-#: includes/admin/class-activity-log.php:1093
+#: includes/admin/class-activity-log.php:1099
 #, php-format
 msgid "Settings updated: %s"
 msgstr ""
 
 #. translators: %s: name of a setting group, e.g. Membership tiers.
-#: includes/admin/class-activity-log.php:1098
+#: includes/admin/class-activity-log.php:1104
 #, php-format
 msgid "%s reset to the defaults"
 msgstr ""
 
 #. translators: 1: name of a setting group, e.g. Membership tiers; 2: the changes.
-#: includes/admin/class-activity-log.php:1101
+#: includes/admin/class-activity-log.php:1107
 #, php-format
 msgid "%1$s changed: %2$s"
 msgstr ""
 
 #. translators: 1: record type, e.g. Membership; 2: the changes, e.g. "tier: single → family".
-#: includes/admin/class-activity-log.php:1108
+#: includes/admin/class-activity-log.php:1114
 #, php-format
 msgid "%1$s edited: %2$s"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donation.
-#: includes/admin/class-activity-log.php:1115
+#: includes/admin/class-activity-log.php:1121
 #, php-format
 msgid "%s moved to the trash"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donation.
-#: includes/admin/class-activity-log.php:1119
+#: includes/admin/class-activity-log.php:1125
 #, php-format
 msgid "%s restored from the trash"
 msgstr ""
 
 #. translators: 1: donor's name; 2: comma-separated list of the fields changed.
-#: includes/admin/class-activity-log.php:1123
+#: includes/admin/class-activity-log.php:1129
 #, php-format
 msgid "Profile updated for %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: where the address came from (checkout, profile, import…).
-#: includes/admin/class-activity-log.php:1127
+#: includes/admin/class-activity-log.php:1133
 #, php-format
 msgid "Address updated for %1$s (from %2$s)"
 msgstr ""
 
 #. translators: 1: order number; 2: number of lines on it.
-#: includes/admin/class-activity-log.php:1131
+#: includes/admin/class-activity-log.php:1137
 #, php-format
 msgid "Order #%1$d synced: %2$d line"
 msgid_plural "Order #%1$d synced: %2$d lines"
@@ -1116,19 +1117,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: donor's name; 2: membership end date.
-#: includes/admin/class-activity-log.php:1135
+#: includes/admin/class-activity-log.php:1141
 #, php-format
 msgid "Renewal reminder sent to %1$s (membership ends %2$s)"
 msgstr ""
 
 #. translators: 1: a year; 2: statements sent so far; 3: statements in the send; 4: why automatic emails are paused.
-#: includes/admin/class-activity-log.php:1142
+#: includes/admin/class-activity-log.php:1148
 #, php-format
 msgid "Sending the %1$d statements paused after %2$d of %3$d. %4$s"
 msgstr ""
 
 #. translators: 1: number of renewal reminders; 2: why automatic emails are paused.
-#: includes/admin/class-activity-log.php:1151
+#: includes/admin/class-activity-log.php:1157
 #, php-format
 msgid "Renewal reminders paused: %1$d was due. %2$s"
 msgid_plural "Renewal reminders paused: %1$d were due. %2$s"
@@ -1136,94 +1137,118 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the site's address.
-#: includes/admin/class-activity-log.php:1158
+#: includes/admin/class-activity-log.php:1164
 #, php-format
 msgid "Confirmed as the live site: automatic emails go from %s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: new end date.
-#: includes/admin/class-activity-log.php:1162
+#: includes/admin/class-activity-log.php:1168
 #, php-format
 msgid "Membership for %1$s extended to %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: cancellation reason.
-#: includes/admin/class-activity-log.php:1167
+#: includes/admin/class-activity-log.php:1173
 #, php-format
 msgid "%1$s cancelled membership: %2$s"
 msgstr ""
 
 #. translators: %s: donor's name.
-#: includes/admin/class-activity-log.php:1170
+#: includes/admin/class-activity-log.php:1176
 #, php-format
 msgid "%s cancelled membership"
 msgstr ""
 
 #. translators: 1: the name the memorial honours; 2: family member's email address.
-#: includes/admin/class-activity-log.php:1174
+#: includes/admin/class-activity-log.php:1180
 #, php-format
 msgid "Family notification sent for memorial of %1$s to %2$s"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1178
+#: includes/admin/class-activity-log.php:1186
+#, php-format
+msgid "Order #%3$d moved to the trash: %1$s's gift of %2$s no longer counts"
+msgstr ""
+
+#. translators: 1: donor's name; 2: gift amount; 3: order number.
+#: includes/admin/class-activity-log.php:1189
+#, php-format
+msgid "Order #%3$d deleted: %1$s's gift of %2$s no longer counts"
+msgstr ""
+
+#. translators: 1: donor's name; 2: gift amount; 3: order number.
+#: includes/admin/class-activity-log.php:1192
+#, php-format
+msgid "Order #%3$d no longer exists: %1$s's gift of %2$s no longer counts"
+msgstr ""
+
+#. translators: 1: donor's name; 2: gift amount; 3: order number.
+#: includes/admin/class-activity-log.php:1195
 #, php-format
 msgid "Refunded: %1$s's gift of %2$s (order #%3$d)"
 msgstr ""
 
 #. translators: 1: amount refunded; 2: donor's name; 3: gift amount; 4: order number.
-#: includes/admin/class-activity-log.php:1182
+#: includes/admin/class-activity-log.php:1199
 #, php-format
 msgid "Partly refunded: %1$s of %2$s's gift of %3$s (order #%4$d)"
 msgstr ""
 
 #. translators: 1: donor's name; 2: gift amount; 3: order number.
-#: includes/admin/class-activity-log.php:1186
+#: includes/admin/class-activity-log.php:1204
+#, php-format
+msgid "Order #%3$d restored from the trash: %1$s's gift of %2$s counts again"
+msgstr ""
+
+#. translators: 1: donor's name; 2: gift amount; 3: order number.
+#: includes/admin/class-activity-log.php:1207
 #, php-format
 msgid "Refund undone: %1$s's gift of %2$s counts again (order #%3$d)"
 msgstr ""
 
 #. translators: %s: event type identifier.
-#: includes/admin/class-activity-log.php:1198
+#: includes/admin/class-activity-log.php:1219
 #, php-format
 msgid "Event: %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1210
+#: includes/admin/class-activity-log.php:1231
 msgid "CSV import"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1211
+#: includes/admin/class-activity-log.php:1232
 msgid "Legacy memorial import"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1212
+#: includes/admin/class-activity-log.php:1233
 #: includes/admin/class-legacy-sync-page.php:73
 #: includes/admin/class-legacy-sync-page.php:150
 msgid "Legacy Order Sync"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1214
-#: includes/admin/class-activity-log.php:2097
+#: includes/admin/class-activity-log.php:1235
+#: includes/admin/class-activity-log.php:2125
 msgid "Import"
 msgstr ""
 
 #. translators: 1: kind of import (e.g. CSV import); 2: file name.
-#: includes/admin/class-activity-log.php:1219
+#: includes/admin/class-activity-log.php:1240
 #, php-format
 msgid "%1$s of %2$s"
 msgstr ""
 
 #. translators: %s: the import, e.g. "CSV import of donations.csv".
 #. translators: %s: tool name, e.g. Purge.
-#: includes/admin/class-activity-log.php:1224
-#: includes/admin/class-activity-log.php:1676
+#: includes/admin/class-activity-log.php:1245
+#: includes/admin/class-activity-log.php:1698
 #, php-format
 msgid "%s started and has not finished"
 msgstr ""
 
 #. translators: %d: number of rows in the file.
-#: includes/admin/class-activity-log.php:1231
+#: includes/admin/class-activity-log.php:1252
 #, php-format
 msgid "%d row"
 msgid_plural "%d rows"
@@ -1231,7 +1256,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of orders read.
-#: includes/admin/class-activity-log.php:1233
+#: includes/admin/class-activity-log.php:1254
 #, php-format
 msgid "%d order"
 msgid_plural "%d orders"
@@ -1239,7 +1264,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records created.
-#: includes/admin/class-activity-log.php:1235
+#: includes/admin/class-activity-log.php:1256
 #, php-format
 msgid "%d created"
 msgid_plural "%d created"
@@ -1247,7 +1272,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of records updated.
-#: includes/admin/class-activity-log.php:1237
+#: includes/admin/class-activity-log.php:1258
 #, php-format
 msgid "%d updated"
 msgid_plural "%d updated"
@@ -1255,7 +1280,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows skipped.
-#: includes/admin/class-activity-log.php:1239
+#: includes/admin/class-activity-log.php:1260
 #, php-format
 msgid "%d skipped"
 msgid_plural "%d skipped"
@@ -1263,7 +1288,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of duplicate rows.
-#: includes/admin/class-activity-log.php:1241
+#: includes/admin/class-activity-log.php:1262
 #, php-format
 msgid "%d duplicate"
 msgid_plural "%d duplicates"
@@ -1271,7 +1296,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of rows or orders that failed.
-#: includes/admin/class-activity-log.php:1243
+#: includes/admin/class-activity-log.php:1264
 #, php-format
 msgid "%d failed"
 msgid_plural "%d failed"
@@ -1279,7 +1304,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donations created.
-#: includes/admin/class-activity-log.php:1245
+#: includes/admin/class-activity-log.php:1266
 #, php-format
 msgid "%d donation"
 msgid_plural "%d donations"
@@ -1287,7 +1312,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of memberships created.
-#: includes/admin/class-activity-log.php:1247
+#: includes/admin/class-activity-log.php:1268
 #, php-format
 msgid "%d membership"
 msgid_plural "%d memberships"
@@ -1295,7 +1320,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donors created.
-#: includes/admin/class-activity-log.php:1251
+#: includes/admin/class-activity-log.php:1272
 #, php-format
 msgid "%d new donor"
 msgid_plural "%d new donors"
@@ -1303,97 +1328,97 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: the import, e.g. "CSV import of donations.csv"; 2: its counts, e.g. "120 rows, 100 created, 20 skipped".
-#: includes/admin/class-activity-log.php:1263
+#: includes/admin/class-activity-log.php:1284
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: %s: the import, e.g. "CSV import of donations.csv".
-#: includes/admin/class-activity-log.php:1266
+#: includes/admin/class-activity-log.php:1287
 #, php-format
 msgid "%s finished with nothing to do"
 msgstr ""
 
 #. translators: %d: number of activity log entries deleted.
-#: includes/admin/class-activity-log.php:1344
+#: includes/admin/class-activity-log.php:1365
 #, php-format
 msgid "Deleted %d entry. The deletion is recorded in the log."
 msgid_plural "Deleted %d entries. The deletion is recorded in the log."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1355
+#: includes/admin/class-activity-log.php:1376
 msgid "All Categories"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1364
+#: includes/admin/class-activity-log.php:1385
 #: includes/admin/class-reports.php:192
 #: assets/js/admin-import-export.js:1013
 #: blocks/donor-stats/edit.js:36
 msgid "All Time"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1365
+#: includes/admin/class-activity-log.php:1386
 #: includes/admin/class-dashboard-widget.php:133
 #: includes/admin/class-dashboard-widget.php:255
 #: includes/admin/class-reports.php:174
 msgid "Today"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1366
+#: includes/admin/class-activity-log.php:1387
 msgid "Last 7 Days"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1367
+#: includes/admin/class-activity-log.php:1388
 msgid "Last 30 Days"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1371
+#: includes/admin/class-activity-log.php:1392
 msgid "All Sources"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1384
+#: includes/admin/class-activity-log.php:1405
 msgid "Search..."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1386
+#: includes/admin/class-activity-log.php:1407
 #: includes/admin/class-reports.php:217
 msgid "Filter"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1406
+#: includes/admin/class-activity-log.php:1427
 #: includes/admin/class-reports.php:222
 #: assets/js/admin-import-export.js:99
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1418
+#: includes/admin/class-activity-log.php:1439
 msgid "today"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1419
+#: includes/admin/class-activity-log.php:1440
 msgid "this week"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1420
+#: includes/admin/class-activity-log.php:1441
 msgid "total"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1422
+#: includes/admin/class-activity-log.php:1443
 msgid "Showing one import's entries."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1422
-#: includes/admin/class-activity-log.php:1445
+#: includes/admin/class-activity-log.php:1443
+#: includes/admin/class-activity-log.php:1466
 msgid "Show all activity"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1424
+#: includes/admin/class-activity-log.php:1445
 msgid "Delete this import's entries? Its own entry stays, and the deletion is recorded."
 msgstr ""
 
 #. translators: %d: number of entries.
-#: includes/admin/class-activity-log.php:1432
+#: includes/admin/class-activity-log.php:1453
 #, php-format
 msgid "Delete its %d entry"
 msgid_plural "Delete its %d entries"
@@ -1401,58 +1426,58 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: record type, e.g. Membership; 2: its ID.
-#: includes/admin/class-activity-log.php:1443
+#: includes/admin/class-activity-log.php:1464
 #, php-format
 msgid "Showing the history of %1$s #%2$d."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1454
+#: includes/admin/class-activity-log.php:1475
 msgid "No activity logged yet."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1460
+#: includes/admin/class-activity-log.php:1481
 msgid "Time"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1461
-#: includes/admin/class-activity-log.php:2045
+#: includes/admin/class-activity-log.php:1482
+#: includes/admin/class-activity-log.php:2073
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1462
-#: includes/admin/class-activity-log.php:2047
+#: includes/admin/class-activity-log.php:1483
+#: includes/admin/class-activity-log.php:2075
 #: includes/admin/class-privacy.php:190
 msgid "Activity"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1463
-#: includes/admin/class-activity-log.php:2046
+#: includes/admin/class-activity-log.php:1484
+#: includes/admin/class-activity-log.php:2074
 #: includes/admin/class-privacy.php:191
 msgid "Source"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1464
-#: includes/admin/class-activity-log.php:2050
+#: includes/admin/class-activity-log.php:1485
+#: includes/admin/class-activity-log.php:2078
 msgid "User"
 msgstr ""
 
 #. translators: %s: the import or tool run the entry belongs to.
-#: includes/admin/class-activity-log.php:1495
-#: includes/admin/class-activity-log.php:1984
+#: includes/admin/class-activity-log.php:1516
+#: includes/admin/class-activity-log.php:2012
 #, php-format
 msgid "Part of: %s"
 msgstr ""
 
 #. translators: %d: number of log entries the import wrote.
-#: includes/admin/class-activity-log.php:1504
+#: includes/admin/class-activity-log.php:1525
 #, php-format
 msgid "View its %d entry"
 msgid_plural "View its %d entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:1516
-#: includes/admin/class-activity-log.php:2008
+#: includes/admin/class-activity-log.php:1537
+#: includes/admin/class-activity-log.php:2036
 #: includes/admin/class-list-columns.php:442
 #: includes/admin/class-reports.php:414
 #: includes/admin/class-reports.php:575
@@ -1461,160 +1486,165 @@ msgstr[1] ""
 msgid "Unknown"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1518
-#: includes/admin/class-activity-log.php:2005
+#: includes/admin/class-activity-log.php:1539
+#: includes/admin/class-activity-log.php:2033
 msgid "System"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1559
+#: includes/admin/class-activity-log.php:1580
 msgid "(empty)"
 msgstr ""
 
 #. translators: 1: field name; 2: old value; 3: new value.
-#: includes/admin/class-activity-log.php:1569
+#: includes/admin/class-activity-log.php:1590
 #, php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1581
+#: includes/admin/class-activity-log.php:1602
 msgid "Membership tiers"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1582
+#: includes/admin/class-activity-log.php:1603
 msgid "Pet species"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1583
+#: includes/admin/class-activity-log.php:1604
 msgid "Donor levels"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1598
+#: includes/admin/class-activity-log.php:1619
 #, php-format
 msgid "added %s"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1602
+#: includes/admin/class-activity-log.php:1623
 #, php-format
 msgid "retired %s"
 msgstr ""
 
 #. translators: %s: fund names.
-#: includes/admin/class-activity-log.php:1606
+#: includes/admin/class-activity-log.php:1627
 #, php-format
 msgid "restored %s"
 msgstr ""
 
 #. translators: 1: old fund name; 2: new fund name.
-#: includes/admin/class-activity-log.php:1610
+#: includes/admin/class-activity-log.php:1631
 #, php-format
 msgid "renamed %1$s to %2$s"
 msgstr ""
 
 #. translators: %s: the changes, e.g. "added Medical Care; retired General Fund".
-#: includes/admin/class-activity-log.php:1613
+#: includes/admin/class-activity-log.php:1634
 #, php-format
 msgid "Funds changed: %s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1623
+#: includes/admin/class-activity-log.php:1644
 #: includes/admin/class-list-columns.php:113
 #: includes/admin/class-reports.php:806
 msgid "Donation"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1625
+#: includes/admin/class-activity-log.php:1646
 #: includes/admin/class-list-columns.php:140
 #: includes/admin/class-memorial-quick-add.php:278
 msgid "Memorial"
 msgstr ""
 
 #. translators: %s: record type, e.g. Donor.
-#: includes/admin/class-activity-log.php:1642
+#: includes/admin/class-activity-log.php:1663
 #, php-format
 msgid "%s deleted"
 msgstr ""
 
 #. translators: 1: record type, e.g. Donation; 2: amount; 3: donor's name.
-#: includes/admin/class-activity-log.php:1645
+#: includes/admin/class-activity-log.php:1666
 #, php-format
 msgid "%1$s deleted: %2$s from %3$s"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1660
+#: includes/admin/class-activity-log.php:1681
 msgid "Backfill & Repair"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1661
+#: includes/admin/class-activity-log.php:1682
 msgid "Purge"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1662
+#: includes/admin/class-activity-log.php:1683
 msgid "Recalculate donor totals"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1663
-#: includes/admin/class-data-integrity.php:416
+#: includes/admin/class-activity-log.php:1684
+#: includes/admin/class-data-integrity.php:443
 msgid "Reset Sync Flags"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1664
+#: includes/admin/class-activity-log.php:1685
 msgid "Repair merged records"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1665
-#: includes/admin/class-data-integrity.php:565
+#: includes/admin/class-activity-log.php:1686
+#: includes/admin/class-data-integrity.php:592
 msgid "Apply past refunds"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1666
+#: includes/admin/class-activity-log.php:1687
+#: includes/admin/class-data-integrity.php:606
+msgid "Gifts whose order was deleted"
+msgstr ""
+
+#: includes/admin/class-activity-log.php:1688
 msgid "Match a refund"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1667
+#: includes/admin/class-activity-log.php:1689
 msgid "Product Sync repair"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1668
+#: includes/admin/class-activity-log.php:1690
 msgid "Reprocess order"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1669
+#: includes/admin/class-activity-log.php:1691
 #: includes/emails/class-reminder-opt-out.php:96
 msgid "Renewal reminders"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1670
+#: includes/admin/class-activity-log.php:1692
 msgid "Year-end giving statements"
 msgstr ""
 
 #. translators: 1: tool name; 2: error message.
-#: includes/admin/class-activity-log.php:1680
+#: includes/admin/class-activity-log.php:1702
 #, php-format
 msgid "%1$s failed: %2$s"
 msgstr ""
 
 #. translators: 1: number of fields filled in; 2: number of records checked.
-#: includes/admin/class-activity-log.php:1686
+#: includes/admin/class-activity-log.php:1708
 #, php-format
 msgid "Backfill & Repair: %1$d fields filled in across %2$d records"
 msgstr ""
 
 #. translators: 1: number of records; 2: record type, e.g. Memorial.
-#: includes/admin/class-activity-log.php:1689
+#: includes/admin/class-activity-log.php:1711
 #, php-format
 msgid "Purged %1$d records: %2$s"
 msgstr ""
 
 #. translators: 1: number of donors; 2: number whose totals changed.
-#: includes/admin/class-activity-log.php:1692
+#: includes/admin/class-activity-log.php:1714
 #, php-format
 msgid "Recalculated donor totals: %1$d donors, %2$d changed"
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/admin/class-activity-log.php:1695
+#: includes/admin/class-activity-log.php:1717
 #, php-format
 msgid "Reset Legacy Order Sync flags on %d order"
 msgid_plural "Reset Legacy Order Sync flags on %d orders"
@@ -1622,86 +1652,94 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of records repaired; 2: number that failed.
-#: includes/admin/class-activity-log.php:1698
+#: includes/admin/class-activity-log.php:1720
 #, php-format
 msgid "Repaired records Legacy Order Sync merged: %1$d repaired, %2$d failed"
 msgstr ""
 
 #. translators: 1: orders checked; 2: gifts changed; 3: refunds left to match.
-#: includes/admin/class-activity-log.php:1701
+#: includes/admin/class-activity-log.php:1723
 #, php-format
 msgid "Applied past refunds: %1$d orders checked, %2$d gifts changed, %3$d refunds to match"
 msgstr ""
 
+#. translators: %d: number of gifts.
+#: includes/admin/class-activity-log.php:1727
+#, php-format
+msgid "Gifts whose order was deleted: %d no longer counts"
+msgid_plural "Gifts whose order was deleted: %d no longer count"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: refund ID; 2: order number; 3: record ID.
-#: includes/admin/class-activity-log.php:1705
+#: includes/admin/class-activity-log.php:1733
 #, php-format
 msgid "Refund #%1$d on order #%2$d matched to #%3$d"
 msgstr ""
 
 #. translators: 1: refund ID; 2: order number.
-#: includes/admin/class-activity-log.php:1708
+#: includes/admin/class-activity-log.php:1736
 #, php-format
 msgid "Refund #%1$d on order #%2$d marked as returning no gift"
 msgstr ""
 
 #. translators: 1: products repaired; 2: products skipped.
-#: includes/admin/class-activity-log.php:1711
+#: includes/admin/class-activity-log.php:1739
 #, php-format
 msgid "Product Sync repair: %1$d repaired, %2$d skipped"
 msgstr ""
 
 #. translators: 1: order number; 2: lines recorded now; 3: lines already recorded; 4: lines not recorded.
-#: includes/admin/class-activity-log.php:1714
+#: includes/admin/class-activity-log.php:1742
 #, php-format
 msgid "Reprocessed order #%1$d: %2$d recorded, %3$d already recorded, %4$d not recorded"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: the end date.
-#: includes/admin/class-activity-log.php:1720
+#: includes/admin/class-activity-log.php:1748
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s)"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: reminders that failed; 4: first end date; 5: last end date.
-#: includes/admin/class-activity-log.php:1723
+#: includes/admin/class-activity-log.php:1751
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped, %3$d failed (memberships ending %4$s to %5$s)"
 msgstr ""
 
 #. translators: 1: reminders sent; 2: memberships skipped; 3: the end date they share.
-#: includes/admin/class-activity-log.php:1726
+#: includes/admin/class-activity-log.php:1754
 #, php-format
 msgid "Renewal reminders: %1$d sent, %2$d skipped (memberships ending %3$s)"
 msgstr ""
 
 #. translators: 1: a year; 2: statements sent; 3: donors skipped; 4: statements that failed.
-#: includes/admin/class-activity-log.php:1729
+#: includes/admin/class-activity-log.php:1757
 #, php-format
 msgid "Year-end giving statements for %1$d: %2$d sent, %3$d skipped, %4$d failed"
 msgstr ""
 
 #. translators: %s: tool name.
-#: includes/admin/class-activity-log.php:1733
+#: includes/admin/class-activity-log.php:1761
 #, php-format
 msgid "%s finished"
 msgstr ""
 
 #. translators: %d: WooCommerce order number.
-#: includes/admin/class-activity-log.php:1879
+#: includes/admin/class-activity-log.php:1907
 #, php-format
 msgid "order #%d"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1948
+#: includes/admin/class-activity-log.php:1976
 msgid "History"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1970
+#: includes/admin/class-activity-log.php:1998
 msgid "No activity recorded for this record yet."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:1984
+#: includes/admin/class-activity-log.php:2012
 #: includes/admin/class-reports.php:428
 #: includes/admin/class-reports.php:583
 #: includes/admin/class-reports.php:715
@@ -1709,19 +1747,20 @@ msgid "View"
 msgstr ""
 
 #. translators: %d: number of activity log entries.
-#: includes/admin/class-activity-log.php:1993
+#: includes/admin/class-activity-log.php:2021
 #, php-format
 msgid "View its %d entry in the Activity Log"
 msgid_plural "View all %d entries in the Activity Log"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-activity-log.php:2017
-#: includes/admin/class-activity-log.php:2292
-#: includes/admin/class-data-integrity.php:86
-#: includes/admin/class-data-integrity.php:113
-#: includes/admin/class-data-integrity.php:151
-#: includes/admin/class-data-integrity.php:191
+#: includes/admin/class-activity-log.php:2045
+#: includes/admin/class-activity-log.php:2320
+#: includes/admin/class-data-integrity.php:87
+#: includes/admin/class-data-integrity.php:114
+#: includes/admin/class-data-integrity.php:152
+#: includes/admin/class-data-integrity.php:189
+#: includes/admin/class-data-integrity.php:218
 #: includes/admin/class-import-export-page.php:144
 #: includes/admin/class-import-export-page.php:170
 #: includes/admin/class-legacy-sync-page.php:146
@@ -1748,7 +1787,7 @@ msgstr[1] ""
 msgid "Permission denied."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2044
+#: includes/admin/class-activity-log.php:2072
 #: includes/admin/class-list-columns.php:118
 #: includes/admin/class-list-columns.php:145
 #: includes/admin/class-privacy.php:155
@@ -1768,75 +1807,76 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2048
-#: includes/admin/class-data-integrity.php:492
+#: includes/admin/class-activity-log.php:2076
+#: includes/admin/class-data-integrity.php:519
 msgid "Record"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2049
-#: includes/admin/class-data-integrity.php:464
-#: includes/admin/class-data-integrity.php:528
+#: includes/admin/class-activity-log.php:2077
+#: includes/admin/class-data-integrity.php:491
+#: includes/admin/class-data-integrity.php:555
+#: includes/admin/class-data-integrity.php:612
 #: includes/admin/class-privacy.php:161
 #: assets/js/admin-legacy-sync.js:194
 msgid "Order"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2051
+#: includes/admin/class-activity-log.php:2079
 msgid "Part of"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2052
+#: includes/admin/class-activity-log.php:2080
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2053
+#: includes/admin/class-activity-log.php:2081
 msgid "Data"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2094
+#: includes/admin/class-activity-log.php:2122
 msgid "Checkout"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2095
+#: includes/admin/class-activity-log.php:2123
 msgid "Payment webhook"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2096
+#: includes/admin/class-activity-log.php:2124
 #: includes/admin/class-settings.php:559
 msgid "Admin"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2098
+#: includes/admin/class-activity-log.php:2126
 msgid "Admin tool"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2099
+#: includes/admin/class-activity-log.php:2127
 msgid "Scheduled task"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2100
+#: includes/admin/class-activity-log.php:2128
 msgid "WP-CLI"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2101
+#: includes/admin/class-activity-log.php:2129
 msgid "REST API"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2102
+#: includes/admin/class-activity-log.php:2130
 #: includes/shelterkit/class-shelterkit-profile.php:99
 msgid "Website"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2146
-#: includes/admin/class-activity-log.php:2149
+#: includes/admin/class-activity-log.php:2174
+#: includes/admin/class-activity-log.php:2177
 msgid "Unknown Donor"
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2314
+#: includes/admin/class-activity-log.php:2342
 msgid "That import was not found in the activity log."
 msgstr ""
 
-#: includes/admin/class-activity-log.php:2317
+#: includes/admin/class-activity-log.php:2345
 msgid "Only an import's entries can be deleted. A tool's entries are the record of what an admin did."
 msgstr ""
 
@@ -2015,43 +2055,44 @@ msgid "New Members"
 msgstr ""
 
 #. translators: %d: number of order lines given their own record.
-#: includes/admin/class-data-integrity.php:99
+#: includes/admin/class-data-integrity.php:100
 #, php-format
 msgid "Repaired %d merged record."
 msgid_plural "Repaired %d merged records."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-data-integrity.php:122
+#: includes/admin/class-data-integrity.php:123
 msgid "That order or refund was not found."
 msgstr ""
 
 #. translators: 1: record ID; 2: order number.
-#: includes/admin/class-data-integrity.php:135
+#: includes/admin/class-data-integrity.php:136
 #, php-format
 msgid "Refund applied to #%1$d on order #%2$s."
 msgstr ""
 
 #. translators: %s: order number.
-#: includes/admin/class-data-integrity.php:138
+#: includes/admin/class-data-integrity.php:139
 #, php-format
 msgid "Refund on order #%s marked as not returning a gift."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:154
+#: includes/admin/class-data-integrity.php:155
+#: includes/admin/class-data-integrity.php:192
 msgid "WooCommerce is not active."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/admin/class-data-integrity.php:163
+#: includes/admin/class-data-integrity.php:164
 #, php-format
-msgid "Checked %d refunded or cancelled order with gifts."
-msgid_plural "Checked %d refunded or cancelled orders with gifts."
+msgid "Checked %d refunded, cancelled or trashed order with gifts."
+msgid_plural "Checked %d refunded, cancelled or trashed orders with gifts."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of donations, memberships and memorials.
-#: includes/admin/class-data-integrity.php:167
+#: includes/admin/class-data-integrity.php:168
 #, php-format
 msgid "%d gift changed."
 msgid_plural "%d gifts changed."
@@ -2059,235 +2100,261 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of refunds.
-#: includes/admin/class-data-integrity.php:173
+#: includes/admin/class-data-integrity.php:174
 #, php-format
 msgid "%d refund needs you to choose its gift below."
 msgid_plural "%d refunds need you to choose their gift below."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: number of WooCommerce orders.
+#. translators: %d: number of donations, memberships and memorials.
 #: includes/admin/class-data-integrity.php:202
+#, php-format
+msgid "%d gift no longer counts."
+msgid_plural "%d gifts no longer count."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of WooCommerce orders.
+#: includes/admin/class-data-integrity.php:229
 #, php-format
 msgid "Sync flags reset on %d order. Run Legacy Order Sync to process it again."
 msgid_plural "Sync flags reset on %d orders. Run Legacy Order Sync to process them again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-data-integrity.php:219
-#: includes/admin/class-data-integrity.php:220
-#: includes/admin/class-data-integrity.php:270
+#: includes/admin/class-data-integrity.php:246
+#: includes/admin/class-data-integrity.php:247
+#: includes/admin/class-data-integrity.php:297
 msgid "Data Tools"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:247
+#: includes/admin/class-data-integrity.php:274
 msgid "Scanning…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:248
+#: includes/admin/class-data-integrity.php:275
 msgid "Backfilling…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:249
+#: includes/admin/class-data-integrity.php:276
 msgid "Deleting…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:250
+#: includes/admin/class-data-integrity.php:277
 msgid "Recalculating…"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:251
+#: includes/admin/class-data-integrity.php:278
 msgid "Complete!"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:252
+#: includes/admin/class-data-integrity.php:279
 msgid "Type the post type slug to confirm:"
 msgstr ""
 
 #. translators: %s: record type label.
-#: includes/admin/class-data-integrity.php:254
+#: includes/admin/class-data-integrity.php:281
 #, php-format
 msgid "This will permanently delete ALL %s records. This cannot be undone."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:255
+#: includes/admin/class-data-integrity.php:282
 msgid "All records look good — no missing fields found."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:273
+#: includes/admin/class-data-integrity.php:300
 msgid "Backfill &amp; Repair"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:274
-#: includes/admin/class-data-integrity.php:350
+#: includes/admin/class-data-integrity.php:301
+#: includes/admin/class-data-integrity.php:377
 msgid "Purge Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:275
+#: includes/admin/class-data-integrity.php:302
 msgid "Recalculate"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:276
+#: includes/admin/class-data-integrity.php:303
 msgid "Order Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:314
+#: includes/admin/class-data-integrity.php:341
 msgid "Backfill Missing Fields"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:317
+#: includes/admin/class-data-integrity.php:344
 msgid "Scans all records and reports missing or empty meta fields based on the entity schema. You can then backfill defaults, denormalized fields, and taxonomy terms in batches."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:326
+#: includes/admin/class-data-integrity.php:353
 msgid "Scan All Records"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:334
+#: includes/admin/class-data-integrity.php:361
 msgid "Backfill All Issues"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:337
+#: includes/admin/class-data-integrity.php:364
 msgid "Fills in missing defaults, display names, and taxonomy terms. Does not overwrite existing values."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:354
+#: includes/admin/class-data-integrity.php:381
 msgid "Warning:"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:356
+#: includes/admin/class-data-integrity.php:383
 msgid "This permanently deletes posts and their meta. Use this to start fresh before re-running Legacy Order Sync or CSV imports. WooCommerce orders and donor records are not affected unless you explicitly choose them."
 msgstr ""
 
 #. translators: %s: post type slug
-#: includes/admin/class-data-integrity.php:378
+#: includes/admin/class-data-integrity.php:405
 #, php-format
 msgid "Post type: %s"
 msgstr ""
 
 #. translators: %s: record type label
-#: includes/admin/class-data-integrity.php:394
+#: includes/admin/class-data-integrity.php:421
 #, php-format
 msgid "Delete All %s"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:405
+#: includes/admin/class-data-integrity.php:432
 msgid "Reset Legacy Sync Flags"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:408
+#: includes/admin/class-data-integrity.php:435
 msgid "Clears the \"_skdon_legacy_synced\" flag on all WooCommerce orders so they can be re-processed by the Legacy Order Sync tool. Does NOT delete any records."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:431
+#: includes/admin/class-data-integrity.php:458
 msgid "Recalculate Donor Stats"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:434
+#: includes/admin/class-data-integrity.php:461
 msgid "Recalculates lifetime_giving for every donor by summing their donations, memorials, and memberships. Use this after bulk imports or if stats look incorrect."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:442
+#: includes/admin/class-data-integrity.php:469
 msgid "Recalculate All Donors"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:458
+#: includes/admin/class-data-integrity.php:485
 msgid "Orders with lines that weren't recorded"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:459
+#: includes/admin/class-data-integrity.php:486
 msgid "A paid line from one of the plugin's products that produced no donation, membership or memorial. Fix the cause shown, then use Reprocess on the order: lines already recorded are skipped."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:461
-#: includes/admin/class-data-integrity.php:525
+#: includes/admin/class-data-integrity.php:488
+#: includes/admin/class-data-integrity.php:552
+#: includes/admin/class-data-integrity.php:609
 msgid "None."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:464
+#: includes/admin/class-data-integrity.php:491
 msgid "Lines not recorded"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:464
+#: includes/admin/class-data-integrity.php:491
 msgid "Reason"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:486
+#: includes/admin/class-data-integrity.php:513
 msgid "Records merged by Legacy Order Sync"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:487
+#: includes/admin/class-data-integrity.php:514
 msgid "Before this release, an order with two lines of the same kind (an individual and a business membership, say) had its second line overwrite the record its first line created. Repair restores each record to the line that created it and gives the other line its own record. No donor is emailed."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:489
+#: includes/admin/class-data-integrity.php:516
 msgid "None found."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:492
+#: includes/admin/class-data-integrity.php:519
 msgid "Belongs to"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:492
+#: includes/admin/class-data-integrity.php:519
 msgid "Overwritten by"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:503
+#: includes/admin/class-data-integrity.php:530
 msgid "Repair"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:522
+#: includes/admin/class-data-integrity.php:549
 msgid "Refunds to match to a gift"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:523
+#: includes/admin/class-data-integrity.php:550
 msgid "A refund that names no order lines, on an order with more than one, could have returned any of them. Choose the gift it returned, or \"Not a gift\" if it returned shipping or another product. Until then, every gift on the order counts in full."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:528
+#: includes/admin/class-data-integrity.php:555
 msgid "Refund"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:528
-#: includes/admin/class-data-integrity.php:548
+#: includes/admin/class-data-integrity.php:555
+#: includes/admin/class-data-integrity.php:575
 msgid "Gift it returned"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:552
+#: includes/admin/class-data-integrity.php:579
 msgid "Not a gift (shipping, another product)"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:555
+#: includes/admin/class-data-integrity.php:582
 #: includes/admin/class-logo-moderation.php:229
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:563
+#: includes/admin/class-data-integrity.php:590
 msgid "Refunds made before this update"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:564
-msgid "Until this release a refunded or cancelled order left its gifts counting in full. This applies the same rules to every order with a refund or a cancelled or refunded status. Running it again changes nothing."
+#: includes/admin/class-data-integrity.php:591
+msgid "A refunded or cancelled order, and until 4.2.0 an order in the trash, used to leave its gifts counting in full. This applies the same rules to every order with a refund, or a cancelled, refunded or trashed status. Running it again changes nothing."
 msgstr ""
 
-#. translators: 1: record type (Donation, Membership, Memorial); 2: record ID; 3: formatted amount.
-#: includes/admin/class-data-integrity.php:580
-#, php-format
-msgid "%1$s #%2$d: %3$s"
+#: includes/admin/class-data-integrity.php:607
+msgid "These gifts count in every total, but their WooCommerce order no longer exists. Until 4.2.0, deleting an order left its gifts counting; now it stops them. If the orders were deleted because they were not real gifts, such as test or fraudulent orders, stop counting these. If your orders were removed for another reason, leave them as they are."
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:581
+#: includes/admin/class-data-integrity.php:612
+#: includes/admin/class-data-integrity.php:648
 #: includes/admin/class-memorial-quick-add.php:280
 msgid "Gift"
 msgstr ""
 
+#. translators: %d: number of gifts not listed.
+#: includes/admin/class-data-integrity.php:627
+#, php-format
+msgid "And %d more."
+msgid_plural "And %d more."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-data-integrity.php:631
+msgid "Stop counting these gifts"
+msgstr ""
+
+#. translators: 1: record type (Donation, Membership, Memorial); 2: record ID; 3: formatted amount.
+#: includes/admin/class-data-integrity.php:647
+#, php-format
+msgid "%1$s #%2$d: %3$s"
+msgstr ""
+
 #. translators: 1: order number; 2: order line name.
-#: includes/admin/class-data-integrity.php:599
+#: includes/admin/class-data-integrity.php:666
 #, php-format
 msgid "Order #%1$s: %2$s"
 msgstr ""
 
-#: includes/admin/class-data-integrity.php:1260
+#: includes/admin/class-data-integrity.php:1327
 msgid "Confirmation does not match. Type the exact post type slug."
 msgstr ""
 
@@ -5493,30 +5560,30 @@ msgstr ""
 msgid "Order will be processed when status changes to Processing or Completed."
 msgstr ""
 
-#: includes/woocommerce/class-refund-handler.php:97
-#: includes/woocommerce/class-refund-handler.php:508
+#: includes/woocommerce/class-refund-handler.php:123
+#: includes/woocommerce/class-refund-handler.php:709
 msgctxt "gift status"
 msgid "Refunded"
 msgstr ""
 
 #. translators: %s: number of refunded records.
-#: includes/woocommerce/class-refund-handler.php:104
+#: includes/woocommerce/class-refund-handler.php:130
 #, php-format
 msgid "Refunded <span class=\"count\">(%s)</span>"
 msgid_plural "Refunded <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/woocommerce/class-refund-handler.php:222
+#: includes/woocommerce/class-refund-handler.php:344
 msgid "That refund does not belong to this order."
 msgstr ""
 
-#: includes/woocommerce/class-refund-handler.php:225
+#: includes/woocommerce/class-refund-handler.php:347
 msgid "That gift does not belong to this order."
 msgstr ""
 
 #. translators: %d: refund ID.
-#: includes/woocommerce/class-refund-handler.php:410
+#: includes/woocommerce/class-refund-handler.php:611
 #, php-format
 msgid "ShelterKit Donations: refund #%d names no order lines, and this order has more than one, so it isn't clear which gift it returns. Choose one under ShelterKit Donations → Data Tools → Order Records."
 msgstr ""

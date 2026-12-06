@@ -781,12 +781,18 @@ class Activity_Log {
             $event = 'gift_partly_refunded';
         }
 
-        self::record( $event, 'skdon_membership' === $type ? 'membership' : 'donation', [
+        $data = [
             'donor_id' => (int) get_post_meta( $record, '_skdon_donor_id', true ),
             'order_id' => $order_id,
             'refunded' => $refunded,
             'original' => $original,
-        ], $type, $record );
+        ];
+        // The order was trashed, restored or deleted, not refunded (#91).
+        $because = \Starter_Shelter\WooCommerce\Refund_Handler::because();
+        if ( '' !== $because ) {
+            $data['because'] = $because;
+        }
+        self::record( $event, 'skdon_membership' === $type ? 'membership' : 'donation', $data, $type, $record );
     }
 
     /**
@@ -1174,6 +1180,17 @@ class Activity_Log {
                 return sprintf( __( 'Family notification sent for memorial of %1$s to %2$s', 'shelterkit-donations' ), $text( 'honoree_name' ), $text( 'family_email' ) ?: __( '(removed)', 'shelterkit-donations' ) );
 
             case 'gift_refunded':
+                switch ( $text( 'because' ) ) {
+                    case 'order_trashed':
+                        /* translators: 1: donor's name; 2: gift amount; 3: order number. */
+                        return sprintf( __( 'Order #%3$d moved to the trash: %1$s\'s gift of %2$s no longer counts', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
+                    case 'order_deleted':
+                        /* translators: 1: donor's name; 2: gift amount; 3: order number. */
+                        return sprintf( __( 'Order #%3$d deleted: %1$s\'s gift of %2$s no longer counts', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
+                    case 'order_missing':
+                        /* translators: 1: donor's name; 2: gift amount; 3: order number. */
+                        return sprintf( __( 'Order #%3$d no longer exists: %1$s\'s gift of %2$s no longer counts', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
+                }
                 /* translators: 1: donor's name; 2: gift amount; 3: order number. */
                 return sprintf( __( 'Refunded: %1$s\'s gift of %2$s (order #%3$d)', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
 
@@ -1182,6 +1199,10 @@ class Activity_Log {
                 return sprintf( __( 'Partly refunded: %1$s of %2$s\'s gift of %3$s (order #%4$d)', 'shelterkit-donations' ), $money( 'refunded' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
 
             case 'gift_refund_undone':
+                if ( 'order_restored' === $text( 'because' ) ) {
+                    /* translators: 1: donor's name; 2: gift amount; 3: order number. */
+                    return sprintf( __( 'Order #%3$d restored from the trash: %1$s\'s gift of %2$s counts again', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
+                }
                 /* translators: 1: donor's name; 2: gift amount; 3: order number. */
                 return sprintf( __( 'Refund undone: %1$s\'s gift of %2$s counts again (order #%3$d)', 'shelterkit-donations' ), $donor(), $money( 'original' ), (int) ( $d['order_id'] ?? 0 ) );
 
@@ -1663,6 +1684,7 @@ class Activity_Log {
             'reset_sync_flags'  => __( 'Reset Sync Flags', 'shelterkit-donations' ),
             'merge_repair'      => __( 'Repair merged records', 'shelterkit-donations' ),
             'apply_refunds'     => __( 'Apply past refunds', 'shelterkit-donations' ),
+            'void_orphans'      => __( 'Gifts whose order was deleted', 'shelterkit-donations' ),
             'assign_refund'     => __( 'Match a refund', 'shelterkit-donations' ),
             'product_repair'    => __( 'Product Sync repair', 'shelterkit-donations' ),
             'reprocess_order'   => __( 'Reprocess order', 'shelterkit-donations' ),
@@ -1699,6 +1721,12 @@ class Activity_Log {
             case 'apply_refunds':
                 /* translators: 1: orders checked; 2: gifts changed; 3: refunds left to match. */
                 return sprintf( __( 'Applied past refunds: %1$d orders checked, %2$d gifts changed, %3$d refunds to match', 'shelterkit-donations' ), $n( 'orders' ), $n( 'changed' ), $n( 'review' ) );
+            case 'void_orphans':
+                return sprintf(
+                    /* translators: %d: number of gifts. */
+                    _n( 'Gifts whose order was deleted: %d no longer counts', 'Gifts whose order was deleted: %d no longer count', $n( 'changed' ), 'shelterkit-donations' ),
+                    $n( 'changed' )
+                );
             case 'assign_refund':
                 if ( (int) ( $d['record'] ?? 0 ) ) {
                     /* translators: 1: refund ID; 2: order number; 3: record ID. */
