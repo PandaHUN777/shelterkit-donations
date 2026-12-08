@@ -1277,7 +1277,7 @@ msgstr ""
 
 #: includes/admin/class-activity-log.php:1314
 #: includes/admin/class-legacy-sync-page.php:73
-#: includes/admin/class-legacy-sync-page.php:150
+#: includes/admin/class-legacy-sync-page.php:151
 msgid "Legacy Order Sync"
 msgstr ""
 
@@ -1847,16 +1847,16 @@ msgstr[1] ""
 #: includes/admin/class-data-integrity.php:190
 #: includes/admin/class-data-integrity.php:217
 #: includes/admin/class-data-integrity.php:246
-#: includes/admin/class-import-export-page.php:144
-#: includes/admin/class-import-export-page.php:170
-#: includes/admin/class-legacy-sync-page.php:146
-#: includes/admin/class-legacy-sync-page.php:169
-#: includes/admin/class-legacy-sync-page.php:189
-#: includes/admin/class-legacy-sync-page.php:208
-#: includes/admin/class-legacy-sync-page.php:303
-#: includes/admin/class-legacy-sync-page.php:406
-#: includes/admin/class-legacy-sync-page.php:417
-#: includes/admin/class-legacy-sync-page.php:449
+#: includes/admin/class-import-export-page.php:145
+#: includes/admin/class-import-export-page.php:171
+#: includes/admin/class-legacy-sync-page.php:147
+#: includes/admin/class-legacy-sync-page.php:170
+#: includes/admin/class-legacy-sync-page.php:190
+#: includes/admin/class-legacy-sync-page.php:209
+#: includes/admin/class-legacy-sync-page.php:304
+#: includes/admin/class-legacy-sync-page.php:407
+#: includes/admin/class-legacy-sync-page.php:418
+#: includes/admin/class-legacy-sync-page.php:450
 #: includes/admin/class-logo-moderation.php:487
 #: includes/admin/class-logo-moderation.php:521
 #: includes/admin/class-logo-moderation.php:582
@@ -2619,23 +2619,23 @@ msgstr ""
 msgid "Import / Export"
 msgstr ""
 
-#: includes/admin/class-import-export-page.php:206
+#: includes/admin/class-import-export-page.php:207
 msgid "Loading Import/Export interface..."
 msgstr ""
 
-#: includes/admin/class-import-export-page.php:221
+#: includes/admin/class-import-export-page.php:222
 msgid "Full data backup"
 msgstr ""
 
-#: includes/admin/class-import-export-page.php:222
+#: includes/admin/class-import-export-page.php:223
 msgid "Download every donor, donation, membership, and memorial as a single CSV ZIP. Do this before uninstalling with \"Delete all data on uninstall\" enabled — deletion is permanent."
 msgstr ""
 
-#: includes/admin/class-import-export-page.php:223
+#: includes/admin/class-import-export-page.php:224
 msgid "Included: donors, donations, memberships, memorials — relinked by email, with their campaign association and logo/photo references restored on same-site re-import. Not restored automatically: campaign goals/end-dates, candle counts, the activity log, and settings."
 msgstr ""
 
-#: includes/admin/class-import-export-page.php:227
+#: includes/admin/class-import-export-page.php:228
 msgid "Download full backup (CSV ZIP)"
 msgstr ""
 
@@ -2643,65 +2643,65 @@ msgstr ""
 msgid "Legacy Sync"
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:127
+#: includes/admin/class-legacy-sync-page.php:128
 msgid "Scanning orders..."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:128
+#: includes/admin/class-legacy-sync-page.php:129
 msgid "Syncing orders..."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:129
+#: includes/admin/class-legacy-sync-page.php:130
 msgid "Sync complete!"
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:130
+#: includes/admin/class-legacy-sync-page.php:131
 #: includes/woocommerce/class-order-handler.php:621
 msgid "An error occurred."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:131
+#: includes/admin/class-legacy-sync-page.php:132
 msgid "Are you sure you want to sync these orders? This will create donation records."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:132
+#: includes/admin/class-legacy-sync-page.php:133
 msgid "Are you sure you want to reset sync status? This will allow orders to be synced again."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:152
+#: includes/admin/class-legacy-sync-page.php:153
 msgid "Sync past WooCommerce orders to create donation, membership, and memorial records."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:196
-#: includes/admin/class-legacy-sync-page.php:456
+#: includes/admin/class-legacy-sync-page.php:197
+#: includes/admin/class-legacy-sync-page.php:457
 #: includes/admin/legacy-sync/class-order-processor.php:55
 #: includes/woocommerce/class-order-handler.php:654
 msgid "Order not found."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:217
+#: includes/admin/class-legacy-sync-page.php:218
 msgid "No orders selected."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:319
+#: includes/admin/class-legacy-sync-page.php:320
 msgid "No orders to sync."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:336
+#: includes/admin/class-legacy-sync-page.php:337
 msgid "Sync complete."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:426
+#: includes/admin/class-legacy-sync-page.php:427
 msgid "All sync status has been reset."
 msgstr ""
 
 #. translators: %d: number of orders.
-#: includes/admin/class-legacy-sync-page.php:434
+#: includes/admin/class-legacy-sync-page.php:435
 #, php-format
 msgid "Sync status reset for %d order(s)."
 msgstr ""
 
-#: includes/admin/class-legacy-sync-page.php:439
+#: includes/admin/class-legacy-sync-page.php:440
 msgid "No orders specified."
 msgstr ""
 

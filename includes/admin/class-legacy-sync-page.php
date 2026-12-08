@@ -105,6 +105,7 @@ class Legacy_Sync_Page {
 			STARTER_SHELTER_VERSION,
 			true
 		);
+		wp_set_script_translations( 'skdon-legacy-sync', 'shelterkit-donations' );
 
 		$products = Config::get_item( 'products', 'products', [] );
 		$mappings = [];
